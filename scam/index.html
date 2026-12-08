@@ -418,7 +418,7 @@ function veBo(dangGuiThu) {
 // Trang không nhận file: khách gửi ảnh, ghi âm thẳng vào AI ở bước 2. Ô tích chỉ để đổi hướng dẫn và báo trước cho AI.
 function cachGui(anh, ghiAm) {
   const file = [anh ? 'ảnh' : '', ghiAm ? 'file ghi âm' : ''].filter(Boolean).join(' và ');
-  let s = '<p style="margin:0">Chưa thấy AI trả lời thì dán vào ô chat rồi gửi.' + (file ? ` Có ${file} thì bấm dấu <b>+</b> cạnh ô chat để gửi kèm.` : '') + '</p>';
+  let s = file ? `<p style="margin:0">Có ${file} thì bấm dấu <b>+</b> cạnh ô chat để gửi kèm.</p>` : '';
   if (ghiAm) s += '<p class="nho" style="margin:6px 0 0">Gửi file ghi âm cần đăng nhập ChatGPT hoặc Google. Chưa có tài khoản thì nghe lại và kể ý chính vào ô ở bước 1.</p>';
   return s;
 }
