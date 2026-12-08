@@ -1,23 +1,1355 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khám sức khỏe tài chính · VHF</title>
-<meta name="robots" content="noindex">
-<noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec"></noscript>
-<script>
-// Chuyển sang trang thật, giữ nguyên phần ?nguon=... khách mang theo
-(function(){
-  var goc = "https://script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec";
-  var co = "";
-  var them = location.search.replace(/^\?/, "");
-  var q = [co, them].filter(Boolean).join("&");
-  location.replace(goc + (q ? "?" + q : ""));
-})();
-</script>
-<style>body{margin:0;background:#FAF8F3;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b1b1b}
-.dau{background:#111;color:#fff;padding:13px 18px;font-weight:700;font-size:15px}.dau b{color:#D4AF37}
-.k{max-width:520px;margin:0 auto;padding:28px 18px}a{color:#8a6d12;font-weight:700}</style>
-</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);--vang-sang:#E2C27A;--den:#1E2D3D;--vang:#B5852F;--nen:#F1ECE3;--chu:#161C24;--phu:#5A665C;--vien:#D8CDB8;--xanh:#2E9E5B;--vangkq:#D99A00;--do:#D64545;--nhat:#F3EEE5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
+.dau{background:var(--den);color:#fff;padding:13px 18px;font-weight:700;letter-spacing:.3px;font-size:15px}
+.dau b{color:var(--vang)}
+.khung{max-width:560px;margin:0 auto;padding:18px 18px 48px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:27px;line-height:1.25;margin:10px 0 12px}
+h2{font-size:21px;line-height:1.3;margin:12px 0 8px}
+p{margin:0 0 10px}
+.goiy{color:var(--phu);font-size:15px;margin:0 0 14px}
+.nhac{background:var(--nhat);border-left:4px solid var(--vang);padding:10px 12px;border-radius:6px;font-size:15px;margin:0 0 14px}
+.tiendo{height:6px;background:var(--vien);border-radius:3px;overflow:hidden;margin:2px 0 6px}
+.tiendo i{display:block;height:100%;background:var(--vang);transition:width .3s}
+.socau{font-size:14px;color:var(--phu)}
+.chon{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
+.nut-chon{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--vien);border-radius:12px;padding:13px 14px;font-size:16px;color:var(--chu);cursor:pointer;font-family:inherit;line-height:1.35}
+.nut-chon.da{border-color:var(--vang);background:var(--nhat);font-weight:600}
+.nut-chon .dau-tich{display:inline-block;width:20px;color:var(--vang);font-weight:700}
+.luoi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 6px}
+.luoi .nut-chon{text-align:center;padding:13px 0;font-size:18px}
+.hang-ngang{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.hang-ngang .nut-chon{width:auto;padding:10px 14px;font-size:15px}
+.nhan-thang{display:flex;justify-content:space-between;font-size:13px;color:var(--phu);margin-bottom:14px}
+.o-so{display:flex;align-items:center;background:#fff;border:1.5px solid var(--vien);border-radius:12px;padding:0 14px;margin:6px 0 14px}
+.o-so input{flex:1;border:0;outline:0;font-size:20px;padding:13px 0;background:transparent;font-family:inherit;min-width:0}
+.o-so span{color:var(--phu);font-size:15px;white-space:nowrap;margin-left:8px}
+.dong{margin:0 0 12px}
+.dong label{display:block;font-size:15px;margin:0 0 4px}
+.dong .o-so{margin:0}
+.dong .o-so input{font-size:18px;padding:10px 0}
+.mo-rong{padding:10px 0 4px 14px;border-left:3px solid var(--vang);margin:-2px 0 6px 6px}
+input[type=text],input[type=email],textarea{width:100%;font-size:17px;padding:13px 14px;border:1.5px solid var(--vien);border-radius:12px;background:#fff;font-family:inherit;margin:0 0 12px}
+textarea{min-height:110px;resize:vertical}
+.tich{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 12px;cursor:pointer}
+.tich input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--den)}
+.nut-chinh{display:block;width:100%;background:var(--den);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;margin:8px 0 6px;text-align:center;text-decoration:none}
+.nut-chinh.vang{background:var(--vang);color:var(--den)}
+.nut-chinh:disabled{opacity:.55;cursor:default}
+.nut-phu{background:none;border:0;color:var(--phu);font-size:15px;padding:10px 0;cursor:pointer;font-family:inherit;text-decoration:underline}
+.dieu-huong{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.loi{color:var(--do);font-size:15px;min-height:4px;margin:0 0 4px}
+.the{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:16px;margin:0 0 14px}
+.noi-bat{border:2px solid var(--vang)}
+.nhan{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#8C6420;margin-bottom:8px}
+.cham{font-weight:700}
+.viec{background:var(--nhat);padding:10px 12px;border-radius:8px;margin-top:6px}
+.diem-to{display:flex;align-items:baseline;gap:8px}
+.diem-to b{font-size:46px;line-height:1}
+.mau{display:inline-block;color:#fff;font-weight:700;border-radius:20px;padding:4px 12px;font-size:15px;margin-left:auto}
+.thanh{margin:10px 0}
+.thanh .ten{display:flex;justify-content:space-between;font-size:15px}
+.thanh .ong{height:9px;background:#eee8da;border-radius:5px;overflow:hidden;margin-top:4px}
+.thanh .ong i{display:block;height:100%}
+ol{padding-left:22px;margin:6px 0 0}
+ol li{margin:0 0 8px}
+.nho{font-size:13px;color:var(--phu)}
+.so-sanh{display:flex;gap:10px;margin:8px 0}
+.so-sanh div{flex:1;background:#ECE5DA;border-radius:10px;padding:10px;text-align:center}
+.so-sanh b{display:block;font-size:26px}
+.hu{display:block;width:100%;max-width:400px;margin:8px auto 2px}
+.hu-dong{border-top:1px solid #eee8da;padding:8px 0}
+.hu-dong .hd{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.hu-dong .hd span{white-space:nowrap;font-weight:600}
+.hu-dong .tt{font-size:13px;color:var(--phu);margin-top:2px}
+.hu-dong .dhu{white-space:nowrap;color:#8C6420;font-weight:600}
+.moc-mau{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--phu);margin-top:6px}
+.moc-mau span{display:inline-flex;align-items:center;gap:5px}
+.moc-mau i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.lo-trinh{margin-top:12px}
+.lo-trinh .lt{display:flex;gap:10px;border-top:1px dashed #e2dccd;padding:7px 0;font-size:15px}
+.lo-trinh .lt b{flex:none;min-width:118px;color:#8C6420}
+/* màn đầu */
+.hero{background:var(--den);color:#fff;padding:8px 18px 22px;position:relative;overflow:hidden}
+.hero-in{max-width:560px;margin:0 auto;position:relative;z-index:1}
+.nen-xu{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+.nut-chinh.vang{background:var(--anh-kim);color:#1a1405;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 10px rgba(212,175,55,.25)}
+.dau b{color:var(--vang-sang)}
+.hero h1{color:#fff;font-size:clamp(29px,8vw,40px);line-height:1.1;margin:6px 0 8px;font-weight:700;text-wrap:balance}
+.hero .phu{color:#d8d1bf;font-size:16px;margin:0}
+.dongho{display:block;width:100%;max-width:330px;margin:10px auto 0}
+.kim{transform-origin:120px 122px;transform-box:view-box;animation:lac 3.4s ease-in-out infinite}
+@keyframes lac{0%,100%{transform:rotate(-62deg)}50%{transform:rotate(58deg)}}
+@media (prefers-reduced-motion:reduce){.kim{animation:none;transform:rotate(-15deg)}}
+.chu-thich{display:flex;justify-content:center;gap:18px;font-size:14px;color:#d8d1bf;margin-top:2px}
+.chu-thich span{display:inline-flex;align-items:center;gap:6px}
+.chu-thich i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.loi-ich{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 14px}
+.loi-ich div{background:#fff;border:1px solid var(--vien);border-radius:12px;padding:12px 8px;font-size:14px;line-height:1.35;text-align:center;font-weight:600}
+.loi-ich svg{width:30px;height:30px;display:block;margin:0 auto 6px}
+.vi-du{background:#fff;border:1px dashed var(--vang);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.vi-du .nhan{margin-bottom:4px}
+.the-form{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:16px;margin-bottom:10px}
+.the-form h2{margin:0 0 8px}
+.that{font-size:15px;color:#444;margin:0 0 14px}
+.that p{margin:0 0 6px}
+.that p:first-child{font-weight:700;color:var(--chu)}
+</style>
+</head>
+<body>
 <div class="dau"><b>VHF</b> · Giữ tiền trước, kiếm tiền sau</div>
-<div class="k"><p>Đang mở trang Khám sức khỏe tài chính…</p><p>Chờ lâu quá thì <a href="https://script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec">bấm vào đây</a>.</p></div>
-</body></html>
+<div id="hero"></div>
+<div class="khung" id="app"></div>
+
+<script>
+/* ================= CÀI ĐẶT (sửa ở đây) ================= */
+const CAI_DAT = {
+  // Link Apps Script (chỉ cần khi đăng trang ở chỗ khác Google). Chạy trong Apps Script thì để trống.
+  DIA_CHI_LUU: 'https:\/\/script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec',
+  // Link quà SCAM OR NOT
+  LINK_SCAM: 'https:\/\/vuhoang-finance.github.io/scam?tu=kham',
+  // Trang "VHF kiếm tiền thế nào"
+  LINK_KIEM_TIEN: 'https:\/\/vuhoang-finance.github.io/kiem-tien',
+  // Link nhóm Zalo VHF (để trống thì trang không hiện khung mời vào nhóm). Link phải viết dạng https:\/\/ như dòng trên
+  LINK_ZALO: '',
+  // Lãi suất mặc định mỗi năm (tra tháng 12/2026, số phổ biến, sửa khi thị trường đổi)
+  LAI: { nha: .10, xe: .11, the: .35, vi: .35, app: .45, nguoi_quen: 0, tra_gop: .15, khac: .15 },
+  LAI_TIET_KIEM: .06,     // gửi có kỳ hạn 12 tháng, khoảng
+  TRA_THE_TOI_THIEU: .05  // trả tối thiểu thẻ = 5% dư nợ
+};
+const NO_LAI_CAO = ['the', 'vi', 'app'];
+const LINK_KT = `<a href="${CAI_DAT.LINK_KIEM_TIEN}" target="_blank" rel="noopener" style="color:inherit">VHF kiếm tiền thế nào</a>`;
+
+/* ================= CÂU HỎI ================= */
+const NHAC_THAT = 'Phần này nhiều người hay ghi thấp hơn thực tế. Ghi đúng thì kết quả mới đúng.';
+
+const DAU_TU_RUI_RO = ['co_phieu_nhom', 'du_an', 'tien_so', 'phai_sinh', 'dat_nen', 'bh_dau_tu', 'gop_von', 'hui'];
+
+const CAU = [
+  { id: 'tuoi', loai: 'so', tieude: 'Bạn bao nhiêu tuổi?', donvi: 'tuổi', vidu: 'Ví dụ: 28', laSoTuoi: true },
+  { id: 'nguon', loai: 'mot', tieude: 'Tiền vào của bạn chủ yếu từ đâu?', ds: [
+    ['luong_co_dinh', 'Lương cố định'], ['luong_thuong', 'Lương cộng thưởng, hoa hồng'],
+    ['kinh_doanh', 'Tự kinh doanh'], ['tu_do', 'Làm tự do'],
+    ['sinh_vien', 'Sinh viên (làm thêm, gia đình cho)'], ['noi_tro', 'Nội trợ, không có thu nhập riêng'],
+    ['huu', 'Lương hưu']] },
+  { id: 'thu_nhap', loai: 'so', tieude: 'Mỗi tháng bạn có khoảng bao nhiêu tiền vào?', donvi: 'triệu/tháng', vidu: 'Ví dụ: 15',
+    goiy: 'Tính bằng triệu. Thu nhập không đều thì lấy trung bình 6 tháng gần đây. Sinh viên, nội trợ: số tiền bạn được dùng mỗi tháng.' },
+  { id: 'dau_tu', loai: 'mot', tieude: 'Bạn đã đầu tư bao giờ chưa?', ds: [
+    ['chua_biet', 'Chưa, không biết bắt đầu từ đâu'], ['chua_tim_hieu', 'Chưa, đang tìm hiểu'],
+    ['lo_dung', 'Đã thử, bị lỗ, đã dừng'], ['dang_lo', 'Đang đầu tư, đang lỗ'], ['dang_lai', 'Đang đầu tư, có lãi hoặc hoà']] },
+  { id: 'lo_nhat', loai: 'mot', tieude: 'Chuyện tiền nào làm bạn lo nhất lúc này?', goiy: 'Chọn 1 điều đúng nhất với bạn.', ds: [
+    ['het_tien', 'Tháng nào cũng hết sạch, không hiểu tiền đi đâu'], ['ban_be', 'Thấy bạn bè có nhà có xe, mình chưa có gì'],
+    ['bo_me', 'Sợ bố mẹ ốm mà không có tiền'], ['no', 'Nợ trả mãi không hết'],
+    ['so_mat', 'Muốn đầu tư mà sợ mất tiền'], ['thu_nhap_thap', 'Thu nhập thấp, không biết tăng thế nào'],
+    ['con_cai', 'Lo cho con cái sau này'], ['mat_viec', 'Sợ mất việc, mất nguồn thu'], ['khac', 'Chuyện khác']] },
+  { id: 'tu_cham', loai: 'thang', tieude: 'Bạn tự chấm tình hình tiền của mình mấy điểm?', goiy: '1 là rất tệ, 10 là rất tốt.' },
+  { id: 'chi', loai: 'cac_so', tieude: 'Mỗi tháng bạn chi cho từng khoản khoảng bao nhiêu?',
+    goiy: 'Phần này giúp bạn thấy tiền đi đâu. Tính bằng triệu. Không nhớ thì ước chừng, không có thì để trống.',
+    nhac: NHAC_THAT, dong: [
+    ['nha', 'Nhà (thuê nhà, điện, nước, mạng)'], ['cho', 'Đi chợ, ăn ở nhà'], ['an_ngoai', 'Ăn ngoài, cà phê, gọi đồ ăn'],
+    ['di_lai', 'Đi lại, xăng xe'], ['con', 'Con cái (học, sữa, đồ dùng)'], ['bo_me', 'Gửi bố mẹ, người thân'],
+    ['mua_sam', 'Mua sắm, giải trí, làm đẹp, du lịch'], ['khac', 'Khoản khác (hiếu hỉ, điện thoại, app...)']] },
+  { id: 'luong_ve', loai: 'mot', tieude: 'Bạn để dành tiền vào lúc nào?', ds: [
+    ['de_danh_truoc', 'Ngay ngày nhận tiền: giữ lại tiền chi tiêu cơ bản (nhà, ăn, đi lại, trả nợ), phần còn lại chuyển luôn sang tài khoản để dành'],
+    ['tra_truoc', 'Cuối tháng: tiêu xong, còn dư bao nhiêu thì để dành bấy nhiêu'],
+    ['tieu_truoc', 'Ít khi để dành được, tiêu tới đâu hay tới đó'],
+    ['chua_du', 'Tiền vào chưa đủ chi tiêu cơ bản']] },
+  { id: 'tai_san', loai: 'tich_so', tieude: 'Tiền tích lũy của bạn đang để ở đâu?',
+    goiy: 'Tích chỗ bạn có, rồi ghi số tiền (triệu). 1 tỷ = 1000 triệu.', khong: 'Chưa có khoản nào',
+    truong: [['so', 'Số tiền', 'triệu']], ds: [
+    ['tien_mat', 'Tiền mặt, tài khoản thanh toán'], ['tiet_kiem', 'Gửi tiết kiệm có kỳ hạn'], ['vang', 'Vàng'],
+    ['dat', 'Đất, nhà (không tính nhà đang ở)'], ['co_phieu', 'Cổ phiếu, chứng chỉ quỹ'], ['tien_so', 'Tiền số (crypto)'],
+    ['phai_sinh', 'Forex, phái sinh, future'], ['hui', 'Hụi, họ'], ['cho_vay', 'Cho người khác vay lấy lãi'], ['app_lai', 'App, dự án']] },
+  { id: 'co_no', loai: 'mot', tieude: 'Bạn có đang nợ khoản nào không?', nhac: NHAC_THAT,
+    goiy: 'Tính cả thẻ tín dụng chưa trả hết, ví trả sau, trả góp, vay người quen.', ds: [['co', 'Có'], ['khong', 'Không']] },
+  { id: 'no', loai: 'tich_so', tieude: 'Bạn đang nợ những khoản nào?', hien: a => a.co_no === 'co',
+    goiy: 'Tích khoản bạn có, ghi số còn nợ và số trả mỗi tháng (triệu). Không cần ghi lãi suất.',
+    truong: [['con', 'Còn nợ', 'triệu'], ['tra', 'Trả mỗi tháng', 'triệu']], ds: [
+    ['nha', 'Vay mua nhà'], ['xe', 'Vay mua xe'], ['the', 'Thẻ tín dụng (phần chưa trả hết)'],
+    ['vi', 'Ví trả sau, mua trước trả sau'], ['app', 'Vay qua app, vay tiêu dùng, công ty tài chính'],
+    ['tra_gop', 'Trả góp đồ dùng (điện thoại, xe máy...)'], ['nguoi_quen', 'Vay người quen'], ['khac', 'Khoản khác']] },
+  { id: 'tra_the', loai: 'mot', tieude: 'Tháng rồi bạn trả thẻ tín dụng thế nào?',
+    hien: a => a.co_no === 'co' && a.no && a.no.the, ds: [
+    ['toi_thieu', 'Chỉ trả số tối thiểu'], ['mot_phan', 'Trả hơn số tối thiểu nhưng chưa hết']] },
+  { id: 'dung_han', loai: 'mot', tieude: 'Bạn trả nợ có đúng hạn không?', hien: a => a.co_no === 'co', ds: [
+    ['luon', 'Luôn đúng hạn'], ['tre_it', 'Trễ 1–2 lần trong năm'], ['hay_tre', 'Hay trễ'],
+    ['dao_no', 'Phải vay chỗ này trả chỗ kia'], ['qua_han', 'Có khoản quá hạn, đang bị nhắc nợ']] },
+  { id: 'bao_hiem', loai: 'nhieu', tieude: 'Bạn đang có bảo hiểm nào?', goiy: 'Chọn tất cả loại bạn có.', rieng: ['khong', 'khong_ro'], ds: [
+    ['bhyt', 'Bảo hiểm y tế (thẻ BHYT)'], ['suc_khoe', 'Bảo hiểm sức khỏe tư nhân'], ['tai_nan', 'Bảo hiểm tai nạn'],
+    ['nhan_tho', 'Bảo hiểm nhân thọ'], ['khong', 'Không có'], ['khong_ro', 'Không rõ']] },
+  { id: 'muc_tieu', loai: 'muc_tieu', tieude: 'Mục tiêu tiền lớn nhất của bạn là gì?', goiy: 'Chọn việc, ghi số tiền cần, và khi nào cần.' },
+  { id: 'sap_dau_tu', loai: 'nhieu', tieude: '3 tháng tới, bạn đang tính bỏ tiền vào đâu?', goiy: 'Chọn tất cả những gì bạn đang tính.', rieng: ['chua'], ds: [
+    ['chua', 'Chưa định gì'], ['tiet_kiem_vang', 'Gửi tiết kiệm, mua vàng'], ['co_phieu_tu', 'Cổ phiếu, quỹ (tự tìm hiểu)'],
+    ['co_phieu_nhom', 'Cổ phiếu theo nhóm Zalo, Telegram, người hô'], ['du_an', 'Dự án, app trả lãi cố định hằng tháng'],
+    ['tien_so', 'Tiền số, sàn nước ngoài'], ['phai_sinh', 'Forex, phái sinh, future'], ['dat_nen', 'Đất nền, bất động sản dự án'], ['bh_dau_tu', 'Bảo hiểm kèm đầu tư'],
+    ['gop_von', 'Góp vốn làm ăn với người quen'], ['hui', 'Chơi hụi']] },
+  { id: 'gioi_thieu', loai: 'mot', tieude: 'Đã có ai giới thiệu cho bạn một khoản cụ thể chưa?',
+    hien: a => (a.sap_dau_tu || []).some(x => DAU_TU_RUI_RO.includes(x)), ds: [
+    ['co_dang_tinh', 'Có, mình đang tính'], ['co_da_bo', 'Có, mình đã bỏ tiền vào'], ['tu_tim', 'Chưa, mình tự tìm hiểu']] }
+];
+
+const MUC_TIEU = [['nha', 'Mua nhà'], ['xe', 'Mua xe'], ['cuoi', 'Cưới'], ['con_hoc', 'Cho con đi học'], ['nghi_huu', 'Nghỉ hưu'], ['khac', 'Việc khác']];
+const MUC_TIEU_CHU = { nha: 'mua nhà', xe: 'mua xe', cuoi: 'cưới', con_hoc: 'cho con đi học', nghi_huu: 'nghỉ hưu', khac: 'mục tiêu của bạn' };
+const SO_NAM = [1, 2, 3, 5, 10];
+
+/* ================= TRẠNG THÁI ================= */
+const $app = document.getElementById('app');
+let a = {};
+let hienTai = null;      // id câu đang hiện; null = màn mở đầu
+let phien = { id: '', nguon: '', tu: '', ten: '', email: '', dongYLuu: false, dongYThu: false };
+let daXong = false;
+
+function layNguon() {
+  try {
+    const q = new URLSearchParams(location.search);
+    phien.nguon = q.get('nguon') || '';
+    phien.tu = q.get('tu') || '';
+    if (q.get('thu') === '1') vaoThu();
+  } catch (e) {}
+  try {
+    if (window.google && google.script && google.script.url) {
+      google.script.url.getLocation(loc => {
+        const p = loc.parameter || {};
+        phien.nguon = p.nguon || phien.nguon;
+        phien.tu = p.tu || phien.tu;
+        if (p.thu === '1') vaoThu();
+      });
+    }
+  } catch (e) {}
+}
+// Link thử (?thu=1): vào thẳng câu hỏi, không nhập tên, email, không lưu Sheet, không gửi email
+function vaoThu() {
+  if (phien.thu) return;
+  phien.thu = true;
+  if (hienTai || daXong) return;
+  Object.assign(phien, { ten: 'bạn', email: '' });
+  hienTai = dsHien()[0].id;
+  ve();
+}
+
+/* ================= TIỆN ÍCH ================= */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function docSo(s, laTuoi) {
+  s = String(s == null ? '' : s).trim().toLowerCase().replace(/\s/g, '');
+  if (!s) return null;
+  let nhan = 1;
+  if (!laTuoi && /tỷ|tỉ|ty/.test(s)) nhan = 1000;
+  s = s.replace(/[^\d.,]/g, '');
+  if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  if ((s.match(/,/g) || []).length > 1) s = s.replace(/,/g, '');
+  s = s.replace(',', '.');
+  let n = parseFloat(s);
+  if (isNaN(n)) return null;
+  n *= nhan;
+  if (!laTuoi && n >= 100000) n = n / 1e6; // gõ cả số đồng, ví dụ 15000000
+  return n;
+}
+function hienSo(v) { return v == null ? '' : String(Math.round(v * 100) / 100).replace('.', ','); }
+function so1(x) {
+  const ax = Math.abs(x);
+  let s = ax < 100 ? String(Math.round(x * 10) / 10) : String(Math.round(x));
+  s = s.replace('.', ',');
+  return s.replace(/^(-?\d+)/, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
+}
+function tr(x) { // x tính bằng triệu
+  if (!isFinite(x)) return '—';
+  const ax = Math.abs(x);
+  if (ax >= 1000) return so1(x / 1000) + ' tỷ';
+  if (ax < 1 && ax > 0) return so1(Math.round(x * 1000 / 10) * 10) + ' nghìn';
+  return so1(x) + ' triệu';
+}
+function thoiGian(thang) {
+  thang = Math.ceil(thang);
+  if (thang <= 24) return thang + ' tháng';
+  return 'khoảng ' + so1(Math.round(thang / 6) / 2) + ' năm';
+}
+function tong(o) { return Object.values(o || {}).reduce((s, v) => s + (typeof v === 'number' ? v : 0), 0); }
+function nhanCua(cauId, v) {
+  const c = CAU.find(x => x.id === cauId);
+  if (!c || !c.ds) return v;
+  const f = c.ds.find(x => x[0] === v);
+  return f ? f[1] : v;
+}
+function dsHien() { return CAU.filter(c => !c.hien || c.hien(a)); }
+function cauDangHien() { return CAU.find(c => c.id === hienTai); }
+
+/* ================= GỬI DỮ LIỆU ================= */
+function guiDuLieu(goi) {
+  if (phien.thu) return console.log('[Chế độ thử, không lưu]', goi);
+  try {
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withFailureHandler(e => console.warn('Lưu lỗi', e)).luu(goi);
+    } else if (CAI_DAT.DIA_CHI_LUU) {
+      fetch(CAI_DAT.DIA_CHI_LUU, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(goi) });
+    } else {
+      console.log('[Bản thử, chưa nối Google Sheet]', goi);
+    }
+  } catch (e) { console.warn(e); }
+}
+
+/* ================= MÀN MỞ ĐẦU ================= */
+const HINH_DONG_HO = `<svg class="dongho" viewBox="0 0 240 168" role="img" aria-label="Đồng hồ điểm sức khỏe tài chính: đỏ, vàng, xanh">
+  <defs><linearGradient id="cung-dh" gradientUnits="userSpaceOnUse" x1="17" y1="0" x2="223" y2="0">
+    <stop offset="0" stop-color="#D64545"/><stop offset=".25" stop-color="#E5762F"/><stop offset=".48" stop-color="#E8B400"/><stop offset=".72" stop-color="#7FB43A"/><stop offset="1" stop-color="#2E9E5B"/></linearGradient></defs>
+  <path d="M27 122 A93 93 0 0 1 213 122" fill="none" stroke="url(#cung-dh)" stroke-width="20"/>
+  <path d="M45 122 A75 75 0 0 1 195 122" fill="none" stroke="#2a2a2a" stroke-width="1.5" stroke-dasharray="2 9"/>
+  <defs><linearGradient id="kim-dh" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8C6420"/><stop offset=".3" stop-color="#B5852F"/><stop offset=".5" stop-color="#C9A35C"/><stop offset=".7" stop-color="#B5852F"/><stop offset="1" stop-color="#8C6420"/></linearGradient></defs>
+  <g class="kim"><path d="M115.5 122 L120 42 L124.5 122 Z" fill="url(#kim-dh)"/></g>
+  <circle cx="120" cy="122" r="11" fill="url(#kim-dh)"/><circle cx="120" cy="122" r="4" fill="#1E2D3D"/>
+  <text x="120" y="160" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">? / 100</text>
+</svg>`;
+// Nền đồng xu vàng ánh kim, nằm yên, mờ phía sau phần đầu trang
+const VI_TRI_XU = [ // x, y, cỡ, xoay, loại (m = mặt, n = nghiêng), mờ
+  [-22, 30, 92, -15, 'm', 1], [318, 6, 70, 20, 'm', 0], [342, 150, 58, 0, 'n', 0], [6, 245, 52, 0, 'n', 1],
+  [296, 318, 96, -25, 'm', 1], [-28, 420, 82, 10, 'm', 0], [150, 520, 46, 0, 'n', 0], [328, 505, 62, 30, 'm', 0],
+  [56, 612, 72, -10, 'm', 1], [250, 640, 52, 0, 'n', 1], [190, 18, 34, 15, 'm', 1]
+];
+const NEN_XU = `<svg class="nen-xu" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="xu-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A561C"/><stop offset=".25" stop-color="#B5852F"/><stop offset=".45" stop-color="#C9A35C"/><stop offset=".6" stop-color="#B5852F"/><stop offset=".85" stop-color="#8C6420"/><stop offset="1" stop-color="#C9A35C"/></linearGradient>
+    <linearGradient id="xu-b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7A561C"/><stop offset=".3" stop-color="#B5852F"/><stop offset=".55" stop-color="#F3DC8C"/><stop offset=".8" stop-color="#B8922A"/><stop offset="1" stop-color="#8C6420"/></linearGradient>
+    <filter id="xu-mo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <symbol id="xu-m" viewBox="-50 -50 100 100">
+      <circle r="48" fill="url(#xu-a)"/><circle r="41" fill="url(#xu-b)"/>
+      <circle r="41" fill="none" stroke="#6E5110" stroke-width="2" opacity=".6"/>
+      <circle r="34" fill="none" stroke="#C9A35C" stroke-width="1.2" opacity=".55" stroke-dasharray="2 3"/>
+      <text y="15" text-anchor="middle" font-size="42" font-weight="800" fill="#6E5110" opacity=".7">₫</text>
+      <ellipse cx="-16" cy="-22" rx="20" ry="7" fill="#fff" opacity=".35" transform="rotate(-35 -16 -22)"/>
+    </symbol>
+    <symbol id="xu-n" viewBox="-50 -50 100 100">
+      <ellipse cy="7" rx="48" ry="17" fill="#5E440C"/>
+      <ellipse rx="48" ry="17" fill="url(#xu-a)"/>
+      <ellipse rx="39" ry="12.5" fill="none" stroke="#6E5110" stroke-width="1.5" opacity=".6"/>
+      <ellipse cx="-14" cy="-6" rx="16" ry="3.5" fill="#fff" opacity=".35"/>
+    </symbol>
+  </defs>
+  ${VI_TRI_XU.map(([x, y, c, r, l, m]) => `<use href="#xu-${l}" x="${x}" y="${y}" width="${c}" height="${c}" transform="rotate(${r} ${x + c / 2} ${y + c / 2})"${m ? ' filter="url(#xu-mo)"' : ''}/>`).join('')}
+</svg>`;
+
+const ICON = {
+  diem: '<svg viewBox="0 0 32 32" fill="none" stroke="#B8922A" stroke-width="2.4" stroke-linecap="round"><path d="M5 22a11 11 0 0 1 22 0"/><path d="M16 22l5-7"/><circle cx="16" cy="22" r="1.6" fill="#B8922A"/></svg>',
+  so: '<svg viewBox="0 0 32 32" fill="none" stroke="#B8922A" stroke-width="2.4" stroke-linecap="round"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/><path d="M11 14h6M14 11v6"/></svg>',
+  viec: '<svg viewBox="0 0 32 32" fill="none" stroke="#B8922A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l2.5 2.5L13 7"/><path d="M6 17l2.5 2.5L13 15"/><path d="M6 25l2.5 2.5L13 23"/><path d="M17 10h9M17 18h9M17 26h9"/></svg>'
+};
+
+function veMoDau() {
+  document.getElementById('hero').innerHTML = `<div class="hero">${NEN_XU}<div class="hero-in">
+      <h1>Sức khỏe tài chính của bạn được mấy điểm?</h1>
+      <p class="phu">Khám sức khỏe tài chính miễn phí · 5 phút</p>
+      ${HINH_DONG_HO}
+      <button class="nut-chinh vang" style="margin-top:16px" data-act="toi-form">Xem điểm của tôi</button>
+    </div></div>`;
+  document.querySelector('#hero [data-act="toi-form"]').onclick = () => {
+    document.getElementById('form-kham').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('ten').focus({ preventScroll: true }), 400);
+  };
+  $app.innerHTML = `
+    <div class="loi-ich">
+      <div>${ICON.diem}Điểm sức khỏe tài chính /100</div>
+      <div>${ICON.so}4 hũ tiền của bạn đầy tới đâu</div>
+      <div>${ICON.viec}3 việc nên làm ngay</div>
+    </div>
+    <div class="the-form" id="form-kham">
+      <h2>Bắt đầu khám</h2>
+      <div class="that">
+        <p>Điểm sẽ càng chính xác khi bạn càng thành thật với bản thân.</p>
+        <p>Đây là công cụ tự chấm điểm: bạn tự trả lời, trang tự tính điểm cho bạn. Câu trả lời được bảo mật, chỉ dùng để tính kết quả.</p>
+        <p>Tối đa 17 câu, chủ yếu bấm chọn, khoảng 5 phút. Ước chừng cũng được nếu không biết chính xác.</p>
+      </div>
+      <input type="text" id="ten" placeholder="Tên của bạn" autocomplete="given-name" value="${esc(phien.ten)}">
+      <input type="email" id="email" placeholder="Email nhận kết quả" autocomplete="email" inputmode="email" value="${esc(phien.email)}">
+      <label class="tich"><input type="checkbox" id="dy1" ${phien.dongYLuu ? 'checked' : ''}>
+        <span>Đồng ý lưu thông tin. Thông tin được bảo mật, không chia sẻ cho ai. Tôi có thể yêu cầu xoá bất cứ lúc nào bằng cách trả lời email.</span></label>
+      <label class="tich"><input type="checkbox" id="dy2" ${phien.dongYThu ? 'checked' : ''}>
+        <span>Tôi muốn nhận Kế hoạch 7 ngày cho riêng tôi và thư hướng dẫn tiếp theo từ VHF. (không bắt buộc)</span></label>
+      <div class="loi" id="loi"></div>
+      <button class="nut-chinh vang" data-act="bat-dau">Bắt đầu khám</button>
+    </div>
+    <p class="nho"><i>Đây là thông tin chung, không phải tư vấn đầu tư cá nhân.</i> ${LINK_KT}</p>`;
+}
+
+function batDau() {
+  const ten = document.getElementById('ten').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const dy1 = document.getElementById('dy1').checked;
+  const dy2 = document.getElementById('dy2').checked;
+  Object.assign(phien, { ten, email, dongYLuu: dy1, dongYThu: dy2 });
+  const loi = document.getElementById('loi');
+  if (!ten) return loi.textContent = 'Cho mình biết tên của bạn nhé.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return loi.textContent = 'Email chưa đúng, bạn xem lại giúp mình.';
+  if (!dy1) return loi.textContent = 'Cần tích ô đầu tiên để trang lưu và gửi kết quả cho bạn.';
+  if (!phien.id) {
+    phien.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    guiDuLieu({ id: phien.id, trang_thai: 'Bắt đầu', thoi_gian: new Date().toISOString(), nguon: phien.nguon, tu: phien.tu,
+      ten, email, dong_y_luu: 'Có', dong_y_nhan_thu: dy2 ? 'Có' : 'Không', cau_toi: tenCau(0, dsHien()[0]) });
+  }
+  // Nhớ tên + email trên máy khách, để sang trang SCAM OR NOT không phải nhập lại
+  try { localStorage.setItem('vhf_khach', JSON.stringify({ id: phien.id, ten, email, dongYThu: dy2 })); } catch (e) {}
+  hienTai = dsHien()[0].id;
+  ve();
+}
+
+/* ================= VẼ CÂU HỎI ================= */
+const VE = {
+  so(c) {
+    return `<div class="o-so"><input data-in="so" inputmode="${c.laSoTuoi ? 'numeric' : 'decimal'}" placeholder="${c.vidu || ''}" value="${hienSo(a[c.id])}"><span>${c.donvi}</span></div>
+      <button class="nut-chinh" data-act="tiep">Tiếp</button>`;
+  },
+  mot(c) {
+    return `<div class="chon">${c.ds.map(([v, t]) => `<button class="nut-chon ${a[c.id] === v ? 'da' : ''}" data-act="chon" data-v="${v}">${t}</button>`).join('')}</div>`;
+  },
+  nhieu(c) {
+    const chon = a[c.id] || [];
+    return `<div class="chon">${c.ds.map(([v, t]) => `<button class="nut-chon ${chon.includes(v) ? 'da' : ''}" data-act="tich" data-v="${v}"><span class="dau-tich">${chon.includes(v) ? '✓' : ''}</span>${t}</button>`).join('')}</div>
+      <button class="nut-chinh" data-act="tiep">Tiếp</button>`;
+  },
+  thang(c) {
+    let h = '<div class="luoi">';
+    for (let i = 1; i <= 10; i++) h += `<button class="nut-chon ${a[c.id] === i ? 'da' : ''}" data-act="chon" data-v="${i}" data-so="1">${i}</button>`;
+    return h + '</div><div class="nhan-thang"><span>Rất tệ</span><span>Rất tốt</span></div>';
+  },
+  cac_so(c) {
+    const v = a[c.id] || {};
+    return c.dong.map(([k, t]) => `<div class="dong"><label>${t}</label><div class="o-so"><input data-in="dong" data-k="${k}" inputmode="decimal" placeholder="0" value="${hienSo(v[k])}"><span>triệu</span></div></div>`).join('')
+      + `<p class="nho" id="tong-chi">${tongChiChu()}</p><button class="nut-chinh" data-act="tiep">Tiếp</button>`;
+  },
+  tich_so(c) {
+    const v = a[c.id] || {};
+    const khong = a[c.id + '_khong'];
+    let h = '<div class="chon">';
+    for (const [k, t] of c.ds) {
+      const da = !!v[k];
+      h += `<button class="nut-chon ${da ? 'da' : ''}" data-act="tich-o" data-v="${k}"><span class="dau-tich">${da ? '✓' : ''}</span>${t}</button>`;
+      if (da) {
+        h += '<div class="mo-rong">' + c.truong.map(([f, ten, dv]) => `<div class="dong"><label>${ten}</label><div class="o-so"><input data-in="o" data-o="${k}" data-f="${f}" inputmode="decimal" placeholder="0" value="${hienSo(v[k][f])}"><span>${dv}</span></div></div>`).join('') + '</div>';
+      }
+    }
+    if (c.khong) h += `<button class="nut-chon ${khong ? 'da' : ''}" data-act="tich-khong"><span class="dau-tich">${khong ? '✓' : ''}</span>${c.khong}</button>`;
+    return h + '</div><button class="nut-chinh" data-act="tiep">Tiếp</button>';
+  },
+  muc_tieu(c) {
+    const m = a.muc_tieu || {};
+    return `<div class="dong"><label><b>Để làm gì?</b></label></div>
+      <div class="hang-ngang">${MUC_TIEU.map(([v, t]) => `<button class="nut-chon ${m.muc === v ? 'da' : ''}" data-act="mt-muc" data-v="${v}">${t}</button>`).join('')}</div>
+      <div class="dong"><label><b>Cần bao nhiêu?</b> (1 tỷ = 1000 triệu)</label><div class="o-so"><input data-in="mt" inputmode="decimal" placeholder="Ví dụ: 500" value="${hienSo(m.tien)}"><span>triệu</span></div></div>
+      <div class="dong" style="margin-top:14px"><label><b>Khi nào cần?</b></label></div>
+      <div class="hang-ngang">${SO_NAM.map(n => `<button class="nut-chon ${m.nam === n ? 'da' : ''}" data-act="mt-nam" data-v="${n}">${n} năm nữa</button>`).join('')}</div>
+      <button class="nut-chinh" data-act="tiep">Tiếp</button>
+      <button class="nut-phu" data-act="mt-khong">Mình chưa có mục tiêu</button>`;
+  },
+  chu(c) {
+    return `<textarea data-in="chu" placeholder="Gõ câu hỏi của bạn...">${esc(a[c.id] || '')}</textarea>
+      <button class="nut-chinh vang" data-act="tiep">Xem kết quả</button>`;
+  }
+};
+
+function tongChiChu() {
+  const s = tong(a.chi);
+  return s > 0 ? `Tổng các khoản bạn ghi: <b>${tr(s)}</b>/tháng` : '';
+}
+
+function ve() {
+  if (daXong) return;
+  if (!hienTai) return veMoDau();
+  document.getElementById('hero').innerHTML = '';
+  const ds = dsHien();
+  let i = ds.findIndex(c => c.id === hienTai);
+  if (i < 0) { i = 0; hienTai = ds[0].id; }
+  const c = ds[i];
+  $app.innerHTML = `<div class="tiendo"><i style="width:${Math.round(i / ds.length * 100)}%"></i></div>
+    <div class="socau">Câu ${i + 1}/${CAU.length}</div>
+    <h2>${c.tieude}</h2>
+    ${c.goiy ? `<p class="goiy">${c.goiy}</p>` : ''}
+    ${c.nhac ? `<div class="nhac">${c.nhac}</div>` : ''}
+    ${VE[c.loai](c)}
+    <div class="loi" id="loi"></div>
+    <div class="dieu-huong"><button class="nut-phu" data-act="lui">← Quay lại</button></div>`;
+  // Câu cuối: nút đổi thành "Xem kết quả"
+  if (i === ds.length - 1) {
+    const t = $app.querySelector('[data-act="tiep"]');
+    if (t) { t.textContent = 'Xem kết quả'; t.classList.add('vang'); }
+  }
+  window.scrollTo(0, 0);
+}
+
+function kiemTra(c) {
+  const v = a[c.id];
+  switch (c.loai) {
+    case 'so':
+      if (!(v > 0)) return 'Cần số này để tính đúng cho bạn.';
+      if (c.laSoTuoi && (v < 15 || v > 100)) return 'Bạn xem lại số tuổi giúp mình.';
+      return '';
+    case 'mot': case 'thang': return v == null ? 'Bấm chọn 1 ý nhé.' : '';
+    case 'nhieu': return (v || []).length ? '' : 'Chọn ít nhất 1 ý nhé.';
+    case 'cac_so': return tong(v) > 0 ? '' : 'Điền ít nhất 1 khoản. Không nhớ thì ước chừng.';
+    case 'tich_so': {
+      if (a[c.id + '_khong']) return '';
+      const keys = Object.keys(v || {});
+      if (!keys.length) return c.khong ? `Tích chỗ bạn có, hoặc chọn "${c.khong}".` : 'Tích ít nhất 1 khoản nhé.';
+      const f0 = c.truong[0][0];
+      for (const k of keys) {
+        if (v[k][f0] == null) return `Ghi ${c.truong[0][1].toLowerCase()} cho mục "${nhanCua(c.id, k)}". Không có thì bấm vào mục đó để bỏ tích.`;
+      }
+      // Ghi 0 nghĩa là không có: bỏ mục đó, không báo lỗi
+      const coSo = keys.filter(k => v[k][f0] > 0);
+      if (!coSo.length && !c.khong) return 'Ghi số tiền cho ít nhất 1 khoản. Không có khoản nào thì quay lại câu trước, chọn "Không".';
+      for (const k of keys) if (!coSo.includes(k)) delete v[k];
+      if (!coSo.length) a[c.id + '_khong'] = true;
+      return '';
+    }
+    case 'muc_tieu': {
+      const m = a.muc_tieu || {};
+      if (m.khong) return '';
+      if (!m.muc) return 'Chọn việc bạn muốn làm.';
+      if (!(m.tien > 0)) return 'Ghi số tiền cần (triệu).';
+      if (!m.nam) return 'Chọn khi nào cần.';
+      return '';
+    }
+    default: return '';
+  }
+}
+
+function tiep() {
+  const c = cauDangHien();
+  const loi = kiemTra(c);
+  if (loi) { document.getElementById('loi').textContent = loi; return; }
+  const ds = dsHien();
+  const i = ds.findIndex(x => x.id === hienTai);
+  if (i < ds.length - 1) {
+    hienTai = ds[i + 1].id;
+    ve();
+    // Ghi câu khách đã làm tới, để biết khách bỏ ngang ở câu nào
+    if (i + 1 > (phien.cauXa || 0)) {
+      phien.cauXa = i + 1;
+      if (phien.id) guiDuLieu({ id: phien.id, cau_toi: tenCau(i + 1, ds[i + 1]) });
+    }
+  }
+  else ketThuc();
+}
+function tenCau(i, c) { return `${i + 1}. ${c.tieude}`; }
+function lui() {
+  const ds = dsHien();
+  const i = ds.findIndex(x => x.id === hienTai);
+  hienTai = i > 0 ? ds[i - 1].id : null;
+  ve();
+}
+
+/* ================= SỰ KIỆN ================= */
+$app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  const c = cauDangHien();
+  if (act === 'bat-dau') return batDau();
+  if (act === 'vao-zalo') { if (phien.id) guiDuLieu({ id: phien.id, bam_zalo: 'Có' }); return; }
+  if (act === 'tiep') return tiep();
+  if (act === 'lui') return lui();
+  if (act === 'chon') {
+    a[c.id] = b.dataset.so ? Number(b.dataset.v) : b.dataset.v;
+    ve();
+    setTimeout(tiep, 180);
+    return;
+  }
+  if (act === 'tich') {
+    let ds = (a[c.id] || []).slice();
+    const v = b.dataset.v;
+    if (ds.includes(v)) ds = ds.filter(x => x !== v);
+    else if ((c.rieng || []).includes(v)) ds = [v];
+    else { ds = ds.filter(x => !(c.rieng || []).includes(x)); ds.push(v); }
+    a[c.id] = ds;
+    return ve();
+  }
+  if (act === 'tich-o') {
+    const v = b.dataset.v;
+    a[c.id] = a[c.id] || {};
+    if (a[c.id][v]) delete a[c.id][v]; else a[c.id][v] = {};
+    a[c.id + '_khong'] = false;
+    return ve();
+  }
+  if (act === 'tich-khong') {
+    a[c.id + '_khong'] = !a[c.id + '_khong'];
+    if (a[c.id + '_khong']) a[c.id] = {};
+    return ve();
+  }
+  if (act === 'mt-muc') { a.muc_tieu = Object.assign({}, a.muc_tieu, { muc: b.dataset.v, khong: false }); return ve(); }
+  if (act === 'mt-nam') { a.muc_tieu = Object.assign({}, a.muc_tieu, { nam: Number(b.dataset.v), khong: false }); return ve(); }
+  if (act === 'mt-khong') { a.muc_tieu = { khong: true }; return tiep(); }
+  if (act === 'nhan-scam') return nhanScam();
+  if (act === 'ghi-ten') return ghiTen(b);
+});
+
+$app.addEventListener('input', e => {
+  const t = e.target;
+  const c = cauDangHien();
+  if (!c) return;
+  const kieu = t.dataset.in;
+  if (kieu === 'so') a[c.id] = docSo(t.value, c.laSoTuoi);
+  else if (kieu === 'dong') {
+    a[c.id] = a[c.id] || {};
+    a[c.id][t.dataset.k] = docSo(t.value);
+    const el = document.getElementById('tong-chi'); if (el) el.innerHTML = tongChiChu();
+  } else if (kieu === 'o') { a[c.id][t.dataset.o][t.dataset.f] = docSo(t.value); }
+  else if (kieu === 'mt') { a.muc_tieu = Object.assign({}, a.muc_tieu, { tien: docSo(t.value), khong: false }); }
+  else if (kieu === 'chu') a[c.id] = t.value;
+});
+
+$app.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+    if (!hienTai) batDau();
+    else if (e.target.dataset.in === 'so') tiep();
+  }
+});
+
+/* ================= TÍNH KẾT QUẢ: 4 HŨ ================= */
+/* Đầy hũ này mới tràn sang hũ sau: 1 Chi tiêu → 2 Khẩn cấp → 3 Dự phòng → 4 Đầu tư.
+   Điểm 100 = tổng điểm 4 hũ. Hũ càng đầy, điểm càng cao. */
+const HU = [['Chi tiêu', 25], ['Khẩn cấp', 30], ['Dự phòng', 20], ['Đầu tư', 25]];
+const THANG_DU_PHONG = 3;
+const MOC_MAU = { vang: 25, xanh: 75 }; // dưới 25 đỏ, 25–74 vàng, từ 75 xanh
+const TEN_NO = { nha: 'vay mua nhà', xe: 'vay mua xe', the: 'thẻ tín dụng', vi: 'ví trả sau', app: 'vay qua app, vay tiêu dùng', tra_gop: 'trả góp', nguoi_quen: 'vay người quen', khac: 'khoản nợ khác' };
+
+/* Việc nên làm dùng chung (giữ cùng 1 câu để không lặp ý) */
+const VIEC_KC = 'Ngày nhận tiền, để riêng tiền chi tiêu cơ bản, phần dư chuyển ngay vào hũ khẩn cấp, trước khi mua sắm.';
+const VIEC_MT = 'Viết ra mục tiêu cho hũ đầu tư: bao nhiêu tiền, để làm gì, khi nào cần dùng.';
+const VIEC_HIEU = 'Chỉ bỏ tiền vào thứ bạn giải thích được tiền lời từ đâu ra.';
+const VIEC_GIAM = 'Xem 3 khoản chi lớn nhất của bạn, chọn 1 khoản để giảm ngay tháng này.';
+const VIEC_GHI = 'Ghi mọi khoản chi trong 7 ngày. Chỉ ghi, chưa cắt.';
+function viecTach(s) { return `Ngày nhận tiền, để riêng tiền chi tiêu cơ bản (khoảng ${tr(s.canThang)}), phần dư chuyển ngay sang 1 tài khoản riêng.`; }
+function viecLaiCao(s) { return `Trả dồn vào khoản lãi cao nhất trước (${TEN_NO[s.noTop] || 'khoản nợ lãi cao'}), các khoản khác chỉ trả đủ và đúng hạn.`; }
+function cachTangThuNhap(a, s) {
+  if (s.batThuong) return 'nhận thêm việc, tìm thêm khách';
+  if (['sinh_vien', 'noi_tro', 'huu'].includes(a.nguon)) return 'nhận làm thêm';
+  return 'làm thêm, xin tăng lương, học thêm kỹ năng để đổi việc lương cao hơn';
+}
+function viecDuPhong(s) { return `Phần dư mỗi tháng giờ đổ sang hũ dự phòng, tới khi đủ 3 tháng chi tiêu, khoảng ${tr(s.P)}.`; }
+
+function traTheToiThieu(B) {
+  let thang = 0, lai = 0;
+  const r = CAI_DAT.LAI.the / 12;
+  while (B > 0.0005 && thang < 600) {
+    const l = B * r; lai += l; B += l;
+    const p = Math.min(B, Math.max(B * CAI_DAT.TRA_THE_TOI_THIEU, 0.05));
+    B -= p; thang++;
+  }
+  return { thang, lai };
+}
+
+function tinh(a) {
+  const nam = new Date().getFullYear();
+  const I = a.thu_nhap || 0;
+  const chi = a.chi || {};
+  const S = tong(chi);
+  const coNo = a.co_no === 'co';
+  const no = coNo ? (a.no || {}) : {};
+  let D = 0, H = 0, laiNam = 0, tongNo = 0;
+  const laiTheo = {};
+  for (const k in no) {
+    const con = no[k].con || 0, tra = no[k].tra || 0;
+    D += tra; tongNo += con;
+    if (NO_LAI_CAO.includes(k)) H += con;
+    const l = con * (CAI_DAT.LAI[k] != null ? CAI_DAT.LAI[k] : .15);
+    laiNam += l; laiTheo[k] = l;
+  }
+  const noTop = Object.keys(laiTheo).sort((x, y) => laiTheo[y] - laiTheo[x])[0] || '';
+  const ts = a.tai_san || {};
+  const v = k => (ts[k] && ts[k].so) || 0;
+  // Tiền rút ra được ngay: đổ vào hũ 2 trước, đầy rồi mới sang hũ 3
+  const L = v('tien_mat') + v('tiet_kiem') + v('vang');
+  // Tiền ở kênh đầu tư: hũ 4
+  const W = v('co_phieu') + v('dat') + v('tien_so');
+  // Ngoài 4 hũ: chỗ rủi ro cao, dễ mất
+  const R = v('hui') + v('cho_vay') + v('app_lai') + v('phai_sinh');
+  const A = L + W + R;
+  const phuThuoc = (chi.con || 0) + (chi.bo_me || 0);
+  const batThuong = ['kinh_doanh', 'tu_do'].includes(a.nguon);
+  // Hũ khẩn cấp: 3 tháng chi tiêu nếu thu nhập đều; 6 tháng nếu thu nhập không đều hoặc đang lo tiền cho người thân
+  const T = (batThuong || phuThuoc > 0) ? 6 : 3;
+  const canThang = S + D;
+  const K = T * canThang, P = THANG_DU_PHONG * canThang;
+  const M = canThang > 0 ? L / canThang : 99;
+  const ngay = Math.max(1, Math.round(M * 30));
+  const F = I - S - D;
+  const f = I > 0 ? F / I : -1;
+  const r = coNo && I > 0 ? D / I : 0;
+  const bh = a.bao_hiem || [];
+
+  // Cờ đỏ: hũ chi tiêu không đủ
+  const coDo = [];
+  if (F < 0) coDo.push('Tiền vào chưa đủ chi tiêu và trả nợ');
+  if (coNo && r > .5) coDo.push('Trả nợ hơn nửa thu nhập');
+  if (coNo && ['dao_no', 'qua_han'].includes(a.dung_han)) coDo.push('Vay chỗ này trả chỗ kia hoặc nợ quá hạn');
+
+  // Hũ 1 · Chi tiêu (25): còn dư (10) + ngày nhận tiền có tách tiền (7) + nợ không ăn hết phần dư (8)
+  let h1 = (F < 0 ? 0 : f < .05 ? 3 : f < .1 ? 6 : 10)
+    + ({ de_danh_truoc: 7, tra_truoc: 4 }[a.luong_ve] || 0)
+    + (coNo ? (r < .3 ? 3 : r <= .5 ? 1 : 0) + (H === 0 ? 3 : 0) + ({ luon: 2, tre_it: 1 }[a.dung_han] || 0) : 8);
+  const thieu1 = [];
+  if (F < 0) thieu1.push('tiền vào chưa đủ chi tiêu và trả nợ');
+  else if (f < .1) thieu1.push('mỗi tháng dư chưa tới 10% thu nhập');
+  if (a.luong_ve === 'tra_truoc') thieu1.push('cuối tháng mới để dành, chưa chuyển ngay ngày nhận tiền');
+  else if (a.luong_ve === 'tieu_truoc') thieu1.push('chưa để dành đều mỗi tháng');
+  if (coNo) {
+    if (H > 0) thieu1.push(`còn ${tr(H)} nợ lãi cao`);
+    if (r >= .3) thieu1.push(`trả nợ bằng ${Math.round(r * 100)}% thu nhập`);
+    if (['dao_no', 'qua_han'].includes(a.dung_han)) thieu1.push('đang vay chỗ này trả chỗ kia hoặc có nợ quá hạn');
+    else if (a.dung_han && a.dung_han !== 'luon') thieu1.push('có lúc trả nợ trễ hạn');
+  }
+  const day1 = !coDo.length && H === 0 && h1 >= 20;
+  if (!day1) h1 = Math.min(h1, 19);
+
+  // Hũ 2 · Khẩn cấp (30), hũ 3 · Dự phòng (20)
+  const h2Tien = Math.min(L, K), h3Tien = Math.min(Math.max(L - K, 0), P);
+  const p2 = K > 0 ? h2Tien / K : 1, p3 = P > 0 ? h3Tien / P : 1;
+
+  // Hũ 4 · Đầu tư (25): đã bắt đầu (10) + có mục tiêu (8) + phần dư đủ cho mục tiêu (7).
+  // Chỉ được tính theo mức đầy của hũ 2 và 3.
+  // Nhiều tiền ở chỗ rủi ro cao (từ 10% tiền tích lũy) thì hũ 4 mất 10 điểm "đã bắt đầu"
+  const m = a.muc_tieu || {};
+  const coMucTieu = !m.khong && m.tien > 0 && m.nam;
+  const nhieuRuiRo = R > 0 && R / Math.max(A, 1) >= .1;
+  let canMoiThang = 0, namCan = Infinity, h4Tho = W > 0 && !nhieuRuiRo ? 10 : 0;
+  if (coMucTieu) {
+    canMoiThang = m.tien / (m.nam * 12);
+    namCan = F > 0 ? m.tien / (F * 12) : Infinity;
+    h4Tho += 8 + (F >= canMoiThang ? 7 : F >= canMoiThang / 2 ? 3 : 0);
+  }
+  const g4 = K + P > 0 ? Math.min(L / (K + P), 1) : 1;
+
+  const hu = [h1, 30 * p2, 20 * p3, h4Tho * g4].map(x => Math.round(x));
+  const phan = [h1 / HU[0][1], p2, p3, h4Tho * g4 / HU[3][1]];
+  const dayHu = [day1, L >= K, L >= K + P, hu[3] >= HU[3][1]];
+  const diem = hu.reduce((s, x) => s + x, 0);
+
+  // Hũ đang đổ: hũ đầu tiên chưa đầy, theo đúng thứ tự
+  const huDangDo = !day1 ? 1 : L < K ? 2 : L < K + P ? 3 : 4;
+  const thieu = huDangDo === 2 ? K - L : huDangDo === 3 ? K + P - L : 0;
+  const thangDay = thieu > 0 && F > 0 ? thieu / F : Infinity;
+
+  // Cảnh báo: chỉ để hiện nhận xét và ghi Sheet, không đổi màu
+  const coVang = [];
+  if (nhieuRuiRo) coVang.push('Nhiều tiền ở chỗ dễ mất');
+  if (W > 0 && L < K) coVang.push('Đầu tư khi hũ khẩn cấp chưa đầy');
+  if (a.gioi_thieu === 'co_da_bo') coVang.push('Đã bỏ tiền vào khoản rủi ro');
+  // Màu đi theo điểm: đỏ dưới 25, vàng 25–74, xanh từ 75
+  const mau = diem < MOC_MAU.vang ? 'do' : diem < MOC_MAU.xanh ? 'vang' : 'xanh';
+
+  // Luồng SCAM
+  const sap = a.sap_dau_tu || [];
+  const ruiRoSap = sap.filter(x => DAU_TU_RUI_RO.includes(x));
+  const scam = ruiRoSap.length > 0 || v('app_lai') > 0 || v('phai_sinh') > 0;
+
+  const s = { nam, I, S, D, H, L, W, R, A, T, K, P, M, ngay, F, f, r, canThang, laiNam, laiTheo, noTop, tongNo, phuThuoc, batThuong, coNo, no, chi, ts, v, bh, m,
+    coMucTieu, canMoiThang, namCan, nhieuRuiRo, hu, phan, dayHu, day1, thieu1, h2Tien, h3Tien, h4Tho, g4, huDangDo, thieu, thangDay, diem, mau, coDo, coVang, scam, ruiRoSap };
+  s.phatHien = timPhatHien(a, s);
+  return s;
+}
+
+function lyDoT(s) {
+  if (s.T === 3) return 'Vì thu nhập của bạn khá đều,';
+  return s.batThuong ? 'Vì thu nhập của bạn không đều,' : 'Vì bạn đang lo tiền cho người thân,';
+}
+function noiDeMat(s) {
+  return [['phai_sinh', 'forex, phái sinh, future'], ['hui', 'hụi'], ['cho_vay', 'cho vay lấy lãi'], ['app_lai', 'app, dự án']].filter(([k]) => s.v(k) > 0).map(x => x[1]).join(', ');
+}
+
+/* ================= PHÁT HIỆN + NHẬN XÉT ================= */
+function timPhatHien(a, s) {
+  const ds = [];
+  const { I, F, M, T, K, P, L, W, ngay, chi, v, canThang } = s;
+
+  if (F < 0) ds.push({ k: 'thieu_hut', w: 5, dau: ['het_tien', 'no', 'thu_nhap_thap'], ten: 'Hũ chi tiêu tháng nào cũng hụt',
+    dong: [`Mỗi tháng bạn tiêu và trả nợ khoảng ${tr(canThang)}, nhưng chỉ có ${tr(I)} tiền vào.`,
+      `Tức là mỗi tháng hụt ${tr(-F)}. Một năm là ${tr(-F * 12)} phải đi vay hoặc lấy từ tiền cũ.`],
+    cham: 'Hũ đầu tiên còn hụt thì không có gì để đổ sang các hũ sau, và nợ sẽ tự lớn lên dù bạn không mua gì thêm.',
+    viec: VIEC_GIAM });
+  else if (!s.day1) ds.push({ k: 'hu1', w: 2.5, dau: ['het_tien', 'no', 'thu_nhap_thap'], ten: 'Hũ chi tiêu chưa đầy',
+    dong: [`Mỗi tháng bạn có ${tr(I)} tiền vào, chi tiêu và trả nợ ${tr(canThang)}, dư ${tr(F)}.`,
+      `Hũ này chưa đầy vì ${s.thieu1.join(', ')}.`],
+    cham: 'Hũ chi tiêu chưa vững thì tiền không đều đặn sang được hũ khẩn cấp.',
+    viec: a.luong_ve !== 'de_danh_truoc' ? viecTach(s) : s.H > 0 ? viecLaiCao(s) : VIEC_GIAM });
+
+  const an = chi.an_ngoai || 0;
+  if (an >= 1.5 && (an * 12 > Math.max(F, 0) * 12 || an / I >= .1)) ds.push({ k: 'an_ngoai', w: an * 12 / I * .6, dau: ['het_tien', 'ban_be'], ten: 'Tiền ăn ngoài cả năm',
+    dong: [`Ăn ngoài, cà phê, gọi đồ ăn: ${tr(an)} mỗi tháng. Một năm là ${tr(an * 12)}.`,
+      F > 0 ? `Cả năm bạn dư ra được khoảng ${tr(F * 12)}. Khoản ăn ngoài còn lớn hơn số đó.` : 'Trong khi cả năm bạn chưa dư ra được đồng nào.'],
+    cham: 'Không cần bỏ hẳn. Chỉ cần biết con số này là bạn đã khác trước.',
+    viec: `Chọn 2 ngày mỗi tuần không gọi đồ ăn. Mỗi tháng giữ lại được khoảng ${tr(an * 2 / 7)}.` });
+
+  if (L < K) {
+    const thieu = K - L;
+    ds.push({ k: 'khan_cap', w: thieu / I, dau: ['mat_viec', 'bo_me', 'con_cai', 'thu_nhap_thap'], ten: 'Hũ khẩn cấp: bạn sống được bao lâu nếu mất nguồn thu',
+      dong: [L > 0 ? `Nếu mai bạn mất nguồn thu, tiền rút ra được ngay của bạn đủ sống khoảng ${ngay} ngày.` : 'Nếu mai bạn mất nguồn thu, bạn chưa có khoản nào để sống tiếp.',
+        `${lyDoT(s)} hũ khẩn cấp nên đủ ${T} tháng chi tiêu, tức khoảng ${tr(K)}. Bạn còn thiếu ${tr(thieu)}.`,
+        F > 0 ? `Đổ hết phần dư ${tr(F)} mỗi tháng vào hũ này thì ${thoiGian(thieu / F)} nữa đầy.` : 'Hiện mỗi tháng chưa dư ra tiền, nên hũ này chưa tự đầy lên được.'],
+      cham: M < 1 ? 'Nghĩa là chỉ cần 1 tháng không có tiền vào, bạn sẽ phải đi vay.' : 'Một lần ốm hay mất việc là đủ để bạn phải đi vay.',
+      viec: VIEC_KC });
+  } else if (L < K + P) {
+    const thieu = K + P - L;
+    ds.push({ k: 'du_phong', w: thieu / I * .6, dau: ['bo_me', 'con_cai', 'ban_be'], ten: 'Hũ dự phòng cho chuyện bất ngờ',
+      dong: [`Hũ khẩn cấp của bạn đã đủ ${T} tháng chi tiêu.`,
+        `Hũ tiếp theo là dự phòng: 3 tháng chi tiêu, khoảng ${tr(P)}, cho chuyện bất ngờ như hỏng xe, đám cưới, sửa nhà. Bạn còn thiếu ${tr(thieu)}.`,
+        F > 0 ? `Với phần dư ${tr(F)} mỗi tháng, ${thoiGian(thieu / F)} nữa hũ này đầy.` : 'Hiện mỗi tháng chưa dư ra tiền, nên hũ này chưa tự đầy lên được.'],
+      cham: 'Không có hũ dự phòng thì mỗi chuyện bất ngờ sẽ lấy tiền từ hũ khẩn cấp.',
+      viec: viecDuPhong(s) });
+  }
+
+  if (W > 0 && L < K) {
+    const noi = [['co_phieu', 'cổ phiếu, chứng chỉ quỹ'], ['dat', 'đất, nhà'], ['tien_so', 'tiền số']].filter(([k]) => v(k) > 0).map(x => x[1]).join(', ');
+    ds.push({ k: 'sai_thu_tu', w: Math.min(W, K - L) / I + 1.5, dau: ['so_mat', 'ban_be', 'mat_viec'], ten: 'Đầu tư khi hũ khẩn cấp chưa đầy',
+      dong: [`Bạn đang có ${tr(W)} ở ${noi}, trong khi hũ khẩn cấp mới có ${tr(L)} trên ${tr(K)} cần có.`,
+        'Gặp chuyện cần tiền gấp như ốm đau, mất việc, bạn sẽ phải bán khoản đầu tư, có khi đúng lúc đang lỗ.'],
+      cham: 'Đầy hũ khẩn cấp trước, tiền mới tràn sang hũ đầu tư.',
+      viec: (s.H > 0 ? 'Phần dư mỗi tháng trả hết nợ lãi cao trước, rồi đổ vào hũ khẩn cấp' : 'Phần dư mỗi tháng đổ vào hũ khẩn cấp trước')
+        + `, tới khi đủ ${tr(K)}. Trong lúc đó chưa bỏ thêm tiền vào đầu tư.` });
+  }
+
+  const pt = s.phuThuoc;
+  if (I > 0 && pt / I >= .2 && L < K) {
+    const ai = (chi.con && chi.bo_me) ? 'bố mẹ và con' : chi.con ? 'con' : 'bố mẹ, người thân';
+    ds.push({ k: 'ganh', w: 3 + (T - M) / T * 3, dau: ['bo_me', 'con_cai', 'mat_viec'], ten: 'Lo cho cả nhà nhưng hũ khẩn cấp chưa đầy',
+      dong: [`Mỗi tháng bạn lo cho ${ai} ${tr(pt)}, bằng ${Math.round(pt / I * 100)}% thu nhập.`,
+        L > 0 ? `Nhưng nếu chính bạn nghỉ làm, tiền chỉ đủ sống ${ngay} ngày.` : 'Nhưng nếu chính bạn nghỉ làm, bạn chưa có khoản nào để dựa vào.'],
+      cham: 'Cả nhà trông vào bạn. Còn bạn thì chưa có hũ khẩn cấp cho chính mình.',
+      viec: 'Trước khi gửi tiền cho ai, để riêng cho hũ khẩn cấp 1 khoản nhỏ, dù chỉ 5% thu nhập.' });
+  }
+
+  if (s.laiNam >= 1) {
+    const thang = s.laiNam / I;
+    ds.push({ k: 'tien_lai', w: thang, dau: ['no', 'het_tien'], ten: 'Tiền lãi bạn trả mỗi năm',
+      dong: [`Mỗi năm bạn đang trả khoảng ${tr(s.laiNam)} tiền lãi.`,
+        thang >= 1 ? `Bằng ${so1(thang)} tháng thu nhập.` : `Bằng khoảng ${Math.max(1, Math.round(thang * 26))} ngày làm việc của bạn.`,
+        `Nhiều nhất là khoản ${TEN_NO[s.noTop]}.`],
+      cham: 'Đó là tiền bạn làm ra nhưng không còn là của bạn, và không đổ được vào hũ nào.',
+      viec: viecLaiCao(s) });
+  }
+
+  if (s.no.the && a.tra_the === 'toi_thieu' && s.no.the.con > 0) {
+    const sim = traTheToiThieu(s.no.the.con);
+    const namTra = sim.thang / 12;
+    ds.push({ k: 'the_toi_thieu', w: sim.lai / I + 2, dau: ['no'], ten: 'Cái giá của trả thẻ tối thiểu',
+      dong: [`Khoản thẻ còn ${tr(s.no.the.con)}, bạn đang trả số tối thiểu.`,
+        sim.thang >= 600 ? 'Cứ trả như vậy thì gần như không bao giờ hết nợ.' : `Cứ trả như vậy thì mất khoảng ${namTra >= 3 ? Math.round(namTra) + ' năm' : thoiGian(sim.thang)} mới hết.`,
+        `Tiền lãi phải trả thêm khoảng ${tr(sim.lai)}.`],
+      cham: 'Trả tối thiểu nghe nhẹ, nhưng là cách trả lâu nhất và tốn nhất.',
+      viec: 'Tháng này trả thẻ nhiều hơn số tối thiểu, dù chỉ thêm 500 nghìn.' });
+  }
+
+  if (s.coMucTieu && (F <= 0 || s.namCan > s.m.nam * 1.2)) {
+    const m = s.m, namDat = s.nam + m.nam;
+    ds.push({ k: 'muc_tieu', w: Math.min((s.canMoiThang - Math.max(F, 0)) * 12 / I, 6), dau: ['ban_be', 'con_cai', 'so_mat'], ten: 'Bao giờ bạn đạt mục tiêu',
+      dong: [`Bạn muốn có ${tr(m.tien)} để ${MUC_TIEU_CHU[m.muc]} trong ${m.nam} năm nữa (năm ${namDat}).`,
+        F > 0 ? `Với phần dư mỗi tháng hiện tại (${tr(F)}), bạn cần khoảng ${so1(s.namCan)} năm, tức tới năm ${s.nam + Math.ceil(s.namCan)}.`
+          : 'Hiện mỗi tháng bạn chưa dư ra tiền, nên với cách tiêu hiện tại mục tiêu này chưa có ngày đạt.',
+        `Muốn kịp năm ${namDat}, mỗi tháng cần để dành khoảng ${tr(s.canMoiThang)}.`],
+      cham: 'Không phải bạn không làm được. Là với cách hiện tại thì chưa tới được.',
+      viec: `Mỗi tháng cần để dành thêm khoảng ${tr(s.canMoiThang - Math.max(F, 0))}. Viết ra 2 cách để có thêm số đó: tăng thu nhập (${cachTangThuNhap(a, s)}), hoặc cắt 1 khoản chi lớn. Tiền thưởng, lương tháng 13 cũng dồn vào mục tiêu này.` });
+  }
+
+  if (s.R > 0 && (s.R / Math.max(s.A, 1) >= .1 || s.R >= 20)) {
+    ds.push({ k: 'de_mat', w: s.R / I, dau: ['so_mat'], ten: 'Tiền nằm ngoài 4 hũ, ở chỗ dễ mất',
+      dong: [`${tr(s.R)}, tức ${Math.round(s.R / Math.max(s.A, 1) * 100)}% tiền tích lũy của bạn, đang ở ${noiDeMat(s)}.`,
+        'Những chỗ này không thuộc hũ nào, và không có ai bảo đảm cho bạn.']
+        .concat(v('phai_sinh') > 0 ? ['Forex, phái sinh, future cho bạn đặt lệnh lớn gấp nhiều lần số tiền bỏ vào, nên lỗ cũng gấp nhiều lần. Có thể mất hết trong vài ngày.'] : [])
+        .concat([F > 0 ? `Nếu mất hết khoản này, bạn mất số tiền bằng ${so1(s.R / F)} tháng để dành.` : `Nếu mất hết khoản này, bạn mất số tiền bằng ${so1(s.R / I)} tháng thu nhập.`]),
+      cham: 'Mất tiền ở những chỗ này thường không lấy lại được.',
+      viec: (v('hui') + v('cho_vay') + v('app_lai') > 0)
+        ? 'Viết ra từng khoản: đưa cho ai, khi nào lấy lại, có giấy tờ gì không.'
+        : 'Chỉ để ở forex, phái sinh, future số tiền mà mất hết bạn vẫn không phải rút tiền ở 3 hũ đầu.' });
+  }
+
+  const nhanRoi = v('tien_mat') - canThang;
+  if (nhanRoi >= 30) {
+    const them = nhanRoi * CAI_DAT.LAI_TIET_KIEM;
+    ds.push({ k: 'nam_im', w: them / I, dau: ['so_mat', 'ban_be'], ten: 'Tiền đang để không',
+      dong: [`Bạn để khoảng ${tr(v('tien_mat'))} ở tiền mặt và tài khoản thanh toán. Phần này gần như không sinh lãi.`,
+        `Giữ lại 1 tháng chi tiêu, phần còn lại (${tr(nhanRoi)}) nếu gửi có kỳ hạn thì mỗi năm có thêm khoảng ${tr(them)} (lãi khoảng ${Math.round(CAI_DAT.LAI_TIET_KIEM * 100)}%/năm).`],
+      cham: 'Tiền để không cũng là tiền đang mất giá mỗi năm.',
+      viec: 'Tách tiền thành 2 phần: tiền tiêu tháng này, và tiền của hũ khẩn cấp, dự phòng chưa dùng tới.' });
+  }
+
+  if (!s.bh.includes('bhyt') && (pt > 0 || L < K)) ds.push({ k: 'bao_hiem', w: pt > 0 ? 1.5 : .8, dau: ['bo_me', 'con_cai', 'mat_viec'], ten: 'Chưa có bảo hiểm y tế',
+    dong: ['Bạn chưa có, hoặc không chắc mình có, thẻ bảo hiểm y tế.', 'Chỉ 1 lần nằm viện là có thể mất số tiền bằng nhiều tháng để dành.'],
+    cham: 'Đây là khoản rẻ nhất để hũ khẩn cấp không bị rút cạn khi ốm đau.',
+    viec: 'Kiểm tra thẻ bảo hiểm y tế của bạn và người nhà. Chưa có thì hỏi cách mua bảo hiểm y tế hộ gia đình.' });
+
+  if (!ds.length) ds.push({ k: 'vung', w: 1, dau: [], ten: 'Ba hũ đầu đã đầy',
+    dong: [`Mỗi tháng bạn dư ${Math.round(s.f * 100)}% thu nhập. Hũ khẩn cấp và dự phòng đã đủ ${T + THANG_DU_PHONG} tháng chi tiêu.`, 'Bạn đã làm đúng những việc khó nhất.'],
+    cham: s.coMucTieu ? 'Từ giờ phần dư mỗi tháng có thể tràn sang hũ đầu tư.' : 'Điều còn thiếu là kế hoạch cho hũ đầu tư: tiền dư mỗi tháng sẽ đi đâu, để làm gì.',
+    viec: s.coMucTieu ? VIEC_HIEU : VIEC_MT });
+
+  const lo = a.lo_nhat;
+  ds.forEach(p => { p.trung = p.dau.includes(lo); p.diem = p.w * (p.trung ? 3 : 1); });
+  ds.sort((x, y) => y.diem - x.diem);
+  return ds;
+}
+
+/* 3 việc nên làm theo hũ đang đổ */
+const VIEC_THEO_HU = {
+  1: s => {
+    const ds = [];
+    if (s.coDo.length && s.coNo) ds.push('Liệt kê mọi khoản nợ: còn bao nhiêu, trả mỗi tháng bao nhiêu, hạn ngày nào.', 'Không vay khoản mới để trả khoản cũ.');
+    if (s.H > 0) ds.push(viecLaiCao(s));
+    if (s.f < .1) ds.push(VIEC_GIAM);
+    if (s.F < 0) ds.push(VIEC_GHI, 'Không vay thêm để bù phần hụt.');
+    else ds.push(viecTach(s));
+    ds.push(VIEC_GHI);
+    return ds;
+  },
+  2: s => [VIEC_KC, 'Mở 1 tài khoản riêng chỉ làm hũ khẩn cấp, không dùng thẻ của tài khoản này để tiêu.',
+    s.M < 1 ? `Mốc đầu tiên: đủ 1 tháng chi tiêu, khoảng ${tr(s.canThang)}. Sau đó tới ${s.T} tháng, khoảng ${tr(s.K)}.` : `Mốc tiếp theo: đủ ${s.T} tháng chi tiêu, khoảng ${tr(s.K)}.`,
+    'Kiểm tra thẻ bảo hiểm y tế của bạn và người nhà còn hạn không.'],
+  3: s => [viecDuPhong(s), 'Dùng hũ dự phòng cho chuyện bất ngờ: hỏng xe, đám cưới, sửa nhà. Dùng tới đâu thì đổ lại tới đó.',
+    'Tiền của hũ khẩn cấp và dự phòng chưa dùng tới thì gửi có kỳ hạn.'],
+  4: s => s.coMucTieu
+    ? [VIEC_HIEU, 'Bắt đầu với số tiền nhỏ. Nếu mất cũng không phải rút tiền ở 3 hũ đầu.', 'Mỗi năm xem lại mục tiêu và số tiền đã có ở hũ đầu tư.']
+    : [VIEC_MT, VIEC_HIEU, 'Bắt đầu với số tiền nhỏ. Nếu mất cũng không phải rút tiền ở 3 hũ đầu.']
+};
+
+function viecNenLam(s) {
+  const ds = [s.phatHien[0].viec];
+  for (const x of VIEC_THEO_HU[s.huDangDo](s)) if (ds.length < 3 && !ds.includes(x)) ds.push(x);
+  return ds;
+}
+
+const MAU = { xanh: ['Xanh', 'var(--xanh)', '#2E9E5B'], vang: ['Vàng', 'var(--vangkq)', '#D99A00'], do: ['Đỏ', 'var(--do)', '#D64545'] };
+const LO_CHU = Object.fromEntries(CAU.find(c => c.id === 'lo_nhat').ds);
+
+function moDau(s, p) {
+  const lo = a.lo_nhat;
+  if (!lo || lo === 'khac') return 'Có một điều bạn có thể chưa thấy:';
+  return `Bạn nói điều bạn lo nhất là: “${LO_CHU[lo]}”. ` + (p.trung ? 'Các con số của bạn cho thấy lý do:' : 'Có một điều bạn có thể chưa thấy:');
+}
+
+function nhanXetTuCham(s) {
+  const that = Math.round(s.diem) / 10;
+  const tu = a.tu_cham;
+  let c = 'Bạn nhìn khá đúng về tình hình của mình.';
+  if (tu - that >= 2) c = 'Bạn đang nghĩ tình hình tốt hơn thực tế.';
+  else if (that - tu >= 2) c = 'Bạn đang khắt khe với mình hơn mức cần. Tình hình tốt hơn bạn nghĩ.';
+  return { tu, that, c };
+}
+
+function hopScam(s) {
+  if (!s.scam) return null;
+  const ten = s.ruiRoSap.map(x => nhanCua('sap_dau_tu', x).toLowerCase()).join(', ');
+  if (a.gioi_thieu === 'co_da_bo') return `Bạn đã bỏ tiền vào ${ten}. Kiểm tra ngay khoản đó bằng AI của chính bạn, để biết nên làm gì tiếp.`;
+  if (a.gioi_thieu === 'co_dang_tinh') return `Bạn đang tính bỏ tiền vào ${ten} do người khác giới thiệu. Trước khi chuyển tiền, kiểm tra nó trong 5 phút bằng AI của chính bạn.`;
+  if (ten) return `Bạn đang tính bỏ tiền vào ${ten}. Trước khi chuyển tiền, kiểm tra nó trong 5 phút bằng AI của chính bạn.`;
+  const coTien = [['app_lai', 'app, dự án'], ['phai_sinh', 'forex, phái sinh, future']].filter(([k]) => s.v(k) > 0).map(x => x[1]).join(' và ');
+  return `Bạn đang có tiền ở ${coTien}. Kiểm tra ngay khoản đó trong 5 phút bằng AI của chính bạn.`;
+}
+
+/* ================= 4 HŨ: HÌNH + CHỮ ================= */
+function veHu(s) {
+  const R0 = 104, Y0 = 34, R1 = 66;
+  let g = '';
+  for (let i = 0; i < 4; i++) {
+    const x = 10 + i * 88, p = Math.max(0, Math.min(s.phan[i], 1));
+    const mauNuoc = i === 0 && s.coDo.length ? '#D64545' : s.dayHu[i] ? '#2E9E5B' : '#B5852F';
+    const hNuoc = Math.round(R0 * p);
+    const chuTrang = mauNuoc !== '#B5852F' && p > .8;
+    g += `<rect x="${x + 13}" y="${Y0 - 11}" width="${R1 - 26}" height="11" rx="3" fill="#1E2D3D"/>
+      <clipPath id="hu${i}"><rect x="${x}" y="${Y0}" width="${R1}" height="${R0}" rx="14"/></clipPath>
+      <rect x="${x}" y="${Y0}" width="${R1}" height="${R0}" rx="14" fill="#fff"/>
+      <rect x="${x}" y="${Y0 + R0 - hNuoc}" width="${R1}" height="${hNuoc}" fill="${mauNuoc}" clip-path="url(#hu${i})"/>
+      <rect x="${x}" y="${Y0}" width="${R1}" height="${R0}" rx="14" fill="none" stroke="#1E2D3D" stroke-width="2.5"/>
+      <text x="${x + R1 / 2}" y="${Y0 + 30}" text-anchor="middle" font-size="17" font-weight="800" fill="${chuTrang ? '#fff' : '#1E2D3D'}">${Math.round(p * 100)}%</text>
+      <text x="${x + R1 / 2}" y="${Y0 + R0 + 17}" text-anchor="middle" font-size="12" fill="#666">Hũ ${i + 1}</text>
+      <text x="${x + R1 / 2}" y="${Y0 + R0 + 33}" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2D3D">${HU[i][0]}</text>`;
+    if (i < 3) g += `<path d="M${x + R1 + 8} ${Y0 + 44} l8 8 l-8 8" fill="none" stroke="#B8922A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  const nhan = HU.map(([ten], i) => `${ten} ${Math.round(Math.min(s.phan[i], 1) * 100)}%`).join(', ');
+  return `<svg class="hu" viewBox="0 0 352 176" role="img" aria-label="4 hũ tiền: ${nhan}">${g}</svg>`;
+}
+
+function huBon(s) {
+  if (s.g4 < 1) return 'Đổ sau cùng, khi hũ 2 và 3 đã đầy.' + (s.h4Tho > 0 ? ` Điểm hũ này bị giảm theo mức đầy của hũ 2 và 3 (mới ${Math.round(s.g4 * 100)}%).` : '');
+  const thieu = [];
+  if (!s.coMucTieu) thieu.push('chưa có mục tiêu');
+  if (s.W <= 0) thieu.push('chưa bắt đầu đầu tư');
+  else if (s.nhieuRuiRo) thieu.push(`chưa tính điểm "đã bắt đầu" vì ${Math.round(s.R / Math.max(s.A, 1) * 100)}% tiền tích lũy ở chỗ rủi ro cao`);
+  if (s.coMucTieu && s.F < s.canMoiThang) thieu.push(`mục tiêu cần để dành ${tr(s.canMoiThang)}/tháng, bạn dư ${tr(Math.max(s.F, 0))}`);
+  return thieu.length ? 'Còn thiếu: ' + thieu.join(', ') + '.' : 'Có mục tiêu, đã bắt đầu, phần dư đủ cho mục tiêu.';
+}
+
+function huTiepTheo(s) {
+  if (s.huDangDo === 1) {
+    if (s.L >= s.K) return `<b>Bạn đã có tiền để dành, đây là điểm tốt.</b> Hũ chi tiêu còn chưa đầy vì ${s.thieu1.join(', ')}. Khi hũ chi tiêu đầy, số tiền bạn đã để dành sẽ được giữ nguyên, không phải rút ra dùng.`;
+    return '<b>Bạn đang ở hũ 1.</b> Làm đầy hũ chi tiêu trước, tiền mới đều đặn sang được các hũ sau.';
+  }
+  if (s.huDangDo < 4) {
+    const ten = s.huDangDo === 2 ? 'hũ khẩn cấp' : 'hũ dự phòng';
+    return `<b>Bạn đang đổ ${ten} (hũ ${s.huDangDo}).</b> Còn thiếu ${tr(s.thieu)}.`
+      + (s.F > 0 ? '' : ' Hiện mỗi tháng chưa dư ra tiền, nên hũ này chưa tự đầy lên được.');
+  }
+  return '<b>3 hũ đầu đã đầy.</b> Phần dư mỗi tháng giờ có thể tràn sang hũ đầu tư.';
+}
+
+/* Lộ trình có ngày tháng: nếu mỗi tháng đổ hết phần dư vào các hũ theo thứ tự */
+function thangSau(n) {
+  n = Math.ceil(n);
+  if (n > 360) return 'Hơn 30 năm nữa';
+  const d = new Date();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + n);
+  return `Tháng ${d.getMonth() + 1}/${d.getFullYear()}`;
+}
+function loTrinh(s) {
+  if (s.F <= 0 || (s.day1 && s.huDangDo === 4)) return null;
+  const ds = [];
+  let n = 0;
+  if (s.H > 0) {
+    // Tiền rút ra được ngay còn dư ngoài hũ 2 và 3 thì trả nợ lãi cao trước
+    const du = Math.max(s.L - s.K - s.P, 0);
+    if (du >= s.H) ds.push(['Ngay tháng này', `trả hết nợ lãi cao (${tr(s.H)}) bằng tiền đang có ngoài hũ 2 và 3`]);
+    else {
+      n = (s.H - du) / s.F;
+      ds.push([thangSau(n), `trả hết nợ lãi cao (${tr(s.H)})`]);
+    }
+  }
+  if (s.L < s.K) ds.push([thangSau(n + (s.K - s.L) / s.F), `đầy hũ khẩn cấp (${tr(s.K)})`]);
+  const n3 = n + Math.max(s.K + s.P - s.L, 0) / s.F;
+  if (s.L < s.K + s.P) ds.push([thangSau(n3), `đầy hũ dự phòng (${tr(s.P)})`]);
+  if (!ds.length) return null;
+  ds.push([n3 + 1 > 360 ? 'Sau đó' : 'Từ ' + thangSau(n3 + 1).toLowerCase(), 'phần dư mỗi tháng tràn sang hũ đầu tư']);
+  return { ds, chu: `Nếu mỗi tháng bạn đổ hết phần dư ${tr(s.F)} vào các hũ, theo đúng thứ tự:` };
+}
+function loTrinhHtml(s) {
+  const lt = loTrinh(s);
+  if (!lt) return '';
+  return `<div class="lo-trinh"><div class="nhan" style="margin:0 0 2px">Lộ trình của bạn</div>
+    <p class="nho" style="margin:0 0 4px">${lt.chu}</p>
+    ${lt.ds.map(([khi, gi]) => `<div class="lt"><b>${khi}</b><span>${gi}</span></div>`).join('')}</div>`;
+}
+
+function dongHu(s) {
+  return [
+    ['Hũ 1 · Chi tiêu', s.F >= 0 ? `Dư ${tr(s.F)}/tháng` : `Hụt ${tr(-s.F)}/tháng`,
+      s.day1 ? `Đã đủ. Tiền vào ${tr(s.I)}, chi tiêu và trả nợ ${tr(s.canThang)}.` + (s.thieu1.length ? ` Chưa trọn điểm vì ${s.thieu1.join(', ')}.` : '')
+        : `Chưa đầy: ${s.thieu1.join(', ')}.`],
+    ['Hũ 2 · Khẩn cấp', `${tr(s.h2Tien)} / ${tr(s.K)}`,
+      `Cần ${s.T} tháng chi tiêu. ` + (s.dayHu[1] ? 'Đã đầy.' : s.M >= 1 ? 'Đã qua mốc đầu: 1 tháng chi tiêu.' : `Mốc đầu: 1 tháng chi tiêu, khoảng ${tr(s.canThang)}.`)],
+    ['Hũ 3 · Dự phòng', `${tr(s.h3Tien)} / ${tr(s.P)}`,
+      `Cần ${THANG_DU_PHONG} tháng chi tiêu, cho chuyện bất ngờ. ` + (s.dayHu[2] ? 'Đã đầy.' : s.L < s.K ? 'Hũ 2 đầy rồi mới đổ sang hũ này.' : 'Đang đổ.')],
+    ['Hũ 4 · Đầu tư', s.W > 0 ? `Đang có ${tr(s.W)}` : 'Chưa có', huBon(s)]
+  ];
+}
+
+function theHu(s) {
+  const [mauTen, mauCss] = MAU[s.mau];
+  return `<div class="the noi-bat">
+      <div class="nhan">4 hũ tiền của bạn</div>
+      <div class="diem-to"><b>${s.diem}</b><span>/100</span><span class="mau" style="background:${mauCss}">${mauTen}</span></div>
+      <div class="moc-mau"><span><i style="background:var(--do)"></i>Đỏ dưới ${MOC_MAU.vang}</span><span><i style="background:var(--vangkq)"></i>Vàng ${MOC_MAU.vang}–${MOC_MAU.xanh - 1}</span><span><i style="background:var(--xanh)"></i>Xanh từ ${MOC_MAU.xanh}</span></div>
+      <p style="margin:8px 0 0"><b>Đầy hũ này mới tràn sang hũ sau.</b> Điểm càng cao thì các hũ càng đầy. Đủ 100 điểm khi cả 4 hũ đều đầy.</p>
+      ${veHu(s)}
+      ${dongHu(s).map(([ten, so, tt], i) => `<div class="hu-dong"><div class="hd"><b>${ten}</b><span>${so}</span></div><div class="tt">${tt} <span class="dhu">${s.hu[i]}/${HU[i][1]} điểm</span></div></div>`).join('')}
+      ${s.R > 0 ? `<div class="hu-dong"><div class="hd"><b>Ngoài 4 hũ</b><span>${tr(s.R)}</span></div><div class="tt">Tiền ở ${noiDeMat(s)}. Không tính vào hũ nào.</div></div>` : ''}
+      <div class="viec">${huTiepTheo(s)}</div>
+      ${loTrinhHtml(s)}
+    </div>`;
+}
+
+/* ================= TRANG KẾT QUẢ ================= */
+function ketThuc() {
+  const s = tinh(a);
+  daXong = true;
+  const p = s.phatHien[0];
+  const tc = nhanXetTuCham(s);
+  const viec = viecNenLam(s);
+  const scam = hopScam(s);
+  const conLai = s.phatHien.slice(1, 3);
+  const laGmail = /@gmail\.com$/i.test(phien.email);
+
+  let h = `<h1>Kết quả của ${esc(phien.ten)}</h1>
+    ${theHu(s)}
+    <div class="the">
+      <div class="nhan">Bạn tự chấm và thực tế</div>
+      <div class="so-sanh"><div>Bạn tự chấm<b>${tc.tu}/10</b></div><div>Theo 4 hũ của bạn<b>${so1(tc.that)}/10</b></div></div>
+      <p style="margin:0">${tc.c}</p>
+    </div>
+    <div class="the">
+      <div class="nhan">Điều bạn có thể chưa biết</div>
+      <p>${esc(moDau(s, p))}</p>
+      <p><b>${p.ten}</b></p>
+      ${p.dong.map(x => `<p>${x}</p>`).join('')}
+      <p class="cham">${p.cham}</p>
+      <div class="viec"><b>Việc nên làm:</b> ${p.viec}</div>
+    </div>
+    <div class="the">
+      <div class="nhan">3 việc nên làm tiếp</div>
+      <ol>${viec.map(x => `<li>${x}</li>`).join('')}</ol>
+    </div>`;
+
+  if (scam) h += `<div class="the noi-bat">
+      <div class="nhan">Trước khi bỏ tiền</div>
+      <p>${esc(scam)}</p>
+      <a class="nut-chinh vang" href="${CAI_DAT.LINK_SCAM}${phien.thu ? '&thu=1' : ''}" target="_blank" rel="noopener" data-act="nhan-scam">Nhận bộ kiểm tra SCAM OR NOT</a>
+      <p class="nho" id="scam-tb" style="margin:0">Miễn phí. Bộ câu lệnh dán vào AI bạn đang dùng.</p>
+    </div>`;
+
+  const cho = danhSachCho(s);
+  h += `<div class="the noi-bat">
+      <div class="nhan">${cho.nhan}</div>
+      ${cho.dong.map(x => `<p>${x}</p>`).join('')}
+      <button class="nut-chinh" data-act="ghi-ten" data-cho="${cho.ten}">Ghi tên vào danh sách chờ</button>
+      <p class="nho" id="cho-tb" style="margin:0">Ghi tên không mất phí. Khi mở, Hoàng báo bạn qua email.</p>
+    </div>`;
+
+  if (CAI_DAT.LINK_ZALO) h += `<div class="the">
+      <div class="nhan">Nhóm Zalo VHF</div>
+      <p>Vào nhóm Zalo của VHF để hỏi đáp và nhận tin mới. Miễn phí.</p>
+      <a class="nut-chinh" href="${CAI_DAT.LINK_ZALO}" target="_blank" rel="noopener" data-act="vao-zalo">Vào nhóm Zalo</a>
+    </div>`;
+
+  if (phien.thu) h += `<div class="the"><div class="nhan">Bản thử</div><p style="margin:0">Không lưu gì vào Sheet, không gửi email.</p></div>
+    <p class="nho">Kết quả dựa trên số bạn tự ghi, lãi suất lấy theo mức phổ biến hiện nay. <i>Đây là thông tin chung, không phải tư vấn đầu tư cá nhân.</i> ${LINK_KT}</p>`;
+  else h += `<div class="the">
+      <div class="nhan">Bản đầy đủ trong email</div>
+      <p>Mình đã gửi bản đầy đủ vào <b>${esc(phien.email)}</b>: con số chi tiết của từng hũ${conLai.length ? ', và ' + conLai.length + ' điều nữa: ' + conLai.map(x => '“' + x.ten + '”').join(', ') : ''}.</p>
+      ${phien.dongYThu ? '<p>Từ mai, mỗi ngày bạn nhận 1 việc nhỏ 10 phút trong <b>Kế hoạch 7 ngày cho riêng bạn</b>.</p>' : ''}
+      <p class="nho" style="margin:0">Thư có thể nằm trong <b>Thư rác</b> hoặc <b>Quảng cáo</b>. Mở thư, bấm "Báo cáo không phải thư rác" để các thư sau vào thẳng Hộp thư.</p>
+      ${!scam && laGmail ? '<a class="nut-chinh" href="https:\/\/mail.google.com/" target="_blank" rel="noopener">Mở Gmail xem bản đầy đủ</a>' : ''}
+    </div>
+    <p class="nho">Kết quả dựa trên số bạn tự ghi, lãi suất lấy theo mức phổ biến hiện nay. <i>Đây là thông tin chung, không phải tư vấn đầu tư cá nhân.</i> ${LINK_KT}</p>`;
+
+  $app.innerHTML = h;
+  window.scrollTo(0, 0);
+  guiDuLieu(goiKetQua(s));
+}
+
+/* Danh sách chờ: vàng, đỏ → nhóm đồng hành theo tháng; xanh → gói Tuần đầu tư đầu tiên */
+function danhSachCho(s) {
+  if (s.mau === 'xanh') return { ten: 'Tuần đầu tư đầu tiên', nhan: 'Bước tiếp theo: hũ đầu tư', dong: [
+    'Khi 3 hũ đầu đã đầy, việc tiếp theo là bắt đầu hũ đầu tư cho đúng.',
+    '<b>Tuần đầu tư đầu tiên</b>: chọn nơi để tiền hợp mục tiêu của bạn, hiểu phí thật, và tự tay làm khoản đầu tư nhỏ đầu tiên. Gói đang chuẩn bị mở.'] };
+  return { ten: 'Nhóm đồng hành theo tháng', nhan: 'Giữ đều mỗi tháng', dong: [
+    'Biết hũ nào cần đổ mới là bước đầu. Khó nhất là giữ đều mỗi tháng.',
+    '<b>Nhóm đồng hành theo tháng</b>: mỗi tháng có buổi hỏi đáp, có người nhắc bạn đổ hũ đúng thứ tự. Nhóm đang chuẩn bị mở.'] };
+}
+function ghiTen(b) {
+  const tb = document.getElementById('cho-tb');
+  b.disabled = true;
+  b.textContent = 'Đã ghi tên';
+  if (phien.thu) { if (tb) tb.textContent = 'Bản thử: không lưu gì vào Sheet.'; return; }
+  guiDuLieu({ id: phien.id, danh_sach_cho: b.dataset.cho, ghi_ten_luc: new Date().toISOString() });
+  if (tb) tb.innerHTML = `Đã ghi tên bạn. Khi mở, Hoàng báo qua <b>${esc(phien.email)}</b>.`;
+}
+
+function nhanScam() {
+  guiDuLieu({ id: phien.id, bam_scam: 'Có' });
+  const tb = document.getElementById('scam-tb');
+  if (tb) tb.textContent = 'Đã mở bộ kiểm tra ở tab mới. Bộ câu lệnh cũng được gửi vào email của bạn.';
+}
+
+/* ================= EMAIL + DỮ LIỆU ================= */
+function boThe(x) { return String(x).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' '); }
+
+/* Màu nước trong hũ: giống hình trên trang */
+function mauNuocHu(s, i) { return i === 0 && s.coDo.length ? '#D64545' : s.dayHu[i] ? '#2E9E5B' : '#B5852F'; }
+
+/* Các dòng số liệu: bỏ dòng bằng 0 cho thư gọn */
+function dongSoEmail(s) {
+  const ds = [
+    ['Tiền vào mỗi tháng', tr(s.I)],
+    ['Chi tiêu cơ bản mỗi tháng', tr(s.S)],
+    s.D > 0 ? ['Trả nợ mỗi tháng', tr(s.D)] : null,
+    ['Còn dư mỗi tháng', `${tr(s.F)} (${Math.round(s.f * 100)}% thu nhập)`],
+    ['Tiền rút ra được ngay', `${tr(s.L)}, đủ khoảng ${so1(s.M)} tháng chi tiêu`],
+    ['Tiền ở kênh đầu tư', s.W > 0 ? tr(s.W) : 'Chưa có'],
+    s.tongNo > 0 ? ['Tổng nợ / nợ lãi cao', `${tr(s.tongNo)} / ${tr(s.H)}`] : null,
+    s.laiNam > 0 ? ['Tiền lãi phải trả mỗi năm (ước tính)', tr(s.laiNam)] : null,
+    s.R > 0 ? ['Ngoài 4 hũ', `${tr(s.R)} (${Math.round(s.R / Math.max(s.A, 1) * 100)}% tiền tích lũy)`] : null,
+    ['Bảo hiểm y tế', s.bh.includes('bhyt') ? 'Có' : 'Chưa có hoặc không rõ'],
+    ['Mục tiêu', s.coMucTieu ? `${tr(s.m.tien)} để ${MUC_TIEU_CHU[s.m.muc]}, cần để dành ${tr(s.canMoiThang)}/tháng` : 'Chưa có']
+  ];
+  return ds.filter(Boolean);
+}
+
+const NHO_TRA_LOI = 'Trả lời thư này bằng 1 con số: bạn đang đổ hũ số mấy (1, 2, 3 hay 4)? Có câu hỏi về tiền thì viết luôn vào thư trả lời.';
+const NHO_THU_RAC = 'Nếu thư này nằm trong Thư rác hoặc Quảng cáo: bấm "Báo cáo không phải thư rác" (hoặc kéo thư sang Hộp thư chính), để các thư sau đến đúng chỗ.';
+
+function emailHtml(s) {
+  const [mauTen, , mauHex] = MAU[s.mau];
+  const tc = nhanXetTuCham(s);
+  const p = s.phatHien[0];
+  const lt = loTrinh(s);
+  const viec = viecNenLam(s);
+  const font = 'font-family:Arial,Helvetica,sans-serif;color:#161C24';
+  const the = (noiDung, nen = '#ffffff', vien = '#e7e1d2') => `<tr><td style="padding:0 0 14px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${nen};border:1px solid ${vien};border-radius:12px">
+      <tr><td style="padding:18px 18px 16px;${font};font-size:16px;line-height:1.55">${noiDung}</td></tr></table></td></tr>`;
+  const nhan = t => `<div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8C6420;font-weight:700;margin:0 0 10px">${t}</div>`;
+
+  // 4 hũ: mỗi hũ là 1 ô bảng tô màu theo %, không dùng ảnh
+  const CAO = 88;
+  const hu = HU.map(([ten], i) => {
+    const pt = Math.max(0, Math.min(s.phan[i], 1));
+    const h = Math.round(CAO * pt);
+    const o = (cao, mau) => cao > 0 ? `<tr><td height="${cao}" style="height:${cao}px;background:${mau};font-size:0;line-height:0">&nbsp;</td></tr>` : '';
+    return `<td width="25%" align="center" valign="bottom" style="padding:0 3px;${font}">
+        <div style="width:34px;height:7px;background:#1E2D3D;border-radius:3px;margin:0 auto;font-size:0;line-height:0">&nbsp;</div>
+        <table role="presentation" width="58" cellpadding="0" cellspacing="0" style="width:58px;border:2px solid #1E2D3D;border-radius:10px;border-collapse:separate;overflow:hidden">
+          ${o(CAO - h, '#ffffff')}${o(h, mauNuocHu(s, i))}</table>
+        <div style="font-size:19px;font-weight:800;margin:6px 0 0">${Math.round(pt * 100)}%</div>
+        <div style="font-size:12px;color:#777">Hũ ${i + 1}</div>
+        <div style="font-size:13px;font-weight:700">${ten}</div></td>`;
+  }).join('');
+  const chiTietHu = dongHu(s).map(([ten, so, tt], i) => `<tr>
+      <td style="border-top:1px solid #eee;padding:8px 8px 8px 0;vertical-align:top;${font};font-size:14px"><span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:${mauNuocHu(s, i)};margin-right:6px"></span><b>${ten}</b><br><span style="font-size:13px;color:#666">${tt}</span></td>
+      <td style="border-top:1px solid #eee;padding:8px 0;text-align:right;vertical-align:top;white-space:nowrap;${font};font-size:14px">${so}<br><span style="font-size:13px;color:#8C6420;font-weight:700">${s.hu[i]}/${HU[i][1]} điểm</span></td></tr>`).join('')
+    + (s.R > 0 ? `<tr><td style="border-top:1px solid #eee;padding:8px 8px 8px 0;${font};font-size:14px"><b>Ngoài 4 hũ</b><br><span style="font-size:13px;color:#666">Tiền ở ${noiDeMat(s)}. Không tính vào hũ nào.</span></td><td style="border-top:1px solid #eee;padding:8px 0;text-align:right;vertical-align:top;white-space:nowrap;${font};font-size:14px">${tr(s.R)}</td></tr>` : '');
+
+  const loTrinhBang = lt ? `<div style="font-weight:700;margin:14px 0 2px">Lộ trình của bạn</div>
+      <div style="font-size:14px;color:#666;margin:0 0 6px">${lt.chu}</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${lt.ds.map(([khi, gi]) => `<tr>
+        <td style="padding:6px 10px 6px 0;border-top:1px dashed #D8CDB8;white-space:nowrap;vertical-align:top;${font};font-size:14px;color:#8C6420;font-weight:700">${khi}</td>
+        <td style="padding:6px 0;border-top:1px dashed #D8CDB8;${font};font-size:14px">${gi}</td></tr>`).join('')}</table>` : '';
+
+  const viecBang = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${viec.map((x, i) => `<tr>
+      <td width="40" valign="top" style="padding:0 0 12px;width:40px"><div style="width:28px;height:28px;line-height:28px;border-radius:14px;background:#1E2D3D;text-align:center;font-weight:800;${font};color:#E2C27A;font-size:15px">${i + 1}</div></td>
+      <td valign="top" style="padding:3px 0 12px;${font};font-size:15px;line-height:1.5">${x}</td></tr>`).join('')}</table>`;
+
+  const soBang = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${dongSoEmail(s).map(([k, v]) => `<tr>
+      <td width="50%" style="border-top:1px solid #eee;padding:7px 8px 7px 0;${font};font-size:14px;color:#555">${k}</td>
+      <td style="border-top:1px solid #eee;padding:7px 0;text-align:right;${font};font-size:14px"><b>${v}</b></td></tr>`).join('')}</table>`;
+
+  const tomTat = `Bạn được ${s.diem}/100 (${mauTen}). ` + (s.huDangDo < 4 ? `Bạn đang đổ hũ ${s.huDangDo}.` : '3 hũ đầu đã đầy.');
+
+  return `<div style="display:none;max-height:0;overflow:hidden;font-size:1px;color:#F1ECE3">${tomTat}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1ECE3">
+  <tr><td align="center" style="padding:16px 10px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+    <tr><td style="padding:0 0 14px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1E2D3D;border-radius:12px">
+      <tr><td style="padding:18px 20px;${font}">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:3px;color:#F2ECE2">VHF</div>
+        <div style="width:30px;height:2px;background:#B5852F;margin:6px 0 8px;font-size:0;line-height:0">&nbsp;</div>
+        <div style="font-size:13px;color:#C3CAD1">Khám sức khỏe tài chính · Giữ tiền trước, kiếm tiền sau</div>
+      </td></tr></table></td></tr>
+
+    ${the(`<div style="margin:0 0 12px">Chào ${esc(phien.ten)}, đây là kết quả của bạn.</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td style="${font};font-size:52px;font-weight:800;line-height:1">${s.diem}<span style="font-size:20px;color:#999;font-weight:700">/100</span></td>
+        <td align="right" valign="middle"><span style="display:inline-block;background:${mauHex};border-radius:20px;padding:7px 16px;${font};color:#fff;font-size:16px;font-weight:700">${mauTen}</span></td>
+      </tr></table>
+      <div style="font-size:13px;color:#777;margin:10px 0 0">Đỏ dưới ${MOC_MAU.vang} · Vàng ${MOC_MAU.vang}–${MOC_MAU.xanh - 1} · Xanh từ ${MOC_MAU.xanh}. Điểm càng cao thì 4 hũ càng đầy.</div>`)}
+
+    ${the(`${nhan('4 hũ tiền của bạn')}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${hu}</tr></table>
+      <div style="text-align:center;font-size:14px;margin:12px 0 10px"><b>Đầy hũ này mới tràn sang hũ sau.</b></div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${chiTietHu}</table>`)}
+
+    ${the(`${nhan('Bạn đang ở đâu')}<div>${huTiepTheo(s)}</div>${loTrinhBang}`, '#F3EEE5', '#D8CDB8')}
+
+    ${the(`${nhan('3 việc nên làm tiếp')}${viecBang}`)}
+
+    ${the(`${nhan('Điều bạn có thể chưa biết')}
+      <div style="font-weight:700;font-size:17px;margin:0 0 6px">${p.ten}</div>
+      ${p.dong.map(x => `<div style="margin:0 0 8px">${x}</div>`).join('')}
+      <div style="font-weight:700">${p.cham}</div>
+      <div style="font-size:14px;color:#666;margin:12px 0 0">Bạn tự chấm ${tc.tu}/10, theo 4 hũ của bạn là ${so1(tc.that)}/10. ${tc.c}</div>`)}
+
+    ${s.phatHien.slice(1).map((x, i) => the(`${nhan(`Điều thứ ${i + 2} con số của bạn cho thấy`)}
+      <div style="font-weight:700;font-size:17px;margin:0 0 6px">${x.ten}</div>
+      ${x.dong.map(y => `<div style="margin:0 0 8px">${y}</div>`).join('')}
+      <div style="font-weight:700;margin:0 0 10px">${x.cham}</div>
+      <div style="background:#F3EEE5;border-radius:8px;padding:10px 12px;font-size:15px"><b>Việc nên làm:</b> ${x.viec}</div>`)).join('')}
+
+    ${s.scam ? the(`${nhan('Trước khi bỏ tiền')}<div style="margin:0 0 10px">${esc(hopScam(s))}</div>
+      <a href="${CAI_DAT.LINK_SCAM}" style="display:inline-block;background:#D4AF37;color:#1a1405;text-decoration:none;font-weight:700;border-radius:8px;padding:10px 16px">Mở bộ kiểm tra SCAM OR NOT</a>`) : ''}
+
+    ${the(`${nhan('Con số của bạn')}${soBang}`)}
+
+    ${the(`<div style="font-weight:700;margin:0 0 6px">${NHO_TRA_LOI}</div>
+      ${phien.dongYThu ? '<div style="margin:0 0 6px">Từ mai, mỗi ngày mình gửi bạn 1 việc nhỏ 10 phút trong <b>Kế hoạch 7 ngày cho riêng bạn</b>.</div>' : ''}
+      <div style="margin:18px 0 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:26px;line-height:1.1;color:#1E2D3D">Vũ Hoàng</div>
+      <div style="width:36px;height:2px;background:#B5852F;margin:8px 0 7px;font-size:0;line-height:0">&nbsp;</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;color:#6E7A6F">VUHOANG.FINANCE</div>`, '#ffffff', '#D8CDB8')}
+
+    <tr><td style="padding:4px 6px 0;${font};font-size:12px;line-height:1.5;color:#888">
+      ${NHO_THU_RAC}<br><br>
+      Kết quả dựa trên số bạn tự ghi, lãi suất lấy theo mức phổ biến hiện nay. Đây là thông tin chung, không phải tư vấn đầu tư cá nhân. Muốn xoá dữ liệu, bạn trả lời thư này. <a href="${CAI_DAT.LINK_KIEM_TIEN}" style="color:#888">VHF kiếm tiền thế nào</a>
+    </td></tr>
+  </table></td></tr></table>`;
+}
+
+/* Bản chữ thường đi kèm (giúp thư bớt bị coi là thư rác, và cho máy không hiện được HTML) */
+function emailText(s) {
+  const [mauTen] = MAU[s.mau];
+  const p = s.phatHien[0];
+  const lt = loTrinh(s);
+  const tc = nhanXetTuCham(s);
+  const d = [];
+  d.push(`Chào ${phien.ten}, đây là kết quả khám sức khỏe tài chính của bạn.`, '');
+  d.push(`ĐIỂM: ${s.diem}/100 · ${mauTen}`, `(Đỏ dưới ${MOC_MAU.vang} · Vàng ${MOC_MAU.vang}–${MOC_MAU.xanh - 1} · Xanh từ ${MOC_MAU.xanh})`, '');
+  d.push('4 HŨ TIỀN CỦA BẠN (đầy hũ này mới tràn sang hũ sau)');
+  dongHu(s).forEach(([ten, so, tt], i) => d.push(`- ${ten}: ${Math.round(Math.min(s.phan[i], 1) * 100)}% · ${so} · ${s.hu[i]}/${HU[i][1]} điểm. ${boThe(tt)}`));
+  if (s.R > 0) d.push(`- Ngoài 4 hũ: ${tr(s.R)} ở ${noiDeMat(s)}`);
+  d.push('', 'BẠN ĐANG Ở ĐÂU', boThe(huTiepTheo(s)));
+  if (lt) { d.push(lt.chu); lt.ds.forEach(([khi, gi]) => d.push(`- ${khi}: ${gi}`)); }
+  d.push('', '3 VIỆC NÊN LÀM TIẾP');
+  viecNenLam(s).forEach((x, i) => d.push(`${i + 1}. ${boThe(x)}`));
+  d.push('', 'ĐIỀU BẠN CÓ THỂ CHƯA BIẾT', boThe(p.ten), ...p.dong.map(boThe), boThe(p.cham));
+  d.push(`Bạn tự chấm ${tc.tu}/10, theo 4 hũ của bạn là ${so1(tc.that)}/10. ${tc.c}`);
+  s.phatHien.slice(1).forEach((x, i) => d.push('', `ĐIỀU THỨ ${i + 2} CON SỐ CỦA BẠN CHO THẤY`, boThe(x.ten), ...x.dong.map(boThe), boThe(x.cham), 'Việc nên làm: ' + boThe(x.viec)));
+  if (s.scam) d.push('', 'TRƯỚC KHI BỎ TIỀN', hopScam(s), 'Bộ kiểm tra SCAM OR NOT: ' + CAI_DAT.LINK_SCAM);
+  d.push('', 'CON SỐ CỦA BẠN');
+  dongSoEmail(s).forEach(([k, v]) => d.push(`- ${k}: ${v}`));
+  d.push('', NHO_TRA_LOI);
+  if (phien.dongYThu) d.push('Từ mai, mỗi ngày mình gửi bạn 1 việc nhỏ 10 phút trong Kế hoạch 7 ngày cho riêng bạn.');
+  d.push('', 'Vũ Hoàng', 'VuHoang.finance', '', NHO_THU_RAC, '',
+    'Kết quả dựa trên số bạn tự ghi, lãi suất lấy theo mức phổ biến hiện nay. Đây là thông tin chung, không phải tư vấn đầu tư cá nhân. Muốn xoá dữ liệu, bạn trả lời thư này.',
+    'VHF kiếm tiền thế nào: ' + CAI_DAT.LINK_KIEM_TIEN);
+  return d.join('\n');
+}
+
+function goiKetQua(s) {
+  const t = a.tuoi;
+  const avatar = t >= 18 && t <= 24 ? 'A' : t >= 25 && t <= 39 ? 'B' : t >= 40 && t <= 60 ? 'C' : 'Khác';
+  const g = {
+    id: phien.id, trang_thai: 'Xong', cau_toi: 'Xong', thoi_gian: new Date().toISOString(), nguon: phien.nguon,
+    ten: phien.ten, email: phien.email, dong_y_luu: 'Có', dong_y_nhan_thu: phien.dongYThu ? 'Có' : 'Không',
+    tuoi: t, avatar, nguon_thu: nhanCua('nguon', a.nguon), thu_nhap: s.I, dau_tu: nhanCua('dau_tu', a.dau_tu),
+    lo_nhat: nhanCua('lo_nhat', a.lo_nhat), tu_cham: a.tu_cham, chi_tong: s.S,
+    luong_ve: nhanCua('luong_ve', a.luong_ve), co_no: a.co_no === 'co' ? 'Có' : 'Không', tong_no: s.tongNo, no_lai_cao: s.H,
+    tra_no_thang: s.D, tra_the: a.tra_the ? nhanCua('tra_the', a.tra_the) : '', dung_han: a.dung_han ? nhanCua('dung_han', a.dung_han) : '',
+    bao_hiem: (a.bao_hiem || []).map(x => nhanCua('bao_hiem', x)).join(', '),
+    muc_tieu: s.coMucTieu ? MUC_TIEU_CHU[s.m.muc] : 'Chưa có', muc_tieu_tien: s.coMucTieu ? s.m.tien : '', muc_tieu_nam: s.coMucTieu ? s.m.nam : '',
+    sap_dau_tu: (a.sap_dau_tu || []).map(x => nhanCua('sap_dau_tu', x)).join(', '),
+    gioi_thieu: a.gioi_thieu ? nhanCua('gioi_thieu', a.gioi_thieu) : '',
+    diem: s.diem, mau: MAU[s.mau][0], hu_dang_do: s.huDangDo,
+    hu1_chi_tieu: s.hu[0], hu2_khan_cap: s.hu[1], hu3_du_phong: s.hu[2], hu4_dau_tu: s.hu[3],
+    tien_rut_ngay: Math.round(s.L * 10) / 10, hu2_can: Math.round(s.K * 10) / 10, hu3_can: Math.round(s.P * 10) / 10, tien_dau_tu: Math.round(s.W * 10) / 10,
+    quy_thang: Math.round(Math.min(s.M, 99) * 10) / 10, du_thang: Math.round(s.F * 10) / 10,
+    co_do: s.coDo.join('; '), co_vang: s.coVang.join('; '),
+    phat_hien_chinh: s.phatHien[0].ten, the_scam: s.scam ? 'Cần check dự án' : '',
+    email_html: emailHtml(s), email_text: emailText(s)
+  };
+  for (const [k] of CAU.find(c => c.id === 'chi').dong) g['chi_' + k] = (a.chi || {})[k] || 0;
+  for (const [k] of CAU.find(c => c.id === 'tai_san').ds) g['ts_' + k] = s.v(k);
+  return g;
+}
+
+// Đã nhập tên, email ở trang SCAM OR NOT trên máy này: điền sẵn, khách chỉ cần tích ô đồng ý
+try {
+  const k = JSON.parse(localStorage.getItem('vhf_khach') || 'null');
+  if (k && k.ten && k.email) Object.assign(phien, { ten: k.ten, email: k.email, dongYThu: !!k.dongYThu });
+} catch (e) {}
+layNguon();
+ve();
+</script>
+</body>
+</html>

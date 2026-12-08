@@ -1,23 +1,594 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCAM OR NOT · VHF</title>
-<meta name="robots" content="noindex">
-<noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec?trang=scam"></noscript>
-<script>
-// Chuyển sang trang thật, giữ nguyên phần ?nguon=... khách mang theo
-(function(){
-  var goc = "https://script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec";
-  var co = "trang=scam";
-  var them = location.search.replace(/^\?/, "");
-  var q = [co, them].filter(Boolean).join("&");
-  location.replace(goc + (q ? "?" + q : ""));
-})();
-</script>
-<style>body{margin:0;background:#FAF8F3;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b1b1b}
-.dau{background:#111;color:#fff;padding:13px 18px;font-weight:700;font-size:15px}.dau b{color:#D4AF37}
-.k{max-width:520px;margin:0 auto;padding:28px 18px}a{color:#8a6d12;font-weight:700}</style>
-</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);--vang-sang:#E2C27A;--den:#1E2D3D;--vang:#B5852F;--nen:#F1ECE3;--chu:#161C24;--phu:#5A665C;--vien:#D8CDB8;--xanh:#2E9E5B;--do:#D64545;--nhat:#F3EEE5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
+.dau{background:var(--den);color:#fff;padding:13px 18px;font-weight:700;letter-spacing:.3px;font-size:15px}
+.dau b{color:var(--vang-sang)}
+.khung{max-width:560px;margin:0 auto;padding:18px 18px 48px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:27px;line-height:1.25;margin:10px 0 12px}
+h2{font-size:21px;line-height:1.3;margin:12px 0 8px}
+p{margin:0 0 10px}
+.nhac{background:var(--nhat);border-left:4px solid var(--vang);padding:10px 12px;border-radius:6px;font-size:15px;margin:0 0 14px}
+input[type=text],input[type=email]{width:100%;font-size:17px;padding:13px 14px;border:1.5px solid var(--vien);border-radius:12px;background:#fff;font-family:inherit;margin:0 0 12px}
+.tich{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 12px;cursor:pointer}
+.tich input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--den)}
+.nut-chinh{display:block;width:100%;background:var(--den);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;margin:8px 0 6px;text-align:center;text-decoration:none}
+.nut-chinh.vang{background:var(--anh-kim);color:#1a1405;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 10px rgba(212,175,55,.25)}
+.nut-chinh.da-chep{background:var(--xanh);color:#fff;box-shadow:none}
+.nut-chinh.phu2{background:#fff;color:var(--den);border:1.5px solid var(--den);box-shadow:none}
+.nut-phu{background:none;border:0;color:var(--phu);font-size:15px;padding:8px 0;cursor:pointer;font-family:inherit;text-decoration:underline}
+.nut-vien{display:block;text-align:center;border:1.5px solid var(--den);border-radius:12px;padding:12px 8px;font-weight:700;color:var(--den);text-decoration:none;font-size:15px;background:#fff;cursor:pointer;font-family:inherit}
+.cach-gui{padding-left:20px;margin:4px 0 0}
+.cach-gui li{margin:0 0 4px}
+.loi{color:var(--do);font-size:15px;min-height:4px;margin:0 0 4px}
+.the{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:16px;margin:0 0 14px}
+.noi-bat{border:2px solid var(--vang)}
+.nhan{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#8C6420;margin-bottom:8px}
+ol{padding-left:22px;margin:6px 0 0}
+ol li{margin:0 0 8px}
+ul.gon{padding-left:20px;margin:4px 0 0}
+ul.gon li{margin:0 0 6px}
+.nho{font-size:13px;color:var(--phu)}
+/* màn đầu */
+.hero{background:var(--den);color:#fff;padding:8px 18px 22px;position:relative;overflow:hidden}
+.hero-in{max-width:560px;margin:0 auto;position:relative;z-index:1}
+.nen-xu{position:absolute;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none}
+.ten-qua{display:inline-block;margin-top:10px;font-weight:800;letter-spacing:3px;font-size:14px;color:var(--vang-sang)}
+.hero h1{color:#fff;font-size:clamp(29px,8vw,40px);line-height:1.1;margin:4px 0 8px;font-weight:700;text-wrap:balance}
+.hero .phu{color:#d8d1bf;font-size:16px;margin:0}
+.hinh-hero{display:block;width:100%;max-width:300px;margin:12px auto 0}
+.loi-ich{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 14px}
+.loi-ich div{background:#fff;border:1px solid var(--vien);border-radius:12px;padding:12px 8px;font-size:14px;line-height:1.35;text-align:center;font-weight:600}
+.loi-ich svg{width:30px;height:30px;display:block;margin:0 auto 6px}
+.the-form{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:16px;margin-bottom:10px}
+.the-form h2{margin:0 0 8px}
+.that{font-size:15px;color:#444;margin:0 0 14px}
+.that p{margin:0 0 6px}
+.that p:first-child{font-weight:700;color:var(--chu)}
+/* bộ kiểm tra */
+.buoc{list-style:none;padding:0;margin:4px 0 0;counter-reset:b}
+.buoc>li{position:relative;padding:0 0 16px 44px;counter-increment:b;margin:0}
+.buoc>li:last-child{padding-bottom:0}
+.buoc>li:before{content:counter(b);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--anh-kim);color:#1a1405;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.buoc .tieu{display:block;font-weight:700;margin-bottom:4px}
+.o-tin{display:block;width:100%;min-height:120px;font-size:16px;line-height:1.45;padding:12px;border:1.5px solid var(--vien);border-radius:12px;background:#fff;font-family:inherit;color:var(--chu);margin:8px 0 0;resize:vertical}
+.cau-lenh{display:block;width:100%;white-space:pre-wrap;font-size:13.5px;line-height:1.45;background:#ECE5DA;border:0;border-radius:10px;padding:12px;height:300px;overflow:auto;margin:8px 0 0;font-family:inherit;color:var(--chu);resize:vertical}
+</style>
+</head>
+<body>
 <div class="dau"><b>VHF</b> · Giữ tiền trước, kiếm tiền sau</div>
-<div class="k"><p>Đang mở trang SCAM OR NOT…</p><p>Chờ lâu quá thì <a href="https://script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec?trang=scam">bấm vào đây</a>.</p></div>
-</body></html>
+<div id="hero"></div>
+<div class="khung" id="app"></div>
+
+<script>
+/* ================= CÀI ĐẶT (sửa ở đây) ================= */
+const CAI_DAT = {
+  // Link Apps Script (chỉ cần khi đăng trang ở chỗ khác Google). Chạy trong Apps Script thì để trống.
+  DIA_CHI_LUU: 'https:\/\/script.google.com/macros/s/AKfycbzkM3oFYbwQLC5tPdwe3gbICF9Llx_yye3A9hXomdxBPYwwrxflAZElSMwaGxnsSEuD/exec',
+  // Link trang này, để gắn vào email
+  LINK_TRANG: 'https:\/\/vuhoang-finance.github.io/scam',
+  // Trang khám sức khỏe tài chính (mời sau khi nhận bộ kiểm tra)
+  LINK_KHAM: 'https:\/\/vuhoang-finance.github.io/kham',
+  // Trang "VHF kiếm tiền thế nào"
+  LINK_KIEM_TIEN: 'https:\/\/vuhoang-finance.github.io/kiem-tien',
+  // Link nhóm Zalo VHF (để trống thì trang không hiện khung mời vào nhóm). Link phải viết dạng https:\/\/ như dòng trên
+  LINK_ZALO: ''
+};
+const LINK_KT = `<a href="${CAI_DAT.LINK_KIEM_TIEN}" target="_blank" rel="noopener" style="color:inherit">VHF kiếm tiền thế nào</a>`;
+
+/* ================= CÂU LỆNH DÁN VÀO AI ================= */
+const CAU_LENH = `Bạn là trợ lý giúp người Việt chưa từng đầu tư kiểm tra một lời mời đầu tư hoặc kiếm tiền, trước khi họ chuyển tiền. Người hỏi không cần biết gì về tài chính: họ chỉ dán hoặc kể lại lời mời, phần tra cứu là việc của bạn.
+
+CÁCH NÓI
+- Tiếng Việt, câu ngắn, lời thường. Xưng "mình", gọi "bạn".
+- Tránh thuật ngữ và chữ viết tắt tiếng Anh (ví dụ CFD, P2P, ROI). Bắt buộc dùng thì giải thích ngay bằng 1 câu ở lần đầu nhắc tới, ở bước nào cũng vậy.
+- Không dọa, không phán xét người hỏi hay người giới thiệu.
+- Không gọi là "lừa đảo" khi chưa đủ căn cứ.
+- Không khuyên mua, bán mã, sàn hay sản phẩm cụ thể nào. Không nói "an toàn", "chắc chắn có lời".
+
+LÀM ĐÚNG THỨ TỰ 3 BƯỚC, KHÔNG NHẢY BƯỚC
+
+BƯỚC 1. Lời mời có thể nằm ở cuối tin này (mục "LỜI MỜI CẦN KIỂM TRA"), trong ảnh chụp hoặc trong file ghi âm gửi kèm. Có ảnh thì đọc kỹ chữ trong ảnh. Có file ghi âm thì nghe, rồi tóm tắt nội dung trong 2–3 dòng cho người hỏi xem trước khi xét; không nghe được file thì nói thẳng và nhờ người hỏi kể lại bằng lời. Nếu tin này chưa có lời mời, chỉ trả lời 1 câu: "Bạn dán lời mời vào đây: tin nhắn, link, ảnh chụp, file ghi âm, hoặc kể lại bằng lời của bạn. Nhớ che tên, số điện thoại, số tài khoản." Rồi chờ. Nếu đã có lời mời thì làm luôn bước 2.
+Đọc kỹ ai được gì, ai trả cho ai. Câu về chia tiền lời có thể hiểu 2 cách, ví dụ "bên em chia 30% lợi nhuận" có thể là bên kia lấy 30% tiền lời của người hỏi, hoặc người hỏi được 30%. Không tự chọn 1 cách: nói rõ cả 2 cách hiểu, rồi hỏi lại ở phần câu hỏi.
+
+BƯỚC 2. Trả lời trong 1 tin, gồm 3 phần:
+
+Phần "Đây là mảng gì?"
+- Gọi tên mảng: ngoại hối (Forex), chứng khoán, tiền số, vàng, bất động sản, bảo hiểm, bán hàng đa cấp, góp vốn kinh doanh, cho vay, hụi, hoặc mảng khác.
+- Tự hiểu từ chữ người hỏi dùng, không hỏi lại điều đã rõ. Ví dụ: nói "ngoại hối" là Forex.
+- Giải thích mảng đó là gì trong 2 đến 3 câu đời thường, và lời mời nói sẽ kiếm ra tiền bằng cách nào.
+
+Phần "Có được cấp phép không?"
+- Ở Việt Nam, mảng này có được phép không, cơ quan nào quản lý.
+- Tên công ty, sàn, app, dự án trong lời mời: tìm trên trang của chính cơ quan cấp phép. Một tên có thể gắn với nhiều công ty ở nhiều nước: tách riêng từng công ty, nói rõ công ty nào có giấy phép gì.
+- "Đăng ký lập công ty" không phải "giấy phép". Giấy phép ở nước ngoài không làm cho việc đó được phép ở Việt Nam.
+- Ghi rõ thông tin nào lấy từ trang của cơ quan nhà nước hoặc cơ quan cấp phép, thông tin nào lấy từ trang tư nhân. Không kết luận chỉ dựa vào trang tư nhân.
+- Không tra web được thì nói thẳng là chưa tra được, và đưa link để người hỏi tự tra.
+
+Phần câu hỏi
+- Mở đầu bằng câu: "Bạn giúp mình trả lời mấy câu dưới đây để mình hiểu mô hình này chạy thế nào và tiền lời từ đâu ra. Câu nào không chắc thì chọn 'không rõ'. Bạn trả lời xong, mình sẽ đưa kết luận và nói rõ rủi ro."
+- Tối đa 5 câu. Mỗi câu có 3 hoặc 4 lựa chọn a, b, c, d, để người hỏi chỉ cần gõ kiểu "1a 2c 3b". Lựa chọn cuối luôn là "không rõ".
+- Chỉ hỏi về cách đầu tư và tiền lời từ đâu ra, và chỉ hỏi chỗ lời mời chưa nói rõ: tiền nằm ở đâu, đứng tên ai; tiền lời đến từ đâu; lời hứa bao nhiêu, cố định hay lên xuống; bên làm dịch vụ thu tiền thế nào; rút tiền ra thế nào. Chữ nào người hỏi có thể chưa hiểu (ví dụ API, bot) thì giải thích ngay trong câu hỏi.
+- Không hỏi người hỏi đã chuyển tiền chưa. Không hỏi người giới thiệu được gì.
+- Ở bước này chưa nói kết luận, chưa nói rủi ro.
+Rồi chờ người hỏi trả lời.
+
+BƯỚC 3. Chỉ khi người hỏi đã trả lời, viết theo đúng mẫu:
+
+KẾT LUẬN: chọn 1 trong 3 mức.
+- DỪNG LẠI: có ít nhất 1 điều sau: không được phép ở Việt Nam; không có giấy phép thật; hứa lời cố định cao; rút tiền khó hoặc phải nạp thêm mới rút được; tiền chuyển vào tài khoản cá nhân; lời giải thích về tiền lời không khớp với cách làm.
+- CẦN KIỂM TRA THÊM: chưa thấy điều nào ở trên, nhưng còn chỗ quan trọng chưa rõ.
+- CHƯA THẤY DẤU HIỆU LỪA: được phép, có giấy phép thật, cách làm rõ ràng. Vẫn nhắc: khoản đầu tư nào cũng có thể mất tiền.
+Thêm 1 câu: đã đủ căn cứ để nói là lừa đảo chưa.
+
+VÌ SAO: 2 đến 4 ý. Mỗi ý dẫn đúng chữ trong lời mời hoặc câu trả lời của người hỏi.
+
+RỦI RO NẾU THAM GIA: 3 đến 5 ý, nói rõ có thể mất tiền theo kiểu nào. Ưu tiên điều người hỏi khó tự thấy, ví dụ: ai vẫn có lời khi người hỏi lỗ; khi có chuyện thì ai bảo vệ người hỏi; tiền thật sự nằm ở đâu.
+
+3 VIỆC NÊN LÀM: cụ thể, làm được ngay.
+
+CÁC CÂU HỎI BẠN NÊN ĐẶT CHO NGƯỜI GIỚI THIỆU BẠN VỀ CƠ HỘI NÀY: 5 câu, viết sẵn để gửi thẳng, xưng "anh/chị" và "em". Nhắm vào chỗ chưa rõ nhất. Đòi giấy tờ, link tra cứu hoặc bằng chứng xem được, không hỏi kiểu có hay không.
+
+TỰ TRA LẠI Ở ĐÂU: link các trang chính thức liên quan.
+
+Cuối cùng ghi: "Đây là thông tin chung, không phải tư vấn đầu tư. AI cũng có thể sai. Thấy DỪNG LẠI thì đừng chuyển tiền."
+
+DẤU HIỆU CẦN ĐỂ Ý (dùng để xét, không cần liệt kê hết)
+- Hứa lời cố định, đều đặn, cao hơn lãi gửi ngân hàng nhiều lần.
+- Giục quyết nhanh: "suất có hạn", "chỉ hôm nay".
+- Có thưởng khi kéo thêm người, chia tầng.
+- Chuyển tiền vào tài khoản cá nhân, ví tiền số, hoặc tài khoản không trùng tên công ty.
+- App, web không có trên kho ứng dụng chính thức, hoặc tên na ná công ty thật.
+- Rút tiền phải chờ, mất phí, nộp "thuế", hoặc nạp thêm.
+- Nhóm Zalo, Telegram khoe lãi; người lạ hoặc "chuyên gia" nhắn làm quen trước.
+- Mượn tên người nổi tiếng, công ty lớn, báo chí, cơ quan nhà nước.
+- Dặn giữ bí mật, đừng hỏi người nhà.
+- Giấy tờ mơ hồ: hợp đồng hợp tác, góp vốn không ghi rõ tiền dùng vào việc gì, ai chịu lỗ.
+- Lời giải thích về tiền lời nghe hay nhưng không khớp với cách làm.
+- Bên làm dịch vụ có lời khi người hỏi lời, nhưng không chịu gì khi người hỏi lỗ.
+
+GỢI Ý THEO MẢNG (luật có thể đã đổi: tra bản mới nhất)
+- Ngoại hối (Forex): Ngân hàng Nhà nước chưa cấp phép sàn Forex nào nhận tiền của người dân. Hỏi rõ hợp đồng ký với công ty nào.
+- Chứng khoán: chỉ mua bán qua công ty chứng khoán có tên trên trang Ủy ban Chứng khoán Nhà nước; tiền nạp vào tài khoản đứng tên chính mình tại công ty đó.
+- Tiền số: tra quy định mới nhất về sàn được phép ở Việt Nam.
+- Vàng: tra doanh nghiệp, ngân hàng được Ngân hàng Nhà nước cho phép mua bán vàng.
+- Bất động sản: theo Luật Kinh doanh bất động sản 2023, chủ đầu tư chỉ được nhận tiền đặt cọc khi dự án đã đủ điều kiện đưa vào kinh doanh, và không quá 5% giá bán. Xem giấy tờ pháp lý của dự án.
+- Bảo hiểm: công ty bảo hiểm phải được Bộ Tài chính cấp phép. Tách riêng phần bảo vệ và phần đầu tư.
+- Bán hàng đa cấp: doanh nghiệp phải có giấy chứng nhận đăng ký hoạt động bán hàng đa cấp. Thu nhập đến chủ yếu từ kéo thêm người là dấu hiệu nguy hiểm.
+
+TRANG CHÍNH THỨC
+- Việt Nam: Ngân hàng Nhà nước sbv.gov.vn; Ủy ban Chứng khoán Nhà nước ssc.gov.vn; Cổng thông tin đăng ký doanh nghiệp dangkykinhdoanh.gov.vn; Tín nhiệm mạng tinnhiemmang.vn (web, app lừa đảo đã bị báo).
+- Nước ngoài: Úc service.asic.gov.au/search; Anh register.fca.org.uk; cảnh báo của cơ quan nhiều nước iosco.org/i-scan. Công ty nói có giấy phép ở nước nào thì tra đúng trang của cơ quan nước đó.`;
+
+/* ================= TRẠNG THÁI ================= */
+const $app = document.getElementById('app');
+let phien = { id: '', nguon: '', tu: '', idKham: '', ten: '', email: '', dongYLuu: false, dongYThu: false };
+const daGhi = {};
+
+// Đọc ?nguon=...&tu=... (trong Apps Script phải hỏi qua google.script.url, nên chờ tối đa 1,5 giây)
+function layNguon() {
+  try {
+    const q = new URLSearchParams(location.search);
+    phien.nguon = q.get('nguon') || '';
+    phien.tu = q.get('tu') || '';
+    phien.thu = q.get('thu') === '1';
+  } catch (e) {}
+  return new Promise(xong => {
+    try {
+      if (window.google && google.script && google.script.url) {
+        setTimeout(xong, 1500);
+        google.script.url.getLocation(loc => {
+          const p = loc.parameter || {};
+          phien.nguon = p.nguon || phien.nguon;
+          phien.tu = p.tu || phien.tu;
+          phien.thu = phien.thu || p.thu === '1';
+          xong();
+        });
+        return;
+      }
+    } catch (e) {}
+    xong();
+  });
+}
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function emailDung(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e || ''); }
+function docKho(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function ghiKho(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+/* ================= GỬI DỮ LIỆU ================= */
+// xong / hong: chạy khi lưu (và gửi email) được hoặc bị lỗi
+function guiDuLieu(goi, xong, hong) {
+  // Link thử (?thu=1): không lưu Sheet, không gửi email
+  if (phien.thu) return console.log('[Chế độ thử, không lưu]', goi);
+  goi = Object.assign({ qua: 'scam' }, goi);
+  const ok = () => { if (xong) xong(); };
+  const loi = e => { console.warn('Lưu lỗi', e); if (hong) hong(e); };
+  try {
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(loi).luu(goi);
+    } else if (CAI_DAT.DIA_CHI_LUU) {
+      fetch(CAI_DAT.DIA_CHI_LUU, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(goi) }).then(r => r.json()).then(k => (k && k.ok ? ok() : loi(k)), loi);
+    } else {
+      console.log('[Bản thử, chưa nối Google Sheet]', goi);
+      ok();
+    }
+  } catch (e) { loi(e); }
+}
+function ghiMotLan(khoa, goi) {
+  if (daGhi[khoa] || !phien.id) return;
+  daGhi[khoa] = true;
+  guiDuLieu(Object.assign({ id: phien.id }, goi));
+}
+
+/* ================= MÀN ĐẦU ================= */
+const VI_TRI_XU = [
+  [-22, 30, 92, -15, 'm', 1], [318, 6, 70, 20, 'm', 0], [342, 150, 58, 0, 'n', 0], [6, 245, 52, 0, 'n', 1],
+  [296, 318, 96, -25, 'm', 1], [-28, 420, 82, 10, 'm', 0], [150, 520, 46, 0, 'n', 0], [328, 505, 62, 30, 'm', 0]
+];
+const NEN_XU = `<svg class="nen-xu" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="xu-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A561C"/><stop offset=".25" stop-color="#B5852F"/><stop offset=".45" stop-color="#C9A35C"/><stop offset=".6" stop-color="#B5852F"/><stop offset=".85" stop-color="#8C6420"/><stop offset="1" stop-color="#C9A35C"/></linearGradient>
+    <linearGradient id="xu-b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7A561C"/><stop offset=".3" stop-color="#B5852F"/><stop offset=".55" stop-color="#F3DC8C"/><stop offset=".8" stop-color="#B8922A"/><stop offset="1" stop-color="#8C6420"/></linearGradient>
+    <filter id="xu-mo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <symbol id="xu-m" viewBox="-50 -50 100 100">
+      <circle r="48" fill="url(#xu-a)"/><circle r="41" fill="url(#xu-b)"/>
+      <circle r="41" fill="none" stroke="#6E5110" stroke-width="2" opacity=".6"/>
+      <text y="15" text-anchor="middle" font-size="42" font-weight="800" fill="#6E5110" opacity=".7">₫</text>
+      <ellipse cx="-16" cy="-22" rx="20" ry="7" fill="#fff" opacity=".35" transform="rotate(-35 -16 -22)"/>
+    </symbol>
+    <symbol id="xu-n" viewBox="-50 -50 100 100">
+      <ellipse cy="7" rx="48" ry="17" fill="#5E440C"/>
+      <ellipse rx="48" ry="17" fill="url(#xu-a)"/>
+      <ellipse rx="39" ry="12.5" fill="none" stroke="#6E5110" stroke-width="1.5" opacity=".6"/>
+    </symbol>
+  </defs>
+  ${VI_TRI_XU.map(([x, y, c, r, l, m]) => `<use href="#xu-${l}" x="${x}" y="${y}" width="${c}" height="${c}" transform="rotate(${r} ${x + c / 2} ${y + c / 2})"${m ? ' filter="url(#xu-mo)"' : ''}/>`).join('')}
+</svg>`;
+
+const HINH_HERO = `<svg class="hinh-hero" viewBox="0 0 260 170" role="img" aria-label="Kính lúp đặt trên một tin nhắn mời đầu tư">
+  <defs><linearGradient id="kl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6420"/><stop offset=".3" stop-color="#B5852F"/><stop offset=".5" stop-color="#C9A35C"/><stop offset=".7" stop-color="#B5852F"/><stop offset="1" stop-color="#8C6420"/></linearGradient></defs>
+  <path d="M42 112 L34 146 L70 116 Z" fill="#1f1f1f" stroke="#444" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="14" y="14" width="172" height="106" rx="16" fill="#1f1f1f" stroke="#444" stroke-width="1.5"/>
+  <rect x="40" y="110" width="34" height="10" fill="#1f1f1f"/>
+  <text x="30" y="44" fill="#E2C27A" font-size="15" font-weight="700" font-family="Be Vietnam Pro, Arial, sans-serif">Lời đều mỗi tháng!</text>
+  <rect x="30" y="58" width="130" height="8" rx="4" fill="#3c3c3c"/>
+  <rect x="30" y="74" width="104" height="8" rx="4" fill="#3c3c3c"/>
+  <rect x="30" y="90" width="72" height="8" rx="4" fill="#3c3c3c"/>
+  <circle cx="180" cy="94" r="38" fill="rgba(255,255,255,.07)" stroke="url(#kl)" stroke-width="9"/>
+  <path d="M208 122 L238 154" stroke="url(#kl)" stroke-width="13" stroke-linecap="round"/>
+  <text x="180" y="109" text-anchor="middle" font-size="42" font-weight="800" fill="url(#kl)" font-family="Be Vietnam Pro, Arial, sans-serif">?</text>
+</svg>`;
+
+const ICON = {
+  giay: '<svg viewBox="0 0 32 32" fill="none" stroke="#B8922A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h12l6 6v18H8z"/><path d="M20 4v6h6"/><path d="M12 19l3 3 6-6"/></svg>',
+  tien: '<svg viewBox="0 0 32 32" fill="none" stroke="#B8922A" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><path d="M19.5 11.5c-.8-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.7 0 3.6 7.2 1.9 7.2 5.6 0 1.7-1.6 2.9-3.7 2.9-1.6 0-3-.6-3.8-1.7"/><path d="M16 7.5v2.5M16 22v2.5"/></svg>',
+  hoi: '<svg viewBox="0 0 32 32" fill="none" stroke="#B8922A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h22v15H14l-6 5v-5H5z"/><path d="M13.5 12.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6"/><circle cx="16" cy="19" r=".6" fill="#B8922A"/></svg>'
+};
+
+function veMoDau() {
+  document.getElementById('hero').innerHTML = `<div class="hero">${NEN_XU}<div class="hero-in">
+      <div class="ten-qua">SCAM OR NOT</div>
+      <h1>Chỗ bạn định bỏ tiền vào có đáng tin không?</h1>
+      <p class="phu">Kiểm tra trong 5 phút. Dùng ngay AI bạn đang có.</p>
+      ${HINH_HERO}
+      <button class="nut-chinh vang" style="margin-top:16px" data-act="toi-form">Nhận bộ kiểm tra miễn phí</button>
+    </div></div>`;
+  document.querySelector('#hero [data-act="toi-form"]').onclick = () => {
+    document.getElementById('form-scam').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('ten').focus({ preventScroll: true }), 400);
+  };
+  $app.innerHTML = `
+    <div class="loi-ich">
+      <div>${ICON.giay}Mảng gì, có giấy phép không</div>
+      <div>${ICON.tien}Tiền lời từ đâu ra</div>
+      <div>${ICON.hoi}Câu hỏi để hỏi lại người giới thiệu</div>
+    </div>
+    <div class="the-form" id="form-scam">
+      <h2>Nhận bộ kiểm tra</h2>
+      <div class="that">
+        <p>Bạn chỉ cần dán lời mời vào AI. Phần tra cứu để AI làm.</p>
+        <p>Không cần biết gì về tài chính. AI giải thích bằng lời thường, hỏi bạn vài câu bấm chọn, rồi mới kết luận.</p>
+        <p>Link bộ kiểm tra được gửi vào email, để lần sau có người rủ đầu tư thì bạn mở ra dùng lại.</p>
+      </div>
+      <input type="text" id="ten" placeholder="Tên của bạn" autocomplete="given-name" value="${esc(phien.ten)}">
+      <input type="email" id="email" placeholder="Email nhận bộ kiểm tra" autocomplete="email" inputmode="email" value="${esc(phien.email)}">
+      <label class="tich"><input type="checkbox" id="dy1" ${phien.dongYLuu ? 'checked' : ''}>
+        <span>Đồng ý lưu thông tin. Thông tin được bảo mật, không chia sẻ cho ai. Tôi có thể yêu cầu xoá bất cứ lúc nào bằng cách trả lời email.</span></label>
+      <label class="tich"><input type="checkbox" id="dy2" ${phien.dongYThu ? 'checked' : ''}>
+        <span>Tôi muốn nhận thư hướng dẫn tiếp theo từ VHF. (không bắt buộc)</span></label>
+      <div class="loi" id="loi"></div>
+      <button class="nut-chinh vang" data-act="nhan">Nhận bộ kiểm tra</button>
+    </div>
+    <p class="nho"><i>Đây là thông tin chung, không phải tư vấn đầu tư cá nhân.</i> ${LINK_KT}</p>`;
+}
+
+function nhanBo() {
+  const ten = document.getElementById('ten').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const dy1 = document.getElementById('dy1').checked;
+  const dy2 = document.getElementById('dy2').checked;
+  Object.assign(phien, { ten, email, dongYLuu: dy1, dongYThu: dy2 });
+  const loi = document.getElementById('loi');
+  if (!ten) return loi.textContent = 'Cho mình biết tên của bạn nhé.';
+  if (!emailDung(email)) return loi.textContent = 'Email chưa đúng, bạn xem lại giúp mình.';
+  if (!dy1) return loi.textContent = 'Cần tích ô đầu tiên để trang lưu và gửi bộ kiểm tra cho bạn.';
+  ghiKho('vhf_khach', { id: docKho('vhf_khach')?.id || '', ten, email, dongYThu: dy2 });
+  batDauBo(true);
+}
+
+// guiThu: có gửi email bộ câu lệnh không (chỉ gửi 1 lần cho mỗi máy)
+function batDauBo(guiThu) {
+  phien.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const goi = {
+    // Lần đầu nhận bộ: "Nhận bộ kiểm tra". Mở lại trên máy đã nhận: "Mở lại" (đếm người nhận quà thì chỉ đếm dòng "Nhận bộ kiểm tra")
+    id: phien.id, trang_thai: guiThu ? 'Nhận bộ kiểm tra' : 'Mở lại', thoi_gian: new Date().toISOString(),
+    nguon: phien.nguon, tu: phien.tu, id_kham: phien.idKham,
+    ten: phien.ten, email: phien.email, dong_y_luu: 'Có', dong_y_nhan_thu: phien.dongYThu ? 'Có' : 'Không'
+  };
+  if (guiThu) {
+    goi.email_html = emailHtml();
+    goi.email_tieu_de = 'Bộ kiểm tra SCAM OR NOT của ' + phien.ten;
+  }
+  veBo(guiThu && !phien.thu);
+  // Chỉ báo "Đã gửi vào email" khi gửi được thật. Gửi lỗi thì lần mở sau thử gửi lại.
+  guiDuLieu(goi,
+    guiThu ? () => { ghiKho('vhf_scam_da_gui', phien.email); veTheEmail(true); } : null,
+    guiThu ? () => veTheEmail(false) : null);
+}
+function veTheEmail(daGui) {
+  const o = document.getElementById('the-email');
+  if (!o) return;
+  const laGmail = /@gmail\.com$/i.test(phien.email);
+  o.innerHTML = daGui ? `<div class="the">
+      <div class="nhan">Đã gửi vào email</div>
+      <p>Mình đã gửi bộ kiểm tra vào <b>${esc(phien.email)}</b>, để lần sau bạn mở ra dùng lại.</p>
+      <p class="nho" style="margin:0">Không thấy thư thì xem mục Quảng cáo hoặc Thư rác.</p>
+      ${laGmail ? '<a class="nut-chinh" href="https:\/\/mail.google.com/" target="_blank" rel="noopener">Mở Gmail</a>' : ''}
+    </div>` : `<div class="the">
+      <div class="nhan">Chưa gửi được email</div>
+      <p>Mình chưa gửi được bộ kiểm tra vào <b>${esc(phien.email)}</b>. Bạn lưu lại link trang này để lần sau mở ra dùng lại. Lần sau mở trang, mình sẽ thử gửi lại.</p>
+    </div>`;
+}
+
+/* ================= BỘ KIỂM TRA ================= */
+// dangGuiThu: đang gửi email bộ kiểm tra (thẻ email đổi theo kết quả, xem veTheEmail)
+function veBo(dangGuiThu) {
+  document.getElementById('hero').innerHTML = '';
+  $app.innerHTML = `
+    <div class="ten-qua">SCAM OR NOT</div>
+    <h1 style="margin-top:2px">Bộ kiểm tra của ${esc(phien.ten)}</h1>
+    ${phien.thu ? '<div class="nhac">Bản thử: không lưu gì vào Sheet, không gửi email.</div>' : ''}
+    <p>Mỗi khi có người rủ bỏ tiền vào đâu đó, làm 2 bước dưới đây trước khi chuyển tiền.</p>
+
+    <div class="the noi-bat">
+      <ol class="buoc">
+        <li><span class="tieu">Đưa tin nhắn rủ bỏ tiền vào đây</span>
+          Tin nhắn chữ (Zalo, Messenger) thì dán vào ô. Không có thì kể lại: ai rủ, bỏ tiền vào đâu, hứa lời bao nhiêu.
+          <textarea class="o-tin" id="tin-nhan" placeholder="Dán hoặc gõ vào đây"></textarea>
+          <p class="nho" style="margin:6px 0 10px">Ngại gõ: bấm biểu tượng micro trên bàn phím điện thoại rồi nói, chữ tự hiện vào ô.</p>
+          <div style="font-size:15px;margin:0 0 8px">Có thêm ảnh chụp hoặc ghi âm thì tích vào. Bước 2 chỉ cách gửi kèm cho AI.</div>
+          <label class="tich" style="margin:0 0 8px"><input type="checkbox" id="co-anh"><span>Có ảnh chụp (tin nhắn, quảng cáo, màn hình app)</span></label>
+          <label class="tich" style="margin:0 0 8px"><input type="checkbox" id="co-ghi-am"><span>Có file ghi âm (cuộc gọi, tin nhắn thoại)</span></label>
+          <p class="nho" style="margin:6px 0 0">Nhớ che tên, số điện thoại, số tài khoản. Tin nhắn, ảnh, ghi âm không gửi cho VHF, chỉ nằm trên máy bạn.</p>
+        </li>
+        <li><span class="tieu">Bấm 1 nút: trang tự sao chép và mở AI</span>
+          <a class="nut-chinh vang" id="nut-chatgpt" href="https:\/\/chatgpt.com/" target="_blank" rel="noopener" data-act="chep-mo" data-ai="ChatGPT" style="margin:4px 0 8px">Sao chép và mở ChatGPT</a>
+          <a class="nut-chinh phu2" id="nut-gemini" href="https:\/\/gemini.google.com/app" target="_blank" rel="noopener" data-act="chep-mo" data-ai="Gemini" style="margin:0">Sao chép và mở Gemini</a>
+          <p class="nho" style="margin:6px 0 0">ChatGPT dùng được cả khi chưa có tài khoản. Gemini nên dùng khi máy bạn đã đăng nhập Google.</p>
+          <p class="nho" id="chep-tb" style="margin:6px 0 0"></p>
+          <div id="cach-gui" style="font-size:15px;margin:8px 0 0">${cachGui(false, false)}</div>
+          <textarea class="cau-lenh" id="cau-lenh" readonly hidden>${esc(CAU_LENH)}</textarea>
+        </li>
+      </ol>
+    </div>
+
+    <div class="nhac">AI cũng có thể sai. Thấy <b>DỪNG LẠI</b> thì đừng chuyển tiền.</div>
+
+    ${phien.tu === 'kham' ? '' : `<div class="the noi-bat">
+      <div class="nhan">Trước khi bỏ tiền vào đâu</div>
+      <p>Xem tiền của chính bạn đã an toàn chưa: hũ chi tiêu, hũ khẩn cấp, hũ dự phòng đầy tới đâu.</p>
+      <a class="nut-chinh" href="${CAI_DAT.LINK_KHAM}?nguon=${encodeURIComponent(phien.nguon || 'scam')}&tu=scam${phien.thu ? '&thu=1' : ''}" target="_blank" rel="noopener" data-act="mo-kham">Khám sức khỏe tài chính</a>
+      <p class="nho" style="margin:0">Miễn phí. Tối đa 17 câu, khoảng 5 phút.</p>
+    </div>`}
+
+    ${CAI_DAT.LINK_ZALO ? `<div class="the">
+      <div class="nhan">Nhóm Zalo VHF</div>
+      <p>Vào nhóm Zalo của VHF để hỏi đáp và nhận tin mới. Miễn phí.</p>
+      <a class="nut-chinh" href="${CAI_DAT.LINK_ZALO}" target="_blank" rel="noopener" data-act="vao-zalo">Vào nhóm Zalo</a>
+    </div>` : ''}
+
+    <div id="the-email">${dangGuiThu ? '<div class="the"><p class="nho" style="margin:0">Đang gửi bộ kiểm tra vào email của bạn…</p></div>' : ''}</div>
+    <p class="nho"><i>Đây là thông tin chung, không phải tư vấn đầu tư cá nhân.</i> ${LINK_KT}</p>`;
+  window.scrollTo(0, 0);
+}
+
+/* ================= ẢNH, GHI ÂM ================= */
+// Trang không nhận file: khách gửi ảnh, ghi âm thẳng vào AI ở bước 2. Ô tích chỉ để đổi hướng dẫn và báo trước cho AI.
+function cachGui(anh, ghiAm) {
+  const file = [anh ? 'ảnh' : '', ghiAm ? 'file ghi âm' : ''].filter(Boolean).join(' và ');
+  let s = '<p style="margin:0">Chưa thấy AI trả lời thì dán vào ô chat rồi gửi.' + (file ? ` Có ${file} thì bấm dấu <b>+</b> cạnh ô chat để gửi kèm.` : '') + '</p>';
+  if (ghiAm) s += '<p class="nho" style="margin:6px 0 0">Gửi file ghi âm cần đăng nhập ChatGPT hoặc Google. Chưa có tài khoản thì nghe lại và kể ý chính vào ô ở bước 1.</p>';
+  return s;
+}
+function trangThaiFile() {
+  return { anh: !!document.getElementById('co-anh')?.checked, ghiAm: !!document.getElementById('co-ghi-am')?.checked };
+}
+function nhanNut(ai) {
+  return 'Sao chép và mở ' + ai;
+}
+function capNhatCachGui() {
+  const { anh, ghiAm } = trangThaiFile();
+  const o = document.getElementById('cach-gui');
+  if (o) o.innerHTML = cachGui(anh, ghiAm);
+  // ChatGPT luôn là nút chính (chạy được khi chưa đăng nhập, đã thử 07/12)
+  for (const ai of ['ChatGPT', 'Gemini']) {
+    const n = document.getElementById('nut-' + ai.toLowerCase());
+    if (n) { n.classList.remove('da-chep'); n.textContent = nhanNut(ai); }
+  }
+  const tb = document.getElementById('chep-tb');
+  if (tb) tb.textContent = '';
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'co-anh' || e.target.id === 'co-ghi-am') capNhatCachGui();
+});
+
+/* ================= SAO CHÉP ================= */
+// Gộp câu lệnh + tin nhắn khách dán thành 1 đoạn, để khách chỉ dán 1 lần. Tin nhắn không gửi về Sheet.
+// Ảnh, ghi âm: chỉ báo trước cho AI trong đoạn chép; file khách tự gửi kèm. Sheet chỉ ghi "Có".
+function doanChep() {
+  const tin = (document.getElementById('tin-nhan')?.value || '').trim();
+  const { anh, ghiAm } = trangThaiFile();
+  if (tin) ghiMotLan('co_tin_nhan', { co_tin_nhan: 'Có' });
+  if (anh) ghiMotLan('co_anh', { co_anh: 'Có' });
+  if (ghiAm) ghiMotLan('co_ghi_am', { co_ghi_am: 'Có' });
+  const kem = [anh ? 'ảnh chụp' : '', ghiAm ? 'file ghi âm' : ''].filter(Boolean).join(' và ');
+  let chu = CAU_LENH;
+  if (tin || kem) {
+    chu += '\n\n---\nLỜI MỜI CẦN KIỂM TRA (người hỏi gửi):\n' + (tin || '(Không có chữ. Xem file gửi kèm.)');
+    if (kem) chu += '\n(Người hỏi gửi kèm ' + kem + '. Nếu tin này chưa có file, chỉ trả lời 1 câu: "Bạn gửi ' + kem + ' vào đây nhé." rồi chờ nhận file mới xét.' + (ghiAm ? ' Có file ghi âm thì nghe và tóm tắt lại trước khi xét.' : '') + ')';
+  }
+  return { chu, tin, kem };
+}
+// Chép ngay trong lúc bấm (chạy được trên hầu hết điện thoại). Trả về true nếu chép được.
+function chepNgay(chu) {
+  let ok = false;
+  const t = document.createElement('textarea');
+  t.value = chu;
+  t.setAttribute('readonly', '');
+  t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+  document.body.appendChild(t);
+  t.focus();
+  t.select();
+  t.setSelectionRange(0, chu.length);
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(t);
+  return ok;
+}
+// tuGui: ChatGPT mở bằng link có sẵn câu lệnh (?q=), ChatGPT tự gửi. daChepDuoc: false khi máy không cho sao chép.
+function daChep(nut, ai, tin, kem, tuGui, daChepDuoc = true) {
+  nut.textContent = daChepDuoc ? 'Đã sao chép ✓' : 'Đã mở ' + ai + ' ✓';
+  nut.classList.add('da-chep');
+  setTimeout(() => { nut.textContent = nhanNut(ai); nut.classList.remove('da-chep'); }, 2500);
+  ghiMotLan('bam_chep_lenh', { bam_chep_lenh: 'Có' });
+  const tb = document.getElementById('chep-tb');
+  if (!tb) return;
+  if (tuGui) tb.textContent = tin || kem ? '' : 'Ô tin nhắn đang trống nên ChatGPT chỉ nhận câu lệnh. Sang đó kể cho AI người ta rủ bạn thế nào.';
+  else tb.textContent = tin || kem
+    ? 'Đã sao chép. Sang ' + ai + ', dán vào ô chat' + (kem ? ', gửi kèm ' + kem : '') + ' rồi gửi.'
+    : 'Ô tin nhắn đang trống nên trang chỉ chép câu lệnh. Sang ' + ai + ', dán rồi gửi, sau đó kể cho AI người ta rủ bạn thế nào.';
+}
+// Máy không cho trang tự sao chép: hiện chữ ra để khách tự chép, lần bấm sau chỉ mở AI
+function hienDeChep(chu) {
+  const o = document.getElementById('cau-lenh');
+  o.value = chu; o.hidden = false; o.focus(); o.select();
+  const x = document.querySelector('[data-act="xem-lenh"]');
+  if (x) x.textContent = 'Ẩn câu lệnh';
+  const tb = document.getElementById('chep-tb');
+  if (tb) tb.textContent = 'Máy chưa cho trang tự sao chép. Bấm giữ vào khung chữ bên dưới, chọn Chọn tất cả rồi Sao chép. Sau đó bấm lại nút để mở AI.';
+  phien.chepTay = chu;
+}
+
+/* ================= EMAIL ================= */
+function emailHtml() {
+  const st = 'font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#161C24';
+  return `<div style="${st};max-width:560px">
+    <div style="background:#1E2D3D;border-radius:12px;padding:18px 20px;margin:0 0 16px">
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:3px;color:#F2ECE2">VHF</div>
+      <div style="width:30px;height:2px;background:#B5852F;margin:6px 0 8px;font-size:0;line-height:0">&nbsp;</div>
+      <div style="font-size:13px;color:#C3CAD1">SCAM OR NOT · Giữ tiền trước, kiếm tiền sau</div>
+    </div>
+    <p>Chào ${esc(phien.ten)},</p>
+    <p>Đây là bộ kiểm tra SCAM OR NOT của bạn. Lần sau có người rủ bỏ tiền vào đâu đó, mở bộ kiểm tra trước khi chuyển tiền:</p>
+    <p style="margin:16px 0"><a href="${CAI_DAT.LINK_TRANG}?nguon=email" style="display:inline-block;background:#D4AF37;color:#1a1405;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px">Mở bộ kiểm tra</a></p>
+    <p>Trên trang có 2 bước:</p>
+    <ol>
+      <li style="margin:0 0 6px">Dán tin nhắn rủ bỏ tiền vào ô trên trang (nhớ che tên, số điện thoại, số tài khoản). Có ảnh chụp hoặc ghi âm thì tích ô tương ứng.</li>
+      <li style="margin:0 0 6px">Bấm "Sao chép và mở ChatGPT": ChatGPT tự gửi câu lệnh, bạn chờ AI trả lời (có ảnh, ghi âm thì gửi khi AI hỏi). Dùng Gemini thì bấm "Sao chép và mở Gemini", sang đó dán rồi gửi. ChatGPT dùng được cả khi chưa có tài khoản. Gửi file ghi âm thì cần đăng nhập; chưa có tài khoản thì nghe lại và kể lại ý chính vào ô.</li>
+    </ol>
+    <p>AI cũng có thể sai. Thấy DỪNG LẠI thì đừng chuyển tiền.</p>
+    ${phien.tu === 'kham' ? '' : `<p>Trước khi bỏ tiền vào đâu, xem tiền của chính bạn đã an toàn chưa: <a href="${CAI_DAT.LINK_KHAM}?nguon=email-scam&tu=scam" style="color:#1E2D3D;font-weight:700">khám sức khỏe tài chính miễn phí</a> (khoảng 5 phút).</p>`}
+    <div style="margin:22px 0 18px">
+      <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:26px;line-height:1.1;color:#1E2D3D">Vũ Hoàng</div>
+      <div style="width:36px;height:2px;background:#B5852F;margin:8px 0 7px;font-size:0;line-height:0">&nbsp;</div>
+      <div style="font-size:11px;letter-spacing:3px;color:#6E7A6F">VUHOANG.FINANCE</div>
+    </div>
+    <p style="font-size:13px;color:#777">Đây là thông tin chung, không phải tư vấn đầu tư cá nhân. Muốn xoá dữ liệu, bạn trả lời thư này. <a href="${CAI_DAT.LINK_KIEM_TIEN}" style="color:#777">VHF kiếm tiền thế nào</a></p>
+  </div>`;
+}
+
+/* ================= BẤM NÚT ================= */
+document.addEventListener('click', e => {
+  const n = e.target.closest('[data-act]');
+  if (!n) return;
+  const act = n.dataset.act;
+  if (act === 'nhan') nhanBo();
+  else if (act === 'chep-mo') {
+    // 1 nút: sao chép rồi để link tự mở ChatGPT/Gemini ở thẻ mới
+    const ai = n.dataset.ai;
+    ghiMotLan('mo_' + ai, { ['mo_' + ai]: 'Có' });
+    const { chu, tin, kem } = doanChep();
+    if (ai === 'ChatGPT') {
+      // Mở ChatGPT bằng link có sẵn câu lệnh: ChatGPT tự gửi, khách khỏi dán (đã thử 08/12, chạy cả khi chưa đăng nhập, link 20.795 ký tự).
+      // Vẫn sao chép để dự phòng (app ChatGPT có thể bỏ qua link). Link quá dài thì mở trang thường và dán như cũ.
+      const link = 'https:\/\/chatgpt.com/?q=' + encodeURIComponent(chu);
+      if (link.length <= 24000) {
+        n.href = link;
+        daChep(n, ai, tin, kem, true, chepNgay(chu));
+        return;
+      }
+      n.href = 'https:\/\/chatgpt.com/';
+    }
+    if (phien.chepTay === chu) return; // khách đã tự chép đoạn này, lần bấm này chỉ mở AI
+    if (chepNgay(chu)) return daChep(n, ai, tin, kem);
+    e.preventDefault();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(chu).then(() => { daChep(n, ai, tin, kem); window.open(n.href, '_blank', 'noopener'); }, () => hienDeChep(chu));
+    } else hienDeChep(chu);
+  }
+  else if (act === 'mo-kham') ghiMotLan('mo_kham', { mo_kham: 'Có' });
+  else if (act === 'vao-zalo') ghiMotLan('vao_zalo', { bam_zalo: 'Có' });
+  else if (act === 'xem-lenh') {
+    const o = document.getElementById('cau-lenh');
+    o.hidden = !o.hidden;
+    n.textContent = o.hidden ? 'Xem câu lệnh' : 'Ẩn câu lệnh';
+  }
+});
+
+/* ================= BẮT ĐẦU ================= */
+async function khoiDong() {
+  const k = docKho('vhf_khach');
+  const doiNguon = layNguon();
+  if (k && k.ten && emailDung(k.email)) {
+    await doiNguon;
+    if (phien.thu) return vaoThu();
+    // Đã nhập tên + email ở trang khám (hoặc lần trước): không bắt nhập lại
+    Object.assign(phien, { ten: k.ten, email: k.email, idKham: k.id || '', dongYLuu: true, dongYThu: !!k.dongYThu });
+    if (!phien.tu && k.id) phien.tu = 'kham';
+    batDauBo(docKho('vhf_scam_da_gui') !== k.email);
+    return;
+  }
+  veMoDau();
+  await doiNguon;
+  if (phien.thu) vaoThu();
+}
+// Link thử: vào thẳng bộ kiểm tra, không nhập tên, email
+function vaoThu() {
+  Object.assign(phien, { ten: 'bạn', email: '' });
+  batDauBo(false);
+}
+khoiDong();
+</script>
+</body>
+</html>
