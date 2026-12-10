@@ -46,6 +46,20 @@ ul li{margin:0 0 8px}
  .the{padding:24px 26px;margin:0 0 24px}
  .khung>p:not(.mo):not(.nho),.khung>.nut-chinh,.khung>.nho{grid-column:1/-1;max-width:560px;width:100%;justify-self:center;text-align:center}
 }
+/* ===== nền tối, đồng bộ trang chủ ===== */
+:root{--nen:#0A1322;--chu:#E9EDF1;--phu:#9FAAB6;--vien:rgba(255,255,255,.10);--nhat:rgba(226,194,122,.10)}
+body{background:var(--nen);color:var(--chu)}
+.dau{background:var(--nen);border-bottom:1px solid var(--vien)}
+.dau span{color:var(--phu);font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase}
+h1{font-family:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.4px}
+.mo{color:#C9D0D8}
+.the{background:#111F36;border:1px solid var(--vien);color:var(--chu)}
+.nhan{color:#E2C27A;letter-spacing:2px;font-size:12px}
+.cam-ket li b{color:#fff}
+.lien-ket{border-color:rgba(255,255,255,.35);color:#fff;border-radius:8px}
+.ma{color:#E2C27A}
+.nut-chinh{border-radius:8px}
+@media (min-width:1000px){.khung>h1,.khung>.mo{background:#08101C}}
 </style>
 </head>
 <body>
