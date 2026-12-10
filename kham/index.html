@@ -108,6 +108,24 @@ ol li{margin:0 0 8px}
 .that p{margin:0 0 6px}
 .that p:first-child{font-weight:700;color:var(--chu)}
 .dau{display:flex;align-items:center;gap:10px;padding:10px 18px}.dau .logo-vhf{flex:none;display:block}.dau b{font-family:"Playfair Display",Georgia,serif;font-size:21px;letter-spacing:3px;font-weight:700}.dau span{font-size:13px;font-weight:600;color:#C3CAD1;letter-spacing:.2px}
+/* máy tính: màn đầu chia 2 cột */
+.nen-xu.phu{display:none}
+@media (min-width:1000px){
+ .hero{padding:24px 48px 56px}
+ .hero-in{max-width:1120px;display:grid;grid-template-columns:1.1fr .9fr;column-gap:64px;align-items:center;grid-template-areas:"h g" "p g" "b g"}
+ .hero h1{grid-area:h;font-size:56px;align-self:end;margin-top:40px}
+ .hero .phu{grid-area:p;font-size:19px}
+ .hero .dongho{grid-area:g;max-width:440px}
+ .hero .nut-chinh{grid-area:b;max-width:380px;align-self:start}
+ .nen-xu.phu{display:block;opacity:.14}
+ .nen-xu.trai{transform:translateX(calc(-50% - 640px))}
+ .nen-xu.phai{transform:translateX(calc(-50% + 640px))}
+ .khung:has(#form-kham){max-width:1120px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;padding-top:40px}
+ .khung:has(#form-kham) .loi-ich{grid-template-columns:1fr;gap:14px;margin:0}
+ .khung:has(#form-kham) .loi-ich div{display:flex;align-items:center;gap:16px;text-align:left;font-size:18px;padding:22px 24px}
+ .khung:has(#form-kham) .loi-ich svg{margin:0;width:40px;height:40px;flex:none}
+ .khung:has(#form-kham) .nho{grid-column:1/-1;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -348,7 +366,7 @@ const ICON = {
 };
 
 function veMoDau() {
-  document.getElementById('hero').innerHTML = `<div class="hero">${NEN_XU}<div class="hero-in">
+  document.getElementById('hero').innerHTML = `<div class="hero">${NEN_XU}${NEN_XU.replace('class="nen-xu"', 'class="nen-xu phu trai"')}${NEN_XU.replace('class="nen-xu"', 'class="nen-xu phu phai"')}<div class="hero-in">
       <h1>Sức khỏe tài chính của bạn được mấy điểm?</h1>
       <p class="phu">Khám sức khỏe tài chính miễn phí · 5 phút</p>
       ${HINH_DONG_HO}
