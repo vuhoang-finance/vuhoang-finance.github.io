@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);--vang-sang:#E2C27A;--den:#1E2D3D;--vang:#B5852F;--nen:#F1ECE3;--chu:#161C24;--phu:#5A665C;--vien:#D8CDB8;--xanh:#2E9E5B;--do:#D64545;--nhat:#F3EEE5}
+:root{--anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);--vang-sang:#E2C27A;--den:#0F1B2E;--vang:#B5852F;--nen:#F1ECE3;--chu:#161C24;--phu:#5A665C;--vien:#D8CDB8;--xanh:#2E9E5B;--do:#D64545;--nhat:#F3EEE5}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -507,7 +507,7 @@ function hienDeChep(chu) {
 function emailHtml() {
   const st = 'font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#161C24';
   return `<div style="${st};max-width:560px">
-    <div style="background:#1E2D3D;border-radius:12px;padding:18px 20px;margin:0 0 16px">
+    <div style="background:#0F1B2E;border-radius:12px;padding:18px 20px;margin:0 0 16px">
       <table role="presentation" cellpadding="0" cellspacing="0"><tr>
       <td valign="middle" style="padding:0 14px 0 0;width:46px"><img src="https:\/\/vuhoang-finance.github.io/logo/vhf-dau-thu.png" width="46" height="49" alt="" style="display:block;border:0;outline:none"></td>
       <td valign="middle">
@@ -525,9 +525,9 @@ function emailHtml() {
       <li style="margin:0 0 6px">Bấm "Sao chép và mở ChatGPT": ChatGPT tự gửi câu lệnh, bạn chờ AI trả lời (có ảnh, ghi âm thì gửi khi AI hỏi). Dùng Gemini thì bấm "Sao chép và mở Gemini", sang đó dán rồi gửi. ChatGPT dùng được cả khi chưa có tài khoản. Gửi file ghi âm thì cần đăng nhập; chưa có tài khoản thì nghe lại và kể lại ý chính vào ô.</li>
     </ol>
     <p>AI cũng có thể sai. Thấy DỪNG LẠI thì đừng chuyển tiền.</p>
-    ${phien.tu === 'kham' ? '' : `<p>Trước khi bỏ tiền vào đâu, xem tiền của chính bạn đã an toàn chưa: <a href="${CAI_DAT.LINK_KHAM}?nguon=email-scam&tu=scam" style="color:#1E2D3D;font-weight:700">khám sức khỏe tài chính miễn phí</a> (khoảng 5 phút).</p>`}
+    ${phien.tu === 'kham' ? '' : `<p>Trước khi bỏ tiền vào đâu, xem tiền của chính bạn đã an toàn chưa: <a href="${CAI_DAT.LINK_KHAM}?nguon=email-scam&tu=scam" style="color:#0F1B2E;font-weight:700">khám sức khỏe tài chính miễn phí</a> (khoảng 5 phút).</p>`}
     <div style="margin:22px 0 18px">
-      <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:26px;line-height:1.1;color:#1E2D3D">Vũ Hoàng</div>
+      <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:26px;line-height:1.1;color:#0F1B2E">Vũ Hoàng</div>
       <div style="width:36px;height:2px;background:#B5852F;margin:8px 0 7px;font-size:0;line-height:0">&nbsp;</div>
       <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:#6E7A6F">VuHoang.finance</div>
     </div>

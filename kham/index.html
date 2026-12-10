@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);--vang-sang:#E2C27A;--den:#1E2D3D;--vang:#B5852F;--nen:#F1ECE3;--chu:#161C24;--phu:#5A665C;--vien:#D8CDB8;--xanh:#2E9E5B;--vangkq:#D99A00;--do:#D64545;--nhat:#F3EEE5}
+:root{--anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);--vang-sang:#E2C27A;--den:#0F1B2E;--vang:#B5852F;--nen:#F1ECE3;--chu:#161C24;--phu:#5A665C;--vien:#D8CDB8;--xanh:#2E9E5B;--vangkq:#D99A00;--do:#D64545;--nhat:#F3EEE5}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--nen);color:var(--chu);font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
@@ -310,7 +310,7 @@ const HINH_DONG_HO = `<svg class="dongho" viewBox="0 0 240 168" role="img" aria-
   <defs><linearGradient id="kim-dh" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#8C6420"/><stop offset=".3" stop-color="#B5852F"/><stop offset=".5" stop-color="#C9A35C"/><stop offset=".7" stop-color="#B5852F"/><stop offset="1" stop-color="#8C6420"/></linearGradient></defs>
   <g class="kim"><path d="M115.5 122 L120 42 L124.5 122 Z" fill="url(#kim-dh)"/></g>
-  <circle cx="120" cy="122" r="11" fill="url(#kim-dh)"/><circle cx="120" cy="122" r="4" fill="#1E2D3D"/>
+  <circle cx="120" cy="122" r="11" fill="url(#kim-dh)"/><circle cx="120" cy="122" r="4" fill="#0F1B2E"/>
   <text x="120" y="160" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">? / 100</text>
 </svg>`;
 // Nền đồng xu vàng ánh kim, nằm yên, mờ phía sau phần đầu trang
@@ -963,14 +963,14 @@ function veHu(s) {
     const mauNuoc = i === 0 && s.coDo.length ? '#D64545' : s.dayHu[i] ? '#2E9E5B' : '#B5852F';
     const hNuoc = Math.round(R0 * p);
     const chuTrang = mauNuoc !== '#B5852F' && p > .8;
-    g += `<rect x="${x + 13}" y="${Y0 - 11}" width="${R1 - 26}" height="11" rx="3" fill="#1E2D3D"/>
+    g += `<rect x="${x + 13}" y="${Y0 - 11}" width="${R1 - 26}" height="11" rx="3" fill="#0F1B2E"/>
       <clipPath id="hu${i}"><rect x="${x}" y="${Y0}" width="${R1}" height="${R0}" rx="14"/></clipPath>
       <rect x="${x}" y="${Y0}" width="${R1}" height="${R0}" rx="14" fill="#fff"/>
       <rect x="${x}" y="${Y0 + R0 - hNuoc}" width="${R1}" height="${hNuoc}" fill="${mauNuoc}" clip-path="url(#hu${i})"/>
-      <rect x="${x}" y="${Y0}" width="${R1}" height="${R0}" rx="14" fill="none" stroke="#1E2D3D" stroke-width="2.5"/>
-      <text x="${x + R1 / 2}" y="${Y0 + 30}" text-anchor="middle" font-size="17" font-weight="800" fill="${chuTrang ? '#fff' : '#1E2D3D'}">${Math.round(p * 100)}%</text>
+      <rect x="${x}" y="${Y0}" width="${R1}" height="${R0}" rx="14" fill="none" stroke="#0F1B2E" stroke-width="2.5"/>
+      <text x="${x + R1 / 2}" y="${Y0 + 30}" text-anchor="middle" font-size="17" font-weight="800" fill="${chuTrang ? '#fff' : '#0F1B2E'}">${Math.round(p * 100)}%</text>
       <text x="${x + R1 / 2}" y="${Y0 + R0 + 17}" text-anchor="middle" font-size="12" fill="#666">Hũ ${i + 1}</text>
-      <text x="${x + R1 / 2}" y="${Y0 + R0 + 33}" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2D3D">${HU[i][0]}</text>`;
+      <text x="${x + R1 / 2}" y="${Y0 + R0 + 33}" text-anchor="middle" font-size="13" font-weight="700" fill="#0F1B2E">${HU[i][0]}</text>`;
     if (i < 3) g += `<path d="M${x + R1 + 8} ${Y0 + 44} l8 8 l-8 8" fill="none" stroke="#B8922A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   const nhan = HU.map(([ten], i) => `${ten} ${Math.round(Math.min(s.phan[i], 1) * 100)}%`).join(', ');
@@ -1203,8 +1203,8 @@ function emailHtml(s) {
     const h = Math.round(CAO * pt);
     const o = (cao, mau) => cao > 0 ? `<tr><td height="${cao}" style="height:${cao}px;background:${mau};font-size:0;line-height:0">&nbsp;</td></tr>` : '';
     return `<td width="25%" align="center" valign="bottom" style="padding:0 3px;${font}">
-        <div style="width:34px;height:7px;background:#1E2D3D;border-radius:3px;margin:0 auto;font-size:0;line-height:0">&nbsp;</div>
-        <table role="presentation" width="58" cellpadding="0" cellspacing="0" style="width:58px;border:2px solid #1E2D3D;border-radius:10px;border-collapse:separate;overflow:hidden">
+        <div style="width:34px;height:7px;background:#0F1B2E;border-radius:3px;margin:0 auto;font-size:0;line-height:0">&nbsp;</div>
+        <table role="presentation" width="58" cellpadding="0" cellspacing="0" style="width:58px;border:2px solid #0F1B2E;border-radius:10px;border-collapse:separate;overflow:hidden">
           ${o(CAO - h, '#ffffff')}${o(h, mauNuocHu(s, i))}</table>
         <div style="font-size:19px;font-weight:800;margin:6px 0 0">${Math.round(pt * 100)}%</div>
         <div style="font-size:12px;color:#777">Hũ ${i + 1}</div>
@@ -1222,7 +1222,7 @@ function emailHtml(s) {
         <td style="padding:6px 0;border-top:1px dashed #D8CDB8;${font};font-size:14px">${gi}</td></tr>`).join('')}</table>` : '';
 
   const viecBang = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${viec.map((x, i) => `<tr>
-      <td width="40" valign="top" style="padding:0 0 12px;width:40px"><div style="width:28px;height:28px;line-height:28px;border-radius:14px;background:#1E2D3D;text-align:center;font-weight:800;${font};color:#E2C27A;font-size:15px">${i + 1}</div></td>
+      <td width="40" valign="top" style="padding:0 0 12px;width:40px"><div style="width:28px;height:28px;line-height:28px;border-radius:14px;background:#0F1B2E;text-align:center;font-weight:800;${font};color:#E2C27A;font-size:15px">${i + 1}</div></td>
       <td valign="top" style="padding:3px 0 12px;${font};font-size:15px;line-height:1.5">${x}</td></tr>`).join('')}</table>`;
 
   const soBang = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${dongSoEmail(s).map(([k, v]) => `<tr>
@@ -1236,7 +1236,7 @@ function emailHtml(s) {
   <tr><td align="center" style="padding:16px 10px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
     <tr><td style="padding:0 0 14px">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1E2D3D;border-radius:12px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0F1B2E;border-radius:12px">
       <tr><td style="padding:18px 20px;${font}"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="padding:0 14px 0 0;width:46px"><img src="https:\/\/vuhoang-finance.github.io/logo/vhf-dau-thu.png" width="46" height="49" alt="" style="display:block;border:0;outline:none"></td><td valign="middle">
         <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:3px;color:#E2C27A">VHF</div>
         <div style="width:30px;height:2px;background:#B5852F;margin:6px 0 8px;font-size:0;line-height:0">&nbsp;</div>
@@ -1279,7 +1279,7 @@ function emailHtml(s) {
 
     ${the(`<div style="font-weight:700;margin:0 0 6px">${NHO_TRA_LOI}</div>
       ${phien.dongYThu ? '<div style="margin:0 0 6px">Từ mai, mỗi ngày mình gửi bạn 1 việc nhỏ 10 phút trong <b>Kế hoạch 7 ngày cho riêng bạn</b>.</div>' : ''}
-      <div style="margin:18px 0 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:26px;line-height:1.1;color:#1E2D3D">Vũ Hoàng</div>
+      <div style="margin:18px 0 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:26px;line-height:1.1;color:#0F1B2E">Vũ Hoàng</div>
       <div style="width:36px;height:2px;background:#B5852F;margin:8px 0 7px;font-size:0;line-height:0">&nbsp;</div>
       <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:#6E7A6F">VuHoang.finance</div>`, '#ffffff', '#D8CDB8')}
 
