@@ -150,7 +150,7 @@ const CAI_DAT = {
   TRA_THE_TOI_THIEU: .05  // trả tối thiểu thẻ = 5% dư nợ
 };
 const NO_LAI_CAO = ['the', 'vi', 'app'];
-const LINK_KT = `<a href="${CAI_DAT.LINK_KIEM_TIEN}" target="_blank" rel="noopener" style="color:inherit">VHF kiếm tiền thế nào</a>`;
+const LINK_KT = `<a href="${CAI_DAT.LINK_KIEM_TIEN}" target="_blank" rel="noopener" style="color:inherit">Minh bạch về nguồn thu</a>`;
 
 /* ================= CÂU HỎI ================= */
 const NHAC_THAT = 'Phần này nhiều người hay ghi thấp hơn thực tế. Ghi đúng thì kết quả mới đúng.';
@@ -1303,7 +1303,7 @@ function emailHtml(s) {
 
     <tr><td style="padding:4px 6px 0;${font};font-size:12px;line-height:1.5;color:#888">
       ${NHO_THU_RAC}<br><br>
-      Kết quả dựa trên số bạn tự ghi, lãi suất lấy theo mức phổ biến hiện nay. Đây là thông tin chung, không phải tư vấn đầu tư cá nhân. Muốn xoá dữ liệu, bạn trả lời thư này. <a href="${CAI_DAT.LINK_KIEM_TIEN}" style="color:#888">VHF kiếm tiền thế nào</a>
+      Kết quả dựa trên số bạn tự ghi, lãi suất lấy theo mức phổ biến hiện nay. Đây là thông tin chung, không phải tư vấn đầu tư cá nhân. Muốn xoá dữ liệu, bạn trả lời thư này. <a href="${CAI_DAT.LINK_KIEM_TIEN}" style="color:#888">Minh bạch về nguồn thu</a>
     </td></tr>
   </table></td></tr></table>`;
 }
@@ -1334,7 +1334,7 @@ function emailText(s) {
   if (phien.dongYThu) d.push('Từ mai, mỗi ngày mình gửi bạn 1 việc nhỏ 10 phút trong Kế hoạch 7 ngày cho riêng bạn.');
   d.push('', 'Vũ Hoàng', 'VuHoang.finance', '', NHO_THU_RAC, '',
     'Kết quả dựa trên số bạn tự ghi, lãi suất lấy theo mức phổ biến hiện nay. Đây là thông tin chung, không phải tư vấn đầu tư cá nhân. Muốn xoá dữ liệu, bạn trả lời thư này.',
-    'VHF kiếm tiền thế nào: ' + CAI_DAT.LINK_KIEM_TIEN);
+    'Minh bạch về nguồn thu: ' + CAI_DAT.LINK_KIEM_TIEN);
   return d.join('\n');
 }
 
