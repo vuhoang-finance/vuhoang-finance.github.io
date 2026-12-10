@@ -1,5 +1,414 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><title>VHF</title>
-<script>location.replace('kham/' + location.search);</script>
-<noscript><meta http-equiv="refresh" content="0;url=kham/"></noscript>
-</head><body><a href="kham/">Khám sức khỏe tài chính · VHF</a></body></html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script>if (/[?&]nguon=/.test(location.search)) location.replace('kham/' + location.search);</script>
+<link rel="icon" type="image/png" sizes="32x32" href="https://vuhoang-finance.github.io/logo/icon-32.png">
+<link rel="apple-touch-icon" href="https://vuhoang-finance.github.io/logo/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VuHoang.finance · Giữ tiền trước, kiếm tiền sau</title>
+<meta name="description" content="Công cụ miễn phí giúp bạn biết tiền của mình đang an toàn tới đâu, và kiểm tra chỗ bạn định bỏ tiền vào trước khi chuyển tiền.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);
+  --nen:#0A1322;--nen2:#0A1424;--bao:#0F1B2E;--the:#111F36;--vien:rgba(226,194,122,.16);--vien2:rgba(255,255,255,.08);
+  --vang:#C9973A;--vang-sang:#E2C27A;--chu:#E9EDF1;--phu:#9FAAB6;--do:#C0453A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font-family:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6}
+a{color:inherit}
+.khung{max-width:1160px;margin:0 auto;padding:0 22px}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:8px;padding:14px 22px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s}
+.nut:hover{transform:translateY(-1px)}
+.nut.vang{background:var(--anh-kim);color:#1a1405;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 8px 22px -8px rgba(212,175,55,.6)}
+.nut.vien{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.nut.nho{padding:9px 16px;font-size:13.5px}
+.nut svg{width:16px;height:16px}
+.nhan{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--vang-sang);margin:0 0 12px}
+h2.to{font-size:36px;line-height:1.2;font-weight:700;margin:0 0 14px;letter-spacing:-.3px}
+h2.to em{font-style:normal;color:var(--vang-sang)}
+@media(max-width:600px){h2.to{font-size:28px}}
+
+/* ĐẦU TRANG */
+.dau{position:absolute;top:0;left:0;right:0;z-index:5}
+.dau .khung{display:flex;align-items:center;gap:12px;height:84px}
+.thuong-hieu{display:flex;align-items:center;gap:10px;text-decoration:none}
+.thuong-hieu .chu b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:23px;letter-spacing:3px;color:var(--vang-sang);line-height:1}
+.thuong-hieu .chu span{display:block;font-size:10px;letter-spacing:2.4px;color:var(--phu);text-transform:uppercase;margin-top:4px}
+.dau nav{margin-left:auto;display:flex;align-items:center;gap:30px;font-size:14.5px;color:#D5DAE0}
+.dau nav a{text-decoration:none;padding:6px 0}
+.dau nav a.dang{border-bottom:2px solid var(--vang-sang);color:#fff}
+@media(max-width:860px){.dau nav a:not(.nut){display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:720px;overflow:hidden;background:#08101C}
+.hero .tranh{position:absolute;top:0;right:0;bottom:0;width:68%}
+.hero .tranh svg{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08101C 30%,rgba(8,16,28,.75) 46%,rgba(8,16,28,0) 68%),linear-gradient(0deg,#0A1322 0%,rgba(10,19,34,0) 22%);pointer-events:none}
+.hero .khung{position:relative;z-index:2;padding-top:170px;padding-bottom:150px}
+.hero .chu{max-width:560px;border-left:3px solid var(--vang);padding-left:26px}
+.hero h1{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.5px;margin:0 0 22px;text-transform:uppercase}
+.hero h1 span{color:var(--vang-sang)}
+.hero p.mo{color:#C9D0D8;font-size:17.5px;max-width:470px;margin:0 0 32px}
+.hai-nut{display:flex;gap:14px;flex-wrap:wrap}
+.so-noi{position:absolute;z-index:3;left:57%;top:200px;display:flex;align-items:center;gap:14px;background:rgba(8,16,28,.82);border:1px solid var(--vien);backdrop-filter:blur(8px);border-radius:12px;padding:16px 20px}
+.so-noi b{display:block;font-size:30px;color:var(--vang-sang);line-height:1}
+.so-noi span{font-size:13px;color:#C9D0D8}
+@media(max-width:900px){
+  .hero{min-height:0}.hero .tranh{width:100%;height:340px;top:auto;bottom:0;opacity:.55}
+  .hero::after{background:linear-gradient(180deg,#08101C 45%,rgba(8,16,28,.4) 75%,#0A1322 100%)}
+  .hero .khung{padding-top:120px;padding-bottom:120px}.hero h1{font-size:36px}
+  .so-noi,.the-hu{display:none}
+}
+
+/* DẢI 4 Ô */
+.dai{position:relative;z-index:4;margin-top:-90px}
+.dai .luoi{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,rgba(15,27,46,.92),rgba(10,20,36,.96));border:1px solid var(--vien2);border-radius:16px;backdrop-filter:blur(10px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.dai .o{padding:34px 24px 30px;text-align:center;text-decoration:none;position:relative;transition:background .2s}
+.dai .o:hover{background:rgba(226,194,122,.05)}
+.dai .o+.o::before{content:"";position:absolute;left:0;top:28px;bottom:28px;border-left:1px solid var(--vien2)}
+.dai .o svg{width:52px;height:52px;color:var(--vang-sang);margin-bottom:14px}
+.dai h3{font-size:15px;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 8px;line-height:1.35}
+.dai p{color:var(--phu);font-size:14px;margin:0;line-height:1.5}
+.dai .tem{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;color:#1a1405;background:var(--anh-kim);border-radius:20px;padding:2px 10px}
+@media(max-width:900px){.dai .luoi{grid-template-columns:1fr 1fr}.dai .o:nth-child(3)::before{display:none}.dai .o:nth-child(n+3){border-top:1px solid var(--vien2)}}
+@media(max-width:480px){.dai .o{padding:24px 12px}.dai .o svg{width:40px;height:40px}.dai h3{font-size:13px;letter-spacing:.6px}.dai p{font-size:12.5px}}
+
+/* VỀ HOÀNG: CẮT CHÉO */
+.ve{margin-top:90px;background:var(--nen2);border-top:1px solid var(--vien2);border-bottom:1px solid var(--vien2);display:grid;grid-template-columns:34% 1fr 30%;min-height:420px}
+.ve .anh{position:relative;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);background:linear-gradient(90deg,rgba(10,19,34,0) 60%,rgba(10,19,34,.35)),url(anh_hoang.jpg) 58% 12%/auto 118% no-repeat,#0F1B2E}
+.ve .anh::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--vang) 50%,transparent calc(50% + 1.5px)) right/28% 100% no-repeat}
+.ve .anh .cho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-right:28%;color:#7F8C99;font-size:14px;text-align:center}
+.ve .giua{padding:56px 40px 56px 10px}
+.ve .giua h2{font-size:34px;line-height:1.2;margin:0 0 16px;font-weight:700}
+.ve .giua p{color:#C9D0D8;font-size:15.5px;margin:0 0 14px}
+.ve .giua .trich{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:21px;color:var(--vang-sang);margin:0 0 16px}
+.ve .phai{padding:56px 34px;border-left:1px solid var(--vien2);margin:40px 0}
+.ve .phai ul{list-style:none;padding:0;margin:0}
+.ve .phai li{display:flex;align-items:center;gap:14px;padding:11px 0;font-size:15.5px}
+.ve .phai li i{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(226,194,122,.08);border:1px solid var(--vien);display:flex;align-items:center;justify-content:center}
+.ve .phai li i svg{width:20px;height:20px;color:var(--vang-sang)}
+@media(max-width:960px){.ve{grid-template-columns:1fr}.ve .anh{height:420px;background-position:center,center 12%;clip-path:polygon(0 0,100% 0,100% 80%,0 100%)}.ve .anh::after{display:none}.ve .anh .cho{padding:0}.ve .giua{padding:34px 22px 10px}.ve .phai{border-left:0;border-top:1px solid var(--vien2);margin:0 22px 30px;padding:20px 0 0}.ve .giua h2{font-size:28px}}
+
+/* CA ĐÃ KIỂM TRA */
+.muc{padding:96px 0 0}
+.dau-muc{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.dau-muc .phai{max-width:400px;color:var(--phu);font-size:15px;border-left:1px solid var(--vien2);padding-left:22px}
+.ca{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1000px){.ca{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ca{grid-template-columns:1fr}}
+.the-ca{background:var(--the);border:1px solid var(--vien2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.the-ca .hinh{position:relative;height:170px;background:linear-gradient(160deg,#1C3050,#0D1A2E)}
+.the-ca .hinh svg{width:100%;height:100%;display:block}
+.the-ca .ket{position:absolute;left:14px;top:14px;font-size:11px;font-weight:800;letter-spacing:1px;border-radius:6px;padding:4px 10px;color:#fff;background:var(--do)}
+.the-ca .ket.thu{background:var(--anh-kim);color:#1a1405}
+.the-ca .than{padding:18px 18px 20px;display:flex;gap:12px;align-items:flex-start;flex:1}
+.the-ca .than div{flex:1}
+.the-ca h3{font-size:16px;line-height:1.35;margin:0 0 6px}
+.the-ca p{margin:0;color:var(--phu);font-size:13.5px;line-height:1.5}
+.the-ca .tron{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--vang);display:flex;align-items:center;justify-content:center}
+.the-ca .tron svg{width:20px;height:20px;color:var(--vang-sang)}
+
+/* KẾT QUẢ + 7 NGÀY */
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.hai{grid-template-columns:1fr}}
+.khoi{background:var(--the);border:1px solid var(--vien2);border-radius:16px;padding:30px}
+.khoi h3{font-size:22px;margin:0 0 8px}
+.khoi > p{color:var(--phu);margin:0 0 20px;font-size:15px}
+.mau{background:#F7F4EE;color:#161C24;border-radius:12px;padding:18px}
+.mau .tren{display:flex;align-items:center;gap:10px}
+.mau .tren b{font-family:"Playfair Display",Georgia,serif;font-size:46px;line-height:1}
+.mau .tren small{color:#5A665C}
+.mau .tren i{margin-left:auto;font-style:normal;background:#D99A00;color:#fff;font-weight:700;font-size:12px;border-radius:20px;padding:3px 12px}
+.mau .vi-du{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5A665C;margin-bottom:8px}
+.hu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
+.hu div{text-align:center;font-size:11.5px;color:#5A665C;font-weight:600}
+.hu .lo{height:62px;border:2px solid #0F1B2E;border-top-width:5px;border-radius:6px 6px 12px 12px;position:relative;overflow:hidden;background:#fff;margin-bottom:5px}
+.hu .lo i{position:absolute;left:0;right:0;bottom:0;background:#0F1B2E}
+.hu .lo i.dang{background:linear-gradient(180deg,#D9AE55,#B5852F)}
+.mau p{margin:0;font-size:13.5px;background:#ECE5D8;border-radius:8px;padding:9px 11px}
+.ngay{list-style:none;padding:0;margin:0 0 22px;counter-reset:n}
+.ngay li{counter-increment:n;display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--vien2);font-size:14.5px}
+.ngay li::before{content:"0" counter(n);flex:none;width:34px;font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--vang-sang)}
+
+/* NHÓM + CAM KẾT */
+.nhom{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.nhom{grid-template-columns:1fr}}
+.nhom .khoi.sang{background:linear-gradient(150deg,#1C3050,#111F36);border-color:var(--vien)}
+.tem{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1a1405;background:var(--anh-kim);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+.ds{list-style:none;padding:0;margin:0 0 22px}
+.ds li{padding:10px 0 10px 30px;border-bottom:1px solid var(--vien2);position:relative;font-size:15px}
+.ds.co li::before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--vang-sang)}
+.ds.co li::after{content:"";position:absolute;left:5px;top:17px;width:4px;height:7px;border:solid var(--vang-sang);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ds.khong li::before{content:"✕";position:absolute;left:2px;top:10px;color:var(--vang-sang);font-weight:700}
+.nho-chu{display:block;color:var(--phu);font-size:12.5px;margin-top:12px}
+.lk{color:var(--vang-sang);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(226,194,122,.4)}
+
+/* THANH SỐ */
+.thanh-so{margin-top:96px}
+.thanh-so .luoi{display:grid;grid-template-columns:repeat(4,1fr);background:var(--nen2);border:1px solid var(--vien2);border-radius:16px}
+.thanh-so .o{display:flex;gap:16px;align-items:center;padding:26px 24px}
+.thanh-so .o+.o{border-left:1px solid var(--vien2)}
+.thanh-so svg{flex:none;width:40px;height:40px;color:var(--vang-sang)}
+.thanh-so b{display:block;font-size:26px;color:var(--vang-sang);line-height:1.1}
+.thanh-so span{display:block;font-size:13.5px;font-weight:600}
+.thanh-so small{display:block;font-size:12px;color:var(--phu)}
+@media(max-width:900px){.thanh-so .luoi{grid-template-columns:1fr 1fr}.thanh-so .o:nth-child(3){border-left:0}.thanh-so .o:nth-child(n+3){border-top:1px solid var(--vien2)}}
+@media(max-width:480px){.thanh-so .o{flex-direction:column;align-items:flex-start;gap:8px;padding:20px 16px}.thanh-so b{font-size:22px}}
+
+/* KÊNH + CHÂN */
+.kenh{display:flex;gap:12px;flex-wrap:wrap}
+.kenh a{display:flex;align-items:center;gap:10px;border:1px solid var(--vien2);border-radius:10px;padding:12px 18px;text-decoration:none;font-weight:600;font-size:14.5px}
+.kenh a svg{width:20px;height:20px;color:var(--vang-sang)}
+.chan{margin-top:96px;border-top:1px solid var(--vien2);padding:34px 0 40px;font-size:13.5px;color:var(--phu)}
+.chan .khung{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.chan p{margin:2px 0}
+.chan nav{display:flex;gap:22px;flex-wrap:wrap}
+.chan nav a{text-decoration:none;color:#C9D0D8}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-khien" viewBox="0 0 48 48"><path d="M24 5 9 11v11c0 9.4 6.3 17.6 15 20.5 8.7-2.9 15-11.1 15-20.5V11L24 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m17 23.5 5 5 9-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hu" viewBox="0 0 48 48"><path d="M13 7h22M15 7v4.5c-3.8 2-6 5.8-6 10.4V38a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4V21.9c0-4.6-2.2-8.4-6-10.4V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 27h30M9 34h30" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M9.5 34h29v4a4 4 0 0 1-4 4h-21a4 4 0 0 1-4-4v-4Z" fill="currentColor" opacity=".35"/></symbol>
+    <symbol id="i-kinh" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m30.5 30.5 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M21 14.5v8M21 27v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-thu" viewBox="0 0 48 48"><rect x="6" y="11" width="36" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.5 13 16.5 12.5L40.5 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="35" r="7" fill="#0A1322" stroke="currentColor" stroke-width="2"/><path d="M38 31.5V35l2.2 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-nguoi" viewBox="0 0 48 48"><circle cx="18" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="33" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 38c1-7 6-11 12-11s11 4 12 11M28 28.5c1.5-.9 3.2-1.4 5-1.4 4.6 0 8.2 3.4 9 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bieu-do" viewBox="0 0 48 48"><path d="M6 40h36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 33l9-10 7 6 13-15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 14h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dong-ho" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 14v10l7 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-dong" viewBox="0 0 48 48"><ellipse cx="24" cy="15" rx="15" ry="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15v9c0 3.3 6.7 6 15 6s15-2.7 15-6v-9M9 24v9c0 3.3 6.7 6 15 6s15-2.7 15-6v-9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 5v6M24 5v6M31 5v6M17 37v6M24 37v6M31 37v6M5 17h6M5 24h6M5 31h6M37 17h6M37 24h6M37 31h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m18 30 4-12h1l4 12M19.5 26h6M31 18v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mui-ten" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3.5v11.3a3.3 3.3 0 1 1-3.3-3.3M14 3.5c.4 2.6 2.2 4.3 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-zalo" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.4-9 7.6 0 2.4 1.3 4.5 3.3 5.9L5.6 20l3.6-1.8c.9.3 1.8.4 2.8.4 5 0 9-3.4 9-7.5S17 3.5 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <pattern id="cua" width="9" height="11" patternUnits="userSpaceOnUse"><rect x="1.5" y="2" width="5" height="6" fill="#F3C978" opacity=".55"/></pattern>
+    <pattern id="cua2" width="9" height="11" patternUnits="userSpaceOnUse"><rect x="1.5" y="2" width="5" height="6" fill="#9FC2E6" opacity=".22"/></pattern>
+  </defs>
+</svg>
+
+<header class="dau">
+  <div class="khung">
+    <a class="thuong-hieu" href="#">
+      <svg viewBox="26 8 152 194" width="32" height="40" aria-hidden="true"><defs><linearGradient id="vhfDai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEBB8"/><stop offset=".5" stop-color="#C9973A"/><stop offset="1" stop-color="#7A5518"/></linearGradient><pattern id="vhfRanh" width="3" height="20" patternUnits="userSpaceOnUse"><rect width="1.1" height="20" fill="#4a3208" opacity=".45"/></pattern></defs><polygon points="30,92 44,87 96,138 96,150" fill="#F6E3A8"/><polygon points="44,87 58,82 96,126 96,138" fill="#DDB45E"/><polygon points="140,24 156,18 96,138 96,126" fill="#B5852F"/><polygon points="156,18 172,12 96,150 96,138" fill="#7A5518"/><polygon points="75.5,154 135.5,154 130.0,164 70.0,164" fill="url(#vhfDai)"/><polygon points="75.5,154 135.5,154 130.0,164 70.0,164" fill="url(#vhfRanh)"/><polygon points="62.5,168 148.5,168 143.0,178 57.0,178" fill="url(#vhfDai)"/><polygon points="62.5,168 148.5,168 143.0,178 57.0,178" fill="url(#vhfRanh)"/><polygon points="49.5,182 161.5,182 156.0,192 44.0,192" fill="url(#vhfDai)"/><polygon points="49.5,182 161.5,182 156.0,192 44.0,192" fill="url(#vhfRanh)"/></svg>
+      <span class="chu"><b>VHF</b><span>VuHoang.finance</span></span>
+    </a>
+    <nav>
+      <a class="dang" href="#">Trang chủ</a>
+      <a href="#cong-cu">Công cụ</a>
+      <a href="#ca">Ca đã kiểm tra</a>
+      <a href="#hoang">Về Hoàng</a>
+      <a class="nut vang nho" href="https://vuhoang-finance.github.io/kham/?nguon=trang-chu">Khám miễn phí</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="tranh" aria-hidden="true">
+    <!-- cột kính phát sáng, vẽ bằng mã -->
+    <svg viewBox="0 0 900 720" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="quang" cx=".62" cy=".72" r=".75"><stop offset="0" stop-color="#3A3420"/><stop offset=".35" stop-color="#122039"/><stop offset="1" stop-color="#08101C"/></radialGradient>
+        <linearGradient id="kinh-truoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DC9A" stop-opacity=".42"/><stop offset="1" stop-color="#E2C27A" stop-opacity=".12"/></linearGradient>
+        <linearGradient id="kinh-ben" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9973A" stop-opacity=".45"/><stop offset="1" stop-color="#8C6420" stop-opacity=".15"/></linearGradient>
+        <linearGradient id="phan-chieu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DC9A" stop-opacity=".22"/><stop offset="1" stop-color="#F3DC9A" stop-opacity="0"/></linearGradient>
+        <filter id="sang" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="sang-manh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="nhoe"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <rect width="900" height="720" fill="url(#quang)"/>
+      <path d="M294 560L-510 720 M306 560L-440 720 M319 560L-370 720 M331 560L-300 720 M344 560L-230 720 M357 560L-160 720 M369 560L-90 720 M382 560L-20 720 M394 560L50 720 M407 560L120 720 M420 560L190 720 M432 560L260 720 M445 560L330 720 M457 560L400 720 M470 560L470 720 M483 560L540 720 M495 560L610 720 M508 560L680 720 M520 560L750 720 M533 560L820 720 M546 560L890 720 M558 560L960 720 M571 560L1030 720 M583 560L1100 720 M596 560L1170 720 M609 560L1240 720 M621 560L1310 720 M634 560L1380 720 M646 560L1450 720 M0 566H900 M0 576H900 M0 590H900 M0 610H900 M0 636H900 M0 670H900 M0 712H900" stroke="#E2C27A" stroke-opacity=".10" stroke-width="1" fill="none"/><g filter="url(#sang)"><path d="M530 590h40" stroke="#E2C27A" stroke-opacity="0.57" stroke-width="1.5"/><circle cx="570" cy="590" r="2" fill="#F3DC9A" opacity=".8"/><path d="M558 636h35" stroke="#E2C27A" stroke-opacity="0.25" stroke-width="1.5"/><circle cx="593" cy="636" r="2" fill="#F3DC9A" opacity=".8"/><path d="M243 636h49" stroke="#E2C27A" stroke-opacity="0.60" stroke-width="1.5"/><circle cx="292" cy="636" r="2" fill="#F3DC9A" opacity=".8"/><path d="M485 636h74" stroke="#E2C27A" stroke-opacity="0.39" stroke-width="1.5"/><circle cx="559" cy="636" r="2" fill="#F3DC9A" opacity=".8"/><path d="M219 590h42" stroke="#E2C27A" stroke-opacity="0.57" stroke-width="1.5"/><circle cx="262" cy="590" r="2" fill="#F3DC9A" opacity=".8"/><path d="M657 636h84" stroke="#E2C27A" stroke-opacity="0.27" stroke-width="1.5"/><circle cx="741" cy="636" r="2" fill="#F3DC9A" opacity=".8"/><path d="M57 670h92" stroke="#E2C27A" stroke-opacity="0.54" stroke-width="1.5"/><circle cx="149" cy="670" r="2" fill="#F3DC9A" opacity=".8"/><path d="M427 610h88" stroke="#E2C27A" stroke-opacity="0.56" stroke-width="1.5"/><circle cx="514" cy="610" r="2" fill="#F3DC9A" opacity=".8"/><path d="M360 636h94" stroke="#E2C27A" stroke-opacity="0.41" stroke-width="1.5"/><circle cx="454" cy="636" r="2" fill="#F3DC9A" opacity=".8"/><path d="M776 590h38" stroke="#E2C27A" stroke-opacity="0.30" stroke-width="1.5"/><circle cx="814" cy="590" r="2" fill="#F3DC9A" opacity=".8"/><path d="M242 590h84" stroke="#E2C27A" stroke-opacity="0.52" stroke-width="1.5"/><circle cx="326" cy="590" r="2" fill="#F3DC9A" opacity=".8"/><path d="M382 610h97" stroke="#E2C27A" stroke-opacity="0.45" stroke-width="1.5"/><circle cx="479" cy="610" r="2" fill="#F3DC9A" opacity=".8"/><path d="M523 670h77" stroke="#E2C27A" stroke-opacity="0.57" stroke-width="1.5"/><circle cx="600" cy="670" r="2" fill="#F3DC9A" opacity=".8"/><path d="M757 576h109" stroke="#E2C27A" stroke-opacity="0.48" stroke-width="1.5"/><circle cx="866" cy="576" r="2" fill="#F3DC9A" opacity=".8"/><path d="M621 590h56" stroke="#E2C27A" stroke-opacity="0.44" stroke-width="1.5"/><circle cx="677" cy="590" r="2" fill="#F3DC9A" opacity=".8"/><path d="M509 670h87" stroke="#E2C27A" stroke-opacity="0.32" stroke-width="1.5"/><circle cx="597" cy="670" r="2" fill="#F3DC9A" opacity=".8"/><path d="M250 670h40" stroke="#E2C27A" stroke-opacity="0.42" stroke-width="1.5"/><circle cx="290" cy="670" r="2" fill="#F3DC9A" opacity=".8"/><path d="M96 636h94" stroke="#E2C27A" stroke-opacity="0.39" stroke-width="1.5"/><circle cx="190" cy="636" r="2" fill="#F3DC9A" opacity=".8"/><path d="M37 590h64" stroke="#E2C27A" stroke-opacity="0.40" stroke-width="1.5"/><circle cx="101" cy="590" r="2" fill="#F3DC9A" opacity=".8"/><path d="M58 576h79" stroke="#E2C27A" stroke-opacity="0.27" stroke-width="1.5"/><circle cx="137" cy="576" r="2" fill="#F3DC9A" opacity=".8"/><path d="M305 670h100" stroke="#E2C27A" stroke-opacity="0.59" stroke-width="1.5"/><circle cx="405" cy="670" r="2" fill="#F3DC9A" opacity=".8"/><path d="M223 670h33" stroke="#E2C27A" stroke-opacity="0.25" stroke-width="1.5"/><circle cx="256" cy="670" r="2" fill="#F3DC9A" opacity=".8"/><path d="M536 576h33" stroke="#E2C27A" stroke-opacity="0.32" stroke-width="1.5"/><circle cx="568" cy="576" r="2" fill="#F3DC9A" opacity=".8"/><path d="M271 636h51" stroke="#E2C27A" stroke-opacity="0.49" stroke-width="1.5"/><circle cx="322" cy="636" r="2" fill="#F3DC9A" opacity=".8"/><path d="M290 610h107" stroke="#E2C27A" stroke-opacity="0.56" stroke-width="1.5"/><circle cx="397" cy="610" r="2" fill="#F3DC9A" opacity=".8"/><path d="M344 636h100" stroke="#E2C27A" stroke-opacity="0.39" stroke-width="1.5"/><circle cx="444" cy="636" r="2" fill="#F3DC9A" opacity=".8"/></g><g filter="url(#nhoe)"><circle cx="364" cy="649" r="8" fill="#E2C27A" opacity="0.25"/><circle cx="341" cy="583" r="16" fill="#E2C27A" opacity="0.20"/><circle cx="393" cy="610" r="10" fill="#E2C27A" opacity="0.13"/><circle cx="142" cy="666" r="22" fill="#E2C27A" opacity="0.13"/><circle cx="158" cy="634" r="8" fill="#E2C27A" opacity="0.19"/><circle cx="140" cy="596" r="21" fill="#E2C27A" opacity="0.18"/><circle cx="117" cy="618" r="15" fill="#E2C27A" opacity="0.24"/><circle cx="9" cy="599" r="16" fill="#E2C27A" opacity="0.13"/><circle cx="253" cy="568" r="9" fill="#E2C27A" opacity="0.21"/><circle cx="354" cy="582" r="19" fill="#E2C27A" opacity="0.10"/><circle cx="341" cy="695" r="17" fill="#E2C27A" opacity="0.10"/><circle cx="210" cy="645" r="10" fill="#E2C27A" opacity="0.14"/><circle cx="285" cy="644" r="8" fill="#E2C27A" opacity="0.18"/><circle cx="399" cy="648" r="10" fill="#E2C27A" opacity="0.22"/><circle cx="403" cy="553" r="18" fill="#E2C27A" opacity="0.12"/><circle cx="239" cy="583" r="19" fill="#E2C27A" opacity="0.09"/><circle cx="883" cy="215" r="8" fill="#E2C27A" opacity="0.13"/><circle cx="845" cy="222" r="8" fill="#E2C27A" opacity="0.07"/><circle cx="748" cy="297" r="6" fill="#E2C27A" opacity="0.12"/><circle cx="840" cy="259" r="7" fill="#E2C27A" opacity="0.09"/><circle cx="727" cy="131" r="5" fill="#E2C27A" opacity="0.08"/><circle cx="691" cy="370" r="7" fill="#E2C27A" opacity="0.12"/><circle cx="724" cy="416" r="7" fill="#E2C27A" opacity="0.06"/><circle cx="683" cy="346" r="7" fill="#E2C27A" opacity="0.18"/></g><g><path d="M300 616V568H360V616Z" fill="url(#kinh-truoc)"/><path d="M360 616V568l24 -14V602Z" fill="url(#kinh-ben)"/><path d="M300 568l24 -14H384l-24 14Z" fill="#F3DC9A" fill-opacity=".38"/><path d="M300 616V568H360V616Z M360 616V568l24 -14V602Z M300 568l24 -14H384l-24 14Z" fill="none" stroke="#F3DC9A" stroke-width="1.6" stroke-linejoin="round" filter="url(#sang)"/><path d="M306 574V610" stroke="#FFF6D8" stroke-opacity=".35" stroke-width="2"/></g><rect x="300" y="618" width="60" height="17" fill="url(#phan-chieu)"/><g><path d="M380 611V519H440V611Z" fill="url(#kinh-truoc)"/><path d="M440 611V519l24 -14V597Z" fill="url(#kinh-ben)"/><path d="M380 519l24 -14H464l-24 14Z" fill="#F3DC9A" fill-opacity=".38"/><path d="M380 611V519H440V611Z M440 611V519l24 -14V597Z M380 519l24 -14H464l-24 14Z" fill="none" stroke="#F3DC9A" stroke-width="1.6" stroke-linejoin="round" filter="url(#sang)"/><path d="M386 525V605" stroke="#FFF6D8" stroke-opacity=".35" stroke-width="2"/></g><rect x="380" y="613" width="60" height="32" fill="url(#phan-chieu)"/><g><path d="M460 606V456H520V606Z" fill="url(#kinh-truoc)"/><path d="M520 606V456l24 -14V592Z" fill="url(#kinh-ben)"/><path d="M460 456l24 -14H544l-24 14Z" fill="#F3DC9A" fill-opacity=".38"/><path d="M460 606V456H520V606Z M520 606V456l24 -14V592Z M460 456l24 -14H544l-24 14Z" fill="none" stroke="#F3DC9A" stroke-width="1.6" stroke-linejoin="round" filter="url(#sang)"/><path d="M466 462V600" stroke="#FFF6D8" stroke-opacity=".35" stroke-width="2"/></g><rect x="460" y="608" width="60" height="52" fill="url(#phan-chieu)"/><g><path d="M540 601V463H600V601Z" fill="url(#kinh-truoc)"/><path d="M600 601V463l24 -14V587Z" fill="url(#kinh-ben)"/><path d="M540 463l24 -14H624l-24 14Z" fill="#F3DC9A" fill-opacity=".38"/><path d="M540 601V463H600V601Z M600 601V463l24 -14V587Z M540 463l24 -14H624l-24 14Z" fill="none" stroke="#F3DC9A" stroke-width="1.6" stroke-linejoin="round" filter="url(#sang)"/><path d="M546 469V595" stroke="#FFF6D8" stroke-opacity=".35" stroke-width="2"/></g><rect x="540" y="603" width="60" height="48" fill="url(#phan-chieu)"/><g><path d="M620 596V391H680V596Z" fill="url(#kinh-truoc)"/><path d="M680 596V391l24 -14V582Z" fill="url(#kinh-ben)"/><path d="M620 391l24 -14H704l-24 14Z" fill="#F3DC9A" fill-opacity=".38"/><path d="M620 596V391H680V596Z M680 596V391l24 -14V582Z M620 391l24 -14H704l-24 14Z" fill="none" stroke="#F3DC9A" stroke-width="1.6" stroke-linejoin="round" filter="url(#sang)"/><path d="M626 397V590" stroke="#FFF6D8" stroke-opacity=".35" stroke-width="2"/></g><rect x="620" y="598" width="60" height="60" fill="url(#phan-chieu)"/><g><path d="M700 591V291H760V591Z" fill="url(#kinh-truoc)"/><path d="M760 591V291l24 -14V577Z" fill="url(#kinh-ben)"/><path d="M700 291l24 -14H784l-24 14Z" fill="#F3DC9A" fill-opacity=".38"/><path d="M700 591V291H760V591Z M760 591V291l24 -14V577Z M700 291l24 -14H784l-24 14Z" fill="none" stroke="#F3DC9A" stroke-width="1.6" stroke-linejoin="round" filter="url(#sang)"/><path d="M706 297V585" stroke="#FFF6D8" stroke-opacity=".35" stroke-width="2"/></g><rect x="700" y="593" width="60" height="60" fill="url(#phan-chieu)"/><path d="M260 604 L342 583 L412 552 L502 467 L576 490 L662 396 L728 320 L750 234" fill="none" stroke="#FFF1C4" stroke-width="3.2" stroke-linejoin="round" filter="url(#sang-manh)"/><path d="M724.0 250.0 L756.0 200.0 L770.0 256.0 L752.0 242.0Z" fill="#F3DC9A" fill-opacity=".35" stroke="#FFF1C4" stroke-width="2.5" stroke-linejoin="round" filter="url(#sang-manh)"/>
+    </svg>
+  </div>
+
+  <div class="khung">
+    <div class="chu">
+      <h1>Tiền của bạn<br><span>đang an toàn</span><br>tới đâu?</h1>
+      <p class="mo">Trả lời vài câu trong 5 phút. Bạn biết ngay 4 hũ tiền của mình đầy tới đâu, đang thiếu bao nhiêu, và tháng nào thì đủ. Miễn phí, không cần mở tài khoản ở đâu cả.</p>
+      <div class="hai-nut">
+        <a class="nut vang" href="https://vuhoang-finance.github.io/kham/?nguon=trang-chu">Làm bài khám miễn phí <svg><use href="#i-mui-ten"/></svg></a>
+        <a class="nut vien" href="https://vuhoang-finance.github.io/scam/?nguon=trang-chu">Bao nhiêu tiền có thể mất trắng?</a>
+      </div>
+    </div>
+  </div>
+  <div class="so-noi"><svg width="40" height="40" style="color:#E2C27A"><use href="#i-nguoi"/></svg><div><b>Gần 4 năm</b><span>làm môi giới chứng khoán</span></div></div>
+</section>
+
+<section class="dai" id="cong-cu">
+  <div class="khung">
+    <div class="luoi">
+      <a class="o" href="https://vuhoang-finance.github.io/kham/?nguon=trang-chu"><svg><use href="#i-hu"/></svg><h3>Khám sức khỏe<br>tài chính</h3><p>4 hũ tiền của bạn đầy tới đâu, tháng nào thì đủ.</p></a>
+      <a class="o" href="https://vuhoang-finance.github.io/scam/?nguon=trang-chu"><svg><use href="#i-kinh"/></svg><h3>SCAM<br>OR NOT</h3><p>Nếu mai có chuyện, bao nhiêu tiền của bạn có thể mất trắng?</p></a>
+      <a class="o" href="#bay-ngay"><svg><use href="#i-thu"/></svg><h3>Kế hoạch<br>7 ngày</h3><p>Mỗi sáng 1 việc 10 phút, đúng với hũ bạn đang đổ.</p></a>
+      <a class="o" href="#nhom"><svg><use href="#i-nguoi"/></svg><h3>Nhóm<br>đồng hành</h3><p>Có người đi cùng tới khi 4 hũ đầy.</p><span class="tem">Sắp mở</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ve" id="hoang">
+  <div class="anh" role="img" aria-label="Vũ Hoàng"></div>
+  <div class="giua">
+    <p class="nhan">Về Hoàng</p>
+    <h2>Mất gần hết,<br>rồi mới học cách giữ.</h2>
+    <p class="trich">"Lúc nào mình cũng nghĩ: một chút nữa thôi là mình sẽ rút."</p>
+    <p>Năm 24 tuổi, chỉ trong 6 tháng mình kiếm được hơn 170.000 đô la Mỹ, gần 4 tỷ đồng. Thị trường giảm, mình không bán, lao vào gỡ, và càng gỡ tiền càng vơi. Sau gần 4 năm làm môi giới chứng khoán, mình thấy lại chính mình ở rất nhiều khách hàng.</p>
+    <p>Bây giờ mình chia tiền theo 4 hũ. VHF là những công cụ mình ước gì đã có từ năm 24 tuổi.</p>
+    <a class="nut vang nho" href="#bay-ngay">Đọc chuyện qua 7 thư <svg><use href="#i-mui-ten"/></svg></a>
+  </div>
+  <div class="phai">
+    <p class="nhan">Mình giúp bạn</p>
+    <ul>
+      <li><i><svg><use href="#i-hu"/></svg></i>Chia tiền theo 4 hũ</li>
+      <li><i><svg><use href="#i-kinh"/></svg></i>Kiểm tra trước khi bỏ tiền</li>
+      <li><i><svg><use href="#i-bieu-do"/></svg></i>Không hoảng loạn khi thị trường giảm</li>
+      <li><i><svg><use href="#i-ai"/></svg></i>Tự kiểm tra bằng AI trong 5 phút</li>
+    </ul>
+  </div>
+</section>
+
+<main>
+
+  <section class="muc" id="ca">
+    <div class="khung">
+      <div class="dau-muc">
+        <div><p class="nhan">SCAM OR NOT</p><h2 class="to" style="margin:0">Ca đã kiểm tra</h2></div>
+        <p class="phai">Những lời rủ bỏ tiền hay gặp, và kết luận sau khi kiểm tra. Tên sàn, tên app đã được che.</p>
+      </div>
+      <div class="ca">
+        <article class="the-ca">
+          <div class="hinh">
+            <svg viewBox="0 0 280 170" preserveAspectRatio="xMidYMid slice"><g stroke="#2A4268" stroke-width="1"><path d="M0 40h280M0 80h280M0 120h280"/></g><path d="M10 120 40 100 60 112 90 70 115 90 140 50 165 80 190 60 215 100 240 85 270 130" fill="none" stroke="#E2C27A" stroke-width="2.5"/><rect x="180" y="20" width="70" height="40" rx="8" fill="#0A1322" stroke="#E2C27A" stroke-opacity=".5"/><circle cx="200" cy="40" r="6" fill="#E2C27A"/><circle cx="230" cy="40" r="6" fill="#E2C27A"/><path d="M215 20v-8" stroke="#E2C27A" stroke-width="2"/></svg>
+            <span class="ket">DỪNG LẠI</span>
+          </div>
+          <div class="than"><div><h3>Bot tự giao dịch ngoại hối, "ăn chênh lệch tỷ giá"</h3><p>Ngoại hối qua sàn nước ngoài không được phép ở Việt Nam. Tháng lỗ bạn chịu một mình.</p></div><span class="tron"><svg><use href="#i-bieu-do"/></svg></span></div>
+        </article>
+        <article class="the-ca">
+          <div class="hinh">
+            <svg viewBox="0 0 280 170" preserveAspectRatio="xMidYMid slice"><rect x="90" y="18" width="100" height="170" rx="16" fill="#0A1322" stroke="#2A4268" stroke-width="2"/><rect x="102" y="40" width="64" height="20" rx="7" fill="#1C3050"/><rect x="114" y="68" width="64" height="20" rx="7" fill="#1C3050"/><rect x="102" y="96" width="76" height="26" rx="7" fill="#3F7A4F"/><text x="140" y="113" text-anchor="middle" font-family="Be Vietnam Pro,Arial" font-weight="800" font-size="11" fill="#fff">+38% hôm nay</text><rect x="114" y="130" width="64" height="20" rx="7" fill="#1C3050"/></svg>
+            <span class="ket">DỪNG LẠI</span>
+          </div>
+          <div class="than"><div><h3>Nhóm Zalo mời mua cổ phiếu "giá nội bộ"</h3><p>Bắt nạp tiền vào tài khoản cá nhân của "trợ lý", tải app qua link lạ.</p></div><span class="tron"><svg><use href="#i-nguoi"/></svg></span></div>
+        </article>
+        <article class="the-ca">
+          <div class="hinh">
+            <svg viewBox="0 0 280 170" preserveAspectRatio="xMidYMid slice"><path d="M0 130 280 110V170H0Z" fill="#132542"/><g stroke="#E2C27A" stroke-opacity=".55" stroke-width="1.5" fill="none"><path d="M30 140 80 118 140 124 120 150 40 158Z"/><path d="M140 124 200 116 230 140 160 152 120 150"/></g><g fill="#E2C27A"><path d="M95 90v38" stroke="#E2C27A" stroke-width="2"/><path d="M95 90h34l-6 8 6 8H95Z"/></g><text x="112" y="102" text-anchor="middle" font-family="Be Vietnam Pro,Arial" font-weight="800" font-size="9" fill="#1a1405">18%</text></svg>
+            <span class="ket">DỪNG LẠI</span>
+          </div>
+          <div class="than"><div><h3>Góp vốn đất nền "chờ sổ", cam kết lời 18%/năm</h3><p>Cam kết lợi nhuận cố định cho dự án chưa có sổ: hỏi rõ tiền lời lấy từ đâu ra.</p></div><span class="tron"><svg><use href="#i-dong"/></svg></span></div>
+        </article>
+        <article class="the-ca">
+          <div class="hinh">
+            <svg viewBox="0 0 280 170" preserveAspectRatio="xMidYMid slice"><rect x="70" y="34" width="140" height="100" rx="10" fill="none" stroke="#E2C27A" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 6"/><text x="140" y="92" text-anchor="middle" font-family="Playfair Display,Georgia" font-style="italic" font-size="22" fill="#E2C27A">Ca của bạn?</text></svg>
+            <span class="ket thu">5 PHÚT</span>
+          </div>
+          <div class="than"><div><h3>Bạn vừa nhận một lời rủ bỏ tiền?</h3><p>Dán tin nhắn vào, AI của chính bạn xét theo đúng thứ tự trên.</p></div><a class="tron" href="https://vuhoang-finance.github.io/scam/?nguon=trang-chu" aria-label="Mở SCAM OR NOT"><svg style="width:16px;height:16px"><use href="#i-mui-ten"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="muc" id="bay-ngay">
+    <div class="khung hai">
+      <div class="khoi">
+        <p class="nhan">Khám sức khỏe tài chính</p>
+        <h3>Kết quả bạn nhận được</h3>
+        <p>Điểm trên 100, hình 4 hũ, tháng nào đầy từng hũ, và 3 việc nên làm ngay.</p>
+        <div class="mau">
+          <div class="vi-du">Ví dụ một kết quả</div>
+          <div class="tren"><b>58</b><small>/ 100 điểm</small><i>Vàng</i></div>
+          <div class="hu">
+            <div><div class="lo"><i style="height:100%"></i></div>Chi tiêu</div>
+            <div><div class="lo"><i class="dang" style="height:70%"></i></div>Khẩn cấp</div>
+            <div><div class="lo"></div>Dự phòng</div>
+            <div><div class="lo"></div>Đầu tư</div>
+          </div>
+          <p>Bạn đang đổ <b>hũ khẩn cấp</b>: còn thiếu 18 triệu đồng, khoảng <b>tháng 6 năm 2027</b> thì đầy.</p>
+        </div>
+      </div>
+      <div class="khoi">
+        <p class="nhan">Kế hoạch 7 ngày qua email</p>
+        <h3>7 buổi sáng, 7 câu chuyện thật</h3>
+        <p>Mỗi thư 1 việc 10 phút theo hũ bạn đang đổ, kèm 1 đoạn chuyện về tiền của chính Hoàng.</p>
+        <ol class="ngay">
+          <li>Năm đó, mình tưởng mình đã giàu</li>
+          <li>Càng cố gỡ, tiền càng vơi đi</li>
+          <li>Giữ tiền luôn khó hơn kiếm tiền</li>
+          <li>Hồi đó, mình không có hũ nào</li>
+          <li>Hồi sinh viên, mình từng bỏ tiền vào một dự án Ponzi</li>
+          <li>Câu nói khiến nhiều người mãi không bắt đầu đầu tư</li>
+          <li>Việc cuối cùng, và điều mình muốn hỏi bạn</li>
+        </ol>
+        <a class="nut vang nho" href="https://vuhoang-finance.github.io/kham/?nguon=trang-chu-7ngay">Làm bài khám và nhận thư <svg><use href="#i-mui-ten"/></svg></a>
+        <span class="nho-chu">Ở bước đầu bài khám, tích ô "Tôi muốn nhận Kế hoạch 7 ngày cho riêng tôi". Huỷ bất cứ lúc nào.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="muc" id="nhom">
+    <div class="khung nhom">
+      <div class="khoi sang">
+        <span class="tem">Sắp mở</span>
+        <h3>Nhóm đồng hành cùng Hoàng</h3>
+        <p>Cho người muốn có người đi cùng tới khi 4 hũ đầy, thay vì tự làm một mình.</p>
+        <ul class="ds co">
+          <li>Làm theo kế hoạch của chính bạn, theo từng tháng</li>
+          <li>Hỏi đáp khi thị trường lên xuống, để không hoảng loạn</li>
+          <li>Kiểm tra cùng nhau trước khi bỏ tiền vào chỗ mới</li>
+        </ul>
+        <a class="nut vang nho" href="https://vuhoang-finance.github.io/kham/?nguon=trang-chu-nhom">Làm bài khám để ghi tên chờ <svg><use href="#i-mui-ten"/></svg></a>
+        <span class="nho-chu">Ghi tên ở cuối trang kết quả. Khi nhóm mở, Hoàng báo bạn qua email. Ghi tên không phải trả gì.</span>
+      </div>
+      <div class="khoi" id="cam-ket">
+        <p class="nhan">Cam kết</p>
+        <h3>Những việc Hoàng không làm</h3>
+        <ul class="ds khong">
+          <li>Không hứa lãi.</li>
+          <li>Không chọn mã cổ phiếu cho từng người.</li>
+          <li>Không nhận tiền để đầu tư hộ, không giữ tiền hay mật khẩu tài khoản của ai.</li>
+          <li>Không nhắn riêng rủ bạn nạp tiền, mua "suất nội bộ" hay vào nhóm kèo.</li>
+          <li>Không thúc bạn mua bán nhiều để có thêm phí.</li>
+        </ul>
+        <a class="lk" href="https://vuhoang-finance.github.io/kiem-tien/?nguon=trang-chu">Xem VHF kiếm tiền thế nào →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="thanh-so">
+    <div class="khung">
+      <div class="luoi">
+        <div class="o"><svg><use href="#i-dong"/></svg><div><b>170.000 USD</b><span>Bài học đắt nhất</span><small>Kiếm được rồi mất gần hết</small></div></div>
+        <div class="o"><svg><use href="#i-nguoi"/></svg><div><b>Gần 4 năm</b><span>Làm môi giới</span><small>Chứng khoán</small></div></div>
+        <div class="o"><svg><use href="#i-dong-ho"/></svg><div><b>5 phút</b><span>Mỗi công cụ</span><small>Không cần biết thuật ngữ</small></div></div>
+        <div class="o"><svg><use href="#i-khien"/></svg><div><b>0 đồng</b><span>Mọi công cụ</span><small>Không cần mở tài khoản</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="muc" style="padding-top:64px">
+    <div class="khung" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <p class="nhan" style="margin:0">Theo dõi Hoàng</p>
+      <div class="kenh">
+        <a href="https://www.youtube.com/@VuHoang.Finance" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube</a>
+        <a href="https://www.tiktok.com/@vuhoang.finance" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg>TikTok</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="chan">
+  <div class="khung">
+    <div><p><b style="color:#E2C27A">VuHoang.finance</b> · Giữ tiền trước, kiếm tiền sau.</p><p>Đây là thông tin chung, không phải tư vấn đầu tư cá nhân.</p></div>
+    <nav><a href="https://vuhoang-finance.github.io/kham/?nguon=trang-chu">Khám sức khỏe</a><a href="https://vuhoang-finance.github.io/scam/?nguon=trang-chu">SCAM OR NOT</a><a href="https://vuhoang-finance.github.io/kiem-tien/?nguon=trang-chu">VHF kiếm tiền thế nào</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>
