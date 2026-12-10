@@ -31,6 +31,21 @@ ul li{margin:0 0 8px}
 .hai-nut .lien-ket{flex:1;text-align:center}
 .ma{background:var(--nhat);padding:1px 6px;border-radius:5px;letter-spacing:.5px}
 .dau{display:flex;align-items:center;gap:10px;padding:10px 18px}.dau .logo-vhf{flex:none;display:block}.dau b{font-family:"Playfair Display",Georgia,serif;font-size:21px;letter-spacing:3px;font-weight:700}.dau span{font-size:13px;font-weight:600;color:#C3CAD1;letter-spacing:.2px}
+.cam-ket li b{color:var(--chu)}
+/* máy tính: đầu trang nền tối, thẻ chia 2 cột */
+@media (min-width:1000px){
+ html,body{overflow-x:hidden}
+ .dau{padding:12px 32px}
+ .khung{max-width:1120px;padding:0 32px 64px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+ .khung>h1,.khung>.mo{grid-column:1/-1}
+ .khung>h1{margin:0 -9999px;padding:56px 9999px 8px;background:var(--den);color:#fff;font-size:48px}
+ .khung>.mo{margin:0 -9999px 36px;padding:0 9999px 48px;background:var(--den);color:#d8d1bf;font-size:19px}
+ .khung>.the:nth-of-type(1){grid-column:1;grid-row:3}
+ .khung>.the:nth-of-type(3){grid-column:1;grid-row:4}
+ .khung>.the:nth-of-type(2){grid-column:2;grid-row:3/span 2;align-self:stretch}
+ .the{padding:24px 26px;margin:0 0 24px}
+ .khung>p:not(.mo):not(.nho),.khung>.nut-chinh,.khung>.nho{grid-column:1/-1;max-width:560px;width:100%;justify-self:center;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -59,12 +74,12 @@ ul li{margin:0 0 8px}
   </div>
 
   <div class="the">
-    <div class="nhan">3. Những việc Hoàng không làm</div>
-    <ul>
-      <li>Không hứa lãi.</li>
-      <li>Không chọn mã cổ phiếu cho từng người.</li>
-      <li>Không nhận tiền để đầu tư hộ (ủy thác), không giữ tiền hay mật khẩu tài khoản của ai.</li>
-      <li>Không thúc bạn mua bán nhiều để có thêm phí.</li>
+    <div class="nhan">3. Cam kết của Hoàng</div>
+    <ul class="cam-ket">
+      <li><b>Không hứa lãi.</b> Đầu tư nào cũng có lúc lỗ, Hoàng nói rõ cả phần đó.</li>
+      <li><b>Tiền nằm trong tài khoản đứng tên bạn.</b> Hoàng không giữ tiền, không giữ mật khẩu, không đầu tư hộ.</li>
+      <li><b>Không nhắn riêng rủ bạn nạp tiền,</b> mua "suất nội bộ" hay vào nhóm kèo. Ai nhắn như vậy dưới tên Hoàng là giả mạo.</li>
+      <li><b>Mua bán ít hay nhiều là quyền của bạn.</b> Hoàng không thúc bạn giao dịch để có thêm phí.</li>
     </ul>
   </div>
 
