@@ -8,7 +8,7 @@
 <title>Khám sức khỏe tài chính · VHF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--anh-kim:linear-gradient(135deg,#8C6A1C 0%,#D4AF37 22%,#F8E9A6 42%,#D4AF37 58%,#9C7420 80%,#E6C66E 100%);--vang-sang:#E2C27A;--den:#0F1B2E;--vang:#B5852F;--nen:#F1ECE3;--chu:#161C24;--phu:#5A665C;--vien:#D8CDB8;--xanh:#2E9E5B;--vangkq:#D99A00;--do:#D64545;--nhat:#F3EEE5}
 *{box-sizing:border-box}
@@ -166,6 +166,100 @@ a{color:var(--vang-sang)}
 .hu rect[fill="#0F1B2E"]{fill:#8C6420}
 .hu text{fill:#fff}
 .hu text[fill="#666"]{fill:#9FAAB6}
+/* === GIAO DIEN CHUNG: sua o _cong_cu/giao_dien_chung.css === */
+:root{--nen:#040A15;--the:#0d2039;--chu:#EDF2F8;--phu:#A3B4C8;--vien:rgba(255,255,255,.16);--vien-v:rgba(226,194,122,.4);--nhat:rgba(120,175,235,.10);--vang:#C9973A;--vang-sang:#E2C27A;--do:#F08A8A;--nen-kinh:linear-gradient(150deg,rgba(74,132,196,.34),rgba(18,44,80,.62) 48%,rgba(10,26,50,.8));--bong:inset 0 1px 0 rgba(255,255,255,.34),0 34px 44px -30px #000}
+html{color-scheme:dark}
+body{background:var(--nen);color:var(--chu);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(https:\/\/vuhoang-finance.github.io/hinh/net_nhom.webp) 50%/cover no-repeat,radial-gradient(60% 46% at 88% 24%,rgba(31,98,173,.42),transparent),radial-gradient(56% 46% at 4% 88%,rgba(24,80,146,.42),transparent),var(--nen)}
+.dau{background:rgba(4,10,21,.72);border-bottom:1px solid rgba(255,255,255,.1);padding:12px 22px;position:relative;z-index:3}
+.dau span{color:#C9D6E4;font-size:13px;letter-spacing:0;text-transform:none;font-weight:400}
+.dau b{color:var(--vang-sang)}
+h1,.hero h1{font-family:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:500;text-transform:none;letter-spacing:-.035em;line-height:1.1;color:#fff}
+.hero h1,.khung>h1{background:linear-gradient(180deg,#fff 20%,#8FB6DF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+h2{font-weight:600;letter-spacing:-.015em}
+a{color:var(--vang-sang)}
+/* màn đầu */
+.hero{background:url(https:\/\/vuhoang-finance.github.io/hinh/net_mo.webp) 50%/cover no-repeat,radial-gradient(70% 60% at 62% 66%,#2465ad 0,#113a6c 40%,#08182f 70%,transparent 100%),var(--nen);padding:14px 22px 34px}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--nen));pointer-events:none}
+.hero-in{border-left:0;padding-left:0}
+.hero h1{font-size:clamp(32px,8.6vw,42px)}
+.hero .phu{color:#C9D6E4}
+.nen-xu{display:none!important}
+.ten-qua{color:var(--vang-sang);font-weight:700;letter-spacing:.04em;font-size:15px}
+.canh{position:relative;max-width:440px;margin:8px auto 0}
+.canh img{display:block;height:auto}
+.canh-hu{padding-top:54px}
+.canh-hu img{width:100%;filter:brightness(1.2);-webkit-mask:linear-gradient(#000 70%,transparent 98%);mask:linear-gradient(#000 70%,transparent 98%);margin-bottom:-34px}
+.canh-hu .dongho{position:absolute;top:0;left:0;width:39%;margin:0;padding:8px 10px 2px;border-radius:20px;background:var(--nen-kinh);border:1px solid rgba(255,255,255,.22);box-shadow:var(--bong)}
+.canh-scam{height:230px}
+.canh-scam img{position:absolute;filter:drop-shadow(0 26px 20px rgba(0,0,0,.6))}
+.canh-scam .dt{height:236px;width:auto;left:50%;top:0;transform:translateX(-62%)}
+.canh-scam .kinh{height:190px;width:auto;left:50%;top:44px;transform:translateX(-24%)}
+/* thẻ nổi */
+.the,.the-form,.vi-du,.loi-ich div{background:var(--nen-kinh);border:1px solid var(--vien);box-shadow:var(--bong);color:var(--chu);border-radius:20px}
+.the,.the-form{padding:20px}
+.noi-bat{background:linear-gradient(150deg,rgba(62,130,204,.6),rgba(18,56,104,.78) 55%,rgba(10,30,58,.9));border:1px solid rgba(160,205,250,.36)}
+.loi-ich div{font-weight:500}
+.nhan{color:var(--vang-sang);letter-spacing:0;text-transform:none;font-size:15px;font-weight:600}
+.goiy,.socau,.nho,.nhan-thang,.o-so span,.hu-dong .tt,.moc-mau,.nut-phu{color:var(--phu)}
+.that,.mo{color:#C9D6E4}.that p:first-child{color:#fff}
+.nhac,.viec{background:var(--nhat);color:var(--chu);border-radius:12px}
+.nhac{border-left:0;border:1px solid rgba(226,194,122,.4);padding:12px 14px}
+/* chọn, nhập */
+.nut-chon{background:linear-gradient(160deg,rgba(70,120,180,.24),rgba(14,32,60,.62));border:1px solid var(--vien);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 18px -15px #000;color:var(--chu);border-radius:14px;transition:transform .15s}
+.nut-chon:hover{border-color:rgba(160,205,250,.55)}
+.nut-chon:active{transform:translateY(1px)}
+.nut-chon.da{background:linear-gradient(160deg,rgba(226,194,122,.30),rgba(120,84,24,.26));border-color:var(--vang-sang);box-shadow:inset 0 1px 0 rgba(255,240,200,.45),0 14px 18px -15px #000}
+.nut-chon .dau-tich{color:var(--vang-sang)}
+.o-so,input[type=text],input[type=email],textarea,.o-tin,.cau-lenh{background:rgba(3,9,20,.72);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 3px 8px rgba(0,0,0,.5);color:var(--chu);border-radius:14px}
+.o-so input{color:var(--chu);box-shadow:none;background:transparent;border:0}
+input::placeholder,textarea::placeholder{color:#8496AA}
+.o-so:focus-within,input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:none;border-color:var(--vang-sang)}
+.tich input{accent-color:var(--vang)}
+.tiendo{height:8px;border-radius:8px;background:rgba(0,0,0,.45);box-shadow:inset 0 1px 3px #000}.tiendo i{border-radius:8px;background:linear-gradient(180deg,#F8E9A6,#C9973A)}
+/* nút */
+.nut-chinh,.nut-vien,.lien-ket,.nut-chinh.phu2{border-radius:40px;background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 26px -16px #000;font-weight:600}
+.nut-chinh.vang,.khung>a.nut-chinh:not([data-act]){border:0;border-radius:40px;background:var(--anh-kim);color:#1a1405;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.2),0 14px 32px -12px rgba(212,175,55,.6)}
+.nut-chinh.da-chep{background:#2E9E5B;color:#fff;border-color:#2E9E5B}
+.nut-chinh:focus-visible,.nut-chon:focus-visible,.lien-ket:focus-visible,a:focus-visible{outline:2px solid var(--vang-sang);outline-offset:3px}
+/* kết quả */
+.mau{color:#111a26}
+.diem-to b{font-size:76px;font-weight:500;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#A9CDF2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.thanh .ong{background:rgba(0,0,0,.45);box-shadow:inset 0 1px 3px #000}
+.so-sanh div{background:rgba(3,9,20,.45);border-radius:14px}
+.hu-dong,.lo-trinh .lt{border-top-color:rgba(255,255,255,.14)}
+.hu-dong .dhu,.lo-trinh .lt b{color:var(--vang-sang)}
+.mo-rong{border-left-color:var(--vang)}
+.hu{filter:drop-shadow(0 12px 10px rgba(0,0,0,.45))}
+.hu rect[fill="#fff"]{fill:rgba(190,220,250,.14)}
+.hu rect[stroke="#0F1B2E"]{stroke:#A9C9E8}
+.hu rect[fill="#0F1B2E"]{fill:#A9C9E8}
+.hu text{fill:#fff}.hu text[fill="#666"]{fill:#A3B4C8}
+.ma{background:rgba(226,194,122,.16);color:var(--vang-sang)}
+.cam-ket li b{color:#fff}
+.khung .nho a{color:inherit}
+@media (min-width:1000px){
+ .dau{padding:16px 48px}
+ .hero{padding:40px 48px 80px}
+ .hero-in{max-width:1180px;display:grid;grid-template-columns:.85fr 1.15fr;column-gap:56px;align-items:center;grid-template-areas:"q g" "h g" "p g" "b g"}
+ .hero .ten-qua{grid-area:q;align-self:end}
+ .hero h1{grid-area:h;font-size:62px;line-height:1.06;margin-top:6px;align-self:end}
+ .hero .phu{grid-area:p;font-size:19px}
+ .hero .nut-chinh{grid-area:b;max-width:340px;align-self:start}
+ .canh{grid-area:g;max-width:none;width:100%;margin:0}
+ .canh-hu{padding-top:84px}.canh-hu .dongho{width:35%;padding:12px 14px 4px}
+ .canh-scam{height:480px}.canh-scam .dt{height:480px}.canh-scam .kinh{height:380px;top:100px}
+ .khung:has(#form-kham),.khung:has(#form-scam){max-width:1180px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;padding-top:44px}
+ .khung:has(#form-scam) .loi-ich,.khung:has(#form-kham) .loi-ich{grid-template-columns:1fr;gap:16px;margin:0}
+ .khung:has(#form-scam) .loi-ich div,.khung:has(#form-kham) .loi-ich div{display:flex;align-items:center;gap:16px;text-align:left;font-size:18px;padding:24px 26px}
+ .khung:has(#form-scam) .loi-ich svg{margin:0;width:40px;height:40px;flex:none}
+ .khung:has(#form-scam)>.nho{grid-column:1/-1;text-align:center}
+ .the-form{padding:30px}
+ .khung>.mo{background:none;color:#C9D6E4}
+ .khung>h1:has(+.mo){background:linear-gradient(180deg,#fff 20%,#8FB6DF);-webkit-background-clip:text;background-clip:text;margin:0;padding:64px 0 14px;font-size:62px}
+ .khung>.mo{margin:0 0 40px;padding:0;max-width:720px}
+}
+/* === HET GIAO DIEN CHUNG === */
 </style>
 </head>
 <body>
@@ -409,7 +503,7 @@ function veMoDau() {
   document.getElementById('hero').innerHTML = `<div class="hero">${NEN_XU}${NEN_XU.replace('class="nen-xu"', 'class="nen-xu phu trai"')}${NEN_XU.replace('class="nen-xu"', 'class="nen-xu phu phai"')}<div class="hero-in">
       <h1>Sức khỏe tài chính của bạn được mấy điểm?</h1>
       <p class="phu">Khám sức khỏe tài chính miễn phí · 5 phút</p>
-      ${HINH_DONG_HO}
+      <div class="canh canh-hu"><img src="https:\/\/vuhoang-finance.github.io/hinh/hu.webp" width="1760" height="1120" alt="4 hũ tiền: 2 hũ có xu, 2 hũ còn trống">${HINH_DONG_HO}</div>
       <button class="nut-chinh vang" style="margin-top:16px" data-act="toi-form">Xem điểm của tôi</button>
     </div></div>`;
   document.querySelector('#hero [data-act="toi-form"]').onclick = () => {
